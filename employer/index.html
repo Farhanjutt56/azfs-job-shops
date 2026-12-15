@@ -1,0 +1,50 @@
+<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Employer | AZFS Job Shops</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand">AZFS Job Shops</div><p>پاکستان بھر میں روزگار اور ملازمتوں کا پلیٹ فارم</p><p>Jobs & Trades Marketplace — Pakistan</p></header><div class="notice">اہم اطلاع: جمع شدہ فیس ناقابلِ واپسی ہوگی، سوائے ان صورتوں کے جہاں قانون کے تحت واپسی لازم ہو۔</div><nav><a href="../job-seeker/index.html">کام تلاش کریں</a><a href="../employer/index.html">ملازم تلاش کریں</a><a href="../admin/index.html">ایڈمن</a></nav><main>
+<section class="card"><h1>نوکری دینے والے کا فارم</h1>
+<div id="step1">
+  <p>پہلے مطلوبہ ٹریڈ منتخب کریں، فیس دیکھیں، نیچے دیے گئے اکاؤنٹس پر رقم بھیجیں، ادائیگی کا ثبوت لگائیں اور کنفرم کریں۔ اس کے بعد مکمل فارم کھلے گا۔</p>
+  <div class="grid">
+    <div><label>مطلوبہ ٹریڈ *</label><select required id="trade"><option value="">ٹریڈ منتخب کریں</option></select></div>
+    <div><label>آجر فیس</label><input id="fee" readonly placeholder="ٹریڈ منتخب کریں"></div>
+  </div>
+  <div class="trade" style="margin-top:12px">
+    <b>ادائیگی کے اکاؤنٹس (Payment Details)</b>
+    <small><b>Account Name:</b> Rehman sarwar</small>
+    <small><b>JazzCash:</b> 03096706294</small>
+    <small><b>Easypaisa:</b> 03174295912</small>
+    <small><b>Easypaisa Merchant Till Number:</b> 991527973 (azfs shap)</small>
+  </div>
+  <div><label>ادائیگی کا ثبوت (صرف رسید/اسکرین شاٹ) *</label><input id="preProof" type="file" accept="image/*,.pdf"></div>
+  <div style="margin-top:10px"><label><input type="checkbox" id="paidCheck" style="width:auto"> میں نے ٹریڈ فیس ادا کر دی ہے اور فیس و شرائط سے متفق ہوں۔</label></div>
+  <div style="margin-top:12px"><button class="btn green" type="button" id="unlockBtn">فیس کنفرم کریں اور فارم کھولیں</button></div>
+</div>
+
+<form id="empForm" class="grid" style="display:none;margin-top:14px">
+<div class="full"><p class="muted">منتخب ٹریڈ اور فیس لاک ہے؛ اب باقی تفصیلات بھر کر درخواست جمع کریں۔</p></div>
+<div><label>کمپنی / دکان کا نام *</label><input required name="company"></div><div><label>مالک / رابطہ شخص *</label><input required name="owner"></div>
+<div><label>موبائل نمبر *</label><input required name="phone"></div><div><label>WhatsApp نمبر *</label><input required name="whatsapp"></div>
+<div><label>ای میل</label><input type="email" name="email"></div><div><label>پاس ورڈ *</label><input required type="password" name="password" minlength="8"></div>
+<div><label>شہر *</label><input required name="city"></div><div><label>علاقہ *</label><input required name="area"></div>
+<div><label>جاب کا نام *</label><input required name="jobtitle"></div><div><label>ملازمین کی تعداد *</label><input required name="vacancies" type="number" min="1"></div>
+<div><label>تنخواہ *</label><input required name="salary"></div><div><label>ڈیوٹی ٹائم</label><input name="hours"></div>
+<div class="full"><label>جاب کی تفصیل *</label><textarea required name="description" rows="4"></textarea></div>
+<div class="full"><button class="btn green" type="submit">جاب کی درخواست جمع کریں</button></div>
+</form>
+<p class="muted">یہ ڈیمو ہے؛ اصل جاب ادائیگی منظور ہونے کے بعد سرور کے ذریعے شائع ہوگی۔ اس وقت کوئی فائل یا رقم محفوظ نہیں ہوتی۔</p></section>
+<section class="card"><h2>تمام ٹریڈز اور آجر کی فیس</h2><input id="filter" placeholder="ٹریڈ تلاش کریں"><div id="list"></div></section>
+</main><footer>© AZFS Job Shops</footer><script src="../shared-data.js"></script><script>
+const fallbackData={fees:[{category:'الیکٹریشن',employer:1000,seeker:500},{category:'پلمبر',employer:1000,seeker:500},{category:'ڈرائیور',employer:1500,seeker:750},{category:'ٹائر / پنکچر کاریگر',employer:1000,seeker:500}]};
+const d=(window.AZFS_DATA&&Array.isArray(window.AZFS_DATA.fees))?window.AZFS_DATA:fallbackData;
+const sel=document.getElementById('trade');
+d.fees.forEach(x=>{let o=document.createElement('option');o.value=x.category;o.textContent=x.category;sel.append(o)});
+sel.onchange=()=>{let x=d.fees.find(z=>z.category===sel.value);document.getElementById('fee').value=x?'Rs '+x.employer:'-'};
+document.getElementById('unlockBtn').onclick=()=>{
+  if(!sel.value){alert('پہلے ٹریڈ منتخب کریں۔');return}
+  if(!document.getElementById('preProof').files.length){alert('پہلے ادائیگی کا ثبوت (رسید/اسکرین شاٹ) لگائیں۔');return}
+  if(!document.getElementById('paidCheck').checked){alert('پہلے فیس ادائیگی اور شرائط کے چیک باکس پر ٹک کریں۔');return}
+  document.getElementById('step1').style.display='none';
+  document.getElementById('empForm').style.display='grid';
+};
+function render(q=''){document.getElementById('list').innerHTML='<table><thead><tr><th>نمبر</th><th>ٹریڈ</th><th>آجر فیس</th><th>امیدوار فیس</th></tr></thead><tbody>'+d.fees.filter(x=>x.category.toLowerCase().includes(q.toLowerCase())).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.category+'</td><td>Rs '+x.employer+'</td><td>Rs '+x.seeker+'</td></tr>').join('')+'</tbody></table>'}
+document.getElementById('filter').oninput=e=>render(e.target.value);render();
+document.getElementById('empForm').onsubmit=e=>{e.preventDefault();alert('یہ صرف ڈیمو ہے۔ حقیقی سرور منسلک ہونے کے بعد جاب اور ادائیگی کا ثبوت محفوظ ہوگا۔')};
+</script></body></html>

@@ -14,6 +14,7 @@
     .pill.active{background:#0f172a;color:#fff;border-color:#0f172a}
     .pay-box{margin-top:12px;padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1}
     .locked-note{margin-top:10px;padding:10px;border-radius:8px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;font-size:14px}
+    .shot-preview{margin-top:10px;max-width:260px;border-radius:8px;border:1px solid #cbd5e1;display:none}
   </style>
 </head>
 <body>
@@ -34,7 +35,7 @@
             <select id="empRole"></select>
           </div>
           <div>
-            <label id="empLblFee">مقررہ فیس / Fee</label>
+            <label id="empLblFee">مکمل فیس (100%) / Full Fee</label>
             <input id="empFeeBox" type="text" readonly />
           </div>
         </div>
@@ -48,29 +49,30 @@
         </div>
 
         <div style="margin-top:12px">
-          <label id="empLblProof">ادائیگی کا ثبوت / رسید نمبر *</label>
-          <input id="empProof" type="text" placeholder="رسید نمبر یا ٹرانزیکشن آئی ڈی / Receipt or Trx ID" />
+          <label id="empLblShot">ادائیگی کا اسکرین شاٹ لگائیں / Upload Payment Screenshot *</label>
+          <input id="empScreenshot" type="file" accept="image/*" />
+          <img id="empShotPreview" class="shot-preview" alt="Payment Screenshot Preview" />
         </div>
 
         <div style="margin-top:10px">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
             <input id="empPaidCheck" type="checkbox" />
-            <span id="empLblPaid">میں نے فیس ادا کر دی ہے / I have paid the fee</span>
+            <span id="empLblPaid">میں نے فیس ادا کر کے اسکرین شاٹ لگا دیا ہے / I have paid &amp; attached screenshot</span>
           </label>
         </div>
 
         <div style="margin-top:12px">
-          <button type="button" class="btn" id="empUnlockBtn">فیس کے بعد فارم کھولیں / Unlock Form After Payment</button>
+          <button type="button" class="btn" id="empUnlockBtn">اسکرین شاٹ کے بعد فارم کھولیں / Unlock Form</button>
         </div>
 
         <div class="locked-note" id="empLockedMsg">
-          پہلے کیٹگری منتخب کریں، فیس ادا کر کے رسید نمبر لکھیں اور کنفرم کریں — اس کے بعد ہی اسامی پوسٹ کرنے کا فارم کھلے گا۔
+          پہلے کیٹگری منتخب کریں، فیس ادا کر کے اسکرین شاٹ لگائیں اور کنفرم کریں — اس کے بعد ہی اسامی پوسٹ کرنے کا فارم کھلے گا۔
         </div>
       </div>
 
       <form id="empForm" class="grid" style="display:none;margin-top:16px">
         <div class="full">
-          <b id="empUnlockedMsg">فیس کی تصدیق ہو گئی — اب اسامی کی تفصیل درج کریں:</b>
+          <b id="empUnlockedMsg">اسکرین شاٹ لگ گیا — اب اسامی کی تفصیل درج کریں:</b>
         </div>
         <div>
           <label id="empLblName">ادارہ یا آپ کا نام / Employer Name *</label>
@@ -99,68 +101,47 @@
     </section>
   </main>
 
-  <script src="../config.js"></script>
-  <script src="../shared-data.js"></script>
   <script>
     (function () {
       let lang = 'ur';
 
-      const emojis = [
-        { k: ['driver', 'ڈرائیور', 'ڈرائور', 'rider', 'bike'], e: '🚗' },
-        { k: ['electric', 'الیکٹریشن', 'بجلی'], e: '⚡' },
-        { k: ['plumb', 'پلمبر'], e: '🔧' },
-        { k: ['sale', 'shop', 'سیلز', 'دکان', 'cashier'], e: '🛍️' },
-        { k: ['guard', 'گارڈ', 'سکیورٹی'], e: '🛡️' },
-        { k: ['cook', 'chef', 'کک', 'food'], e: '👨‍🍳' },
-        { k: ['tech', 'mobile', 'ٹیکنیشن', 'موبائل', 'repair'], e: '🛠️' },
-        { k: ['helper', 'labour', 'labor', 'ہیلپر', 'مزدور'], e: '👷' },
-        { k: ['clean', 'صفائی', 'maid'], e: '🧹' },
-        { k: ['office', 'computer', 'آفس', 'کمپیوٹر'], e: '💼' }
+      const categories = [
+        { cat: 'ہیلپر و لیبر / Helper & Labour', icon: '👷', fee: 50 },
+        { cat: 'صفائی و ہاؤس کیپنگ / Cleaning & Staff', icon: '🧹', fee: 75 },
+        { cat: 'سکیورٹی گارڈ / Security Guard', icon: '🛡️', fee: 120 },
+        { cat: 'سیلز و دکان اسٹاف / Sales & Shop', icon: '🛍️', fee: 150 },
+        { cat: 'کک و باورچی / Cook & Kitchen', icon: '👨‍🍳', fee: 200 },
+        { cat: 'پلمبر / Plumber', icon: '🔧', fee: 300 },
+        { cat: 'الیکٹریشن / Electrician', icon: '⚡', fee: 400 },
+        { cat: 'ڈرائیور و ٹیکنیشن / Driver & Tech', icon: '🚗', fee: 500 }
       ];
-
-      function getEmoji(text) {
-        const low = String(text || '').toLowerCase();
-        for (const item of emojis) {
-          if (item.k.some(w => low.includes(w))) return item.e;
-        }
-        return '📌';
-      }
-
-      const defaults = [
-        { category: 'ڈرائیور / Driver', fee: 'PKR 600' },
-        { category: 'الیکٹریشن / Electrician', fee: 'PKR 600' },
-        { category: 'پلمبر / Plumber', fee: 'PKR 600' },
-        { category: 'سیلز و شاپ / Sales & Shop', fee: 'PKR 500' },
-        { category: 'سکیورٹی گارڈ / Security Guard', fee: 'PKR 500' },
-        { category: 'کک / Cook', fee: 'PKR 600' },
-        { category: 'ٹیکنیشن / Technician', fee: 'PKR 600' },
-        { category: 'ہیلپر / Helper & Labour', fee: 'PKR 400' }
-      ];
-
-      const sourceFees = (window.AZFS_DATA && Array.isArray(window.AZFS_DATA.fees) && window.AZFS_DATA.fees.length)
-        ? window.AZFS_DATA.fees
-        : (window.AZFS_CONFIG && Array.isArray(window.AZFS_CONFIG.fees) && window.AZFS_CONFIG.fees.length)
-          ? window.AZFS_CONFIG.fees
-          : defaults;
-
-      const list = sourceFees.map(f => {
-        const cat = f.category || f.title || f.name || 'General Work';
-        return {
-          cat,
-          icon: f.emoji || getEmoji(cat),
-          fee: f.employerFee || f.fee || 'PKR 600'
-        };
-      });
 
       const roleEl = document.getElementById('empRole');
       const feeBoxEl = document.getElementById('empFeeBox');
       const pillsEl = document.getElementById('empPills');
       const payStepEl = document.getElementById('empPaymentStep');
       const formEl = document.getElementById('empForm');
+      const shotInput = document.getElementById('empScreenshot');
+      const shotPreview = document.getElementById('empShotPreview');
+
+      shotInput.onchange = () => {
+        const file = shotInput.files && shotInput.files[0];
+        if (file) {
+          shotPreview.src = URL.createObjectURL(file);
+          shotPreview.style.display = 'block';
+        } else {
+          shotPreview.src = '';
+          shotPreview.style.display = 'none';
+        }
+      };
+
+      function fmtFee(num) {
+        return `PKR ${num}`;
+      }
 
       function syncFee() {
-        const found = list.find(i => i.cat === roleEl.value);
-        feeBoxEl.value = found ? `${found.icon} ${found.fee}` : '';
+        const found = categories.find(i => i.cat === roleEl.value);
+        feeBoxEl.value = found ? `${found.icon} ${fmtFee(found.fee)}` : '';
         document.querySelectorAll('#empPills .pill').forEach(p => {
           p.classList.toggle('active', p.dataset.cat === roleEl.value);
         });
@@ -173,17 +154,17 @@
         op0.textContent = lang === 'ur' ? '-- کیٹگری منتخب کریں --' : '-- Select Category --';
         roleEl.appendChild(op0);
 
-        list.forEach(item => {
+        categories.forEach(item => {
           const op = document.createElement('option');
           op.value = item.cat;
-          op.textContent = `${item.icon} ${item.cat}`;
+          op.textContent = `${item.icon} ${item.cat} (${fmtFee(item.fee)})`;
           if (keepVal && keepVal === item.cat) op.selected = true;
           roleEl.appendChild(op);
         });
 
-        pillsEl.innerHTML = list.map(item =>
+        pillsEl.innerHTML = categories.map(item =>
           `<button type="button" class="pill ${item.cat === roleEl.value ? 'active' : ''}" data-cat="${item.cat}">
-            <span>${item.icon}</span><span>${item.cat}</span>
+            <span>${item.icon}</span><span>${item.cat}</span><b>${fmtFee(item.fee)}</b>
           </button>`
         ).join('');
 
@@ -202,15 +183,17 @@
         document.getElementById('empHome').textContent = ur ? '← ہوم / Home' : '← Home / ہوم';
         document.getElementById('empTitle').textContent = ur ? 'ملازم بھرتی کرنے والے کا فارم / Employer' : 'Employer / ملازم بھرتی کرنے والے کا فارم';
         document.getElementById('empLblCat').textContent = ur ? 'مطلوبہ کیٹگری / کام منتخب کریں *' : 'Select Needed Category / Role *';
-        document.getElementById('empLblFee').textContent = ur ? 'مقررہ فیس / Fee' : 'Fee / مقررہ فیس';
+        document.getElementById('empLblFee').textContent = ur ? 'مکمل فیس (100%) / Full Fee' : 'Full Fee (100%) / مکمل فیس';
         document.getElementById('empPayHeading').textContent = ur ? 'ادائیگی کے اکاؤنٹس / Payment Details' : 'Payment Details / ادائیگی کے اکاؤنٹس';
-        document.getElementById('empLblProof').textContent = ur ? 'ادائیگی کا ثبوت / رسید نمبر *' : 'Payment Proof / Receipt ID *';
-        document.getElementById('empLblPaid').textContent = ur ? 'میں نے فیس ادا کر دی ہے / I have paid the fee' : 'I have paid the fee / میں نے فیس ادا کر دی ہے';
-        document.getElementById('empUnlockBtn').textContent = ur ? 'فیس کے بعد فارم کھولیں / Unlock Form' : 'Unlock Form After Payment / فیس کے بعد فارم کھولیں';
+        document.getElementById('empLblShot').textContent = ur ? 'ادائیگی کا اسکرین شاٹ لگائیں *' : 'Upload Payment Screenshot *';
+        document.getElementById('empLblPaid').textContent = ur
+          ? 'میں نے فیس ادا کر کے اسکرین شاٹ لگا دیا ہے / I have paid & attached screenshot'
+          : 'I have paid & attached screenshot / میں نے فیس ادا کر کے اسکرین شاٹ لگا دیا ہے';
+        document.getElementById('empUnlockBtn').textContent = ur ? 'اسکرین شاٹ کے بعد فارم کھولیں / Unlock Form' : 'Unlock Form After Screenshot / فارم کھولیں';
         document.getElementById('empLockedMsg').textContent = ur
-          ? 'پہلے کیٹگری منتخب کریں، فیس ادا کر کے رسید نمبر لکھیں اور کنفرم کریں — اس کے بعد ہی اسامی پوسٹ کرنے کا فارم کھلے گا۔'
-          : 'Select category first, pay the fee, enter receipt ID and confirm — then the job post form unlocks.';
-        document.getElementById('empUnlockedMsg').textContent = ur ? 'فیس کی تصدیق ہو گئی — اب اسامی کی تفصیل درج کریں:' : 'Payment confirmed — enter job details below:';
+          ? 'پہلے کیٹگری منتخب کریں، فیس ادا کر کے اسکرین شاٹ لگائیں اور کنفرم کریں — اس کے بعد ہی اسامی پوسٹ کرنے کا فارم کھلے گا۔'
+          : 'Select category first, pay the fee, attach screenshot and confirm — then the job post form unlocks.';
+        document.getElementById('empUnlockedMsg').textContent = ur ? 'اسکرین شاٹ لگ گیا — اب اسامی کی تفصیل درج کریں:' : 'Screenshot attached — enter job details below:';
         document.getElementById('empLblName').textContent = ur ? 'ادارہ یا آپ کا نام / Employer Name *' : 'Employer Name * / ادارہ یا نام';
         document.getElementById('empLblPhone').textContent = ur ? 'WhatsApp نمبر / WhatsApp Number *' : 'WhatsApp Number * / WhatsApp نمبر';
         document.getElementById('empLblArea').textContent = ur ? 'علاقہ / شہر / Area or City *' : 'Area or City * / علاقہ یا شہر';
@@ -230,18 +213,18 @@
       };
 
       document.getElementById('empUnlockBtn').onclick = () => {
-        const proof = document.getElementById('empProof').value.trim();
+        const hasShot = shotInput.files && shotInput.files.length > 0;
         const paid = document.getElementById('empPaidCheck').checked;
         if (!roleEl.value) {
           alert(lang === 'ur' ? 'پہلے کیٹگری منتخب کریں۔' : 'Please select a category first.');
           return;
         }
-        if (!proof) {
-          alert(lang === 'ur' ? 'براہ کرم ادائیگی کی رسید / ثبوت نمبر لکھیں۔' : 'Please enter payment receipt / proof reference.');
+        if (!hasShot) {
+          alert(lang === 'ur' ? 'براہ کرم ادائیگی کا اسکرین شاٹ لگائیں۔' : 'Please attach the payment screenshot.');
           return;
         }
         if (!paid) {
-          alert(lang === 'ur' ? 'براہ کرم فیس ادا کرنے کا خانہ چیک کریں۔' : 'Please check the payment confirmation box.');
+          alert(lang === 'ur' ? 'براہ کرم تصدیق کا خانہ چیک کریں۔' : 'Please check the confirmation box.');
           return;
         }
         payStepEl.style.display = 'none';
@@ -252,6 +235,8 @@
         e.preventDefault();
         alert(lang === 'ur' ? 'آپ کی اسامی محفوظ ہو گئی ہے، شکریہ!' : 'Your job post has been saved. Thank you!');
         formEl.reset();
+        shotPreview.src = '';
+        shotPreview.style.display = 'none';
         formEl.style.display = 'none';
         payStepEl.style.display = 'block';
         syncFee();

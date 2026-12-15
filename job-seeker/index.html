@@ -1,0 +1,47 @@
+<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Job Seeker | AZFS Job Shops</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand">AZFS Job Shops</div><p>پاکستان بھر میں روزگار اور ملازمتوں کا پلیٹ فارم</p><p>Jobs & Trades Marketplace — Pakistan</p></header><div class="notice">اہم اطلاع: جمع شدہ فیس ناقابلِ واپسی ہوگی، سوائے ان صورتوں کے جہاں قانون کے تحت واپسی لازم ہو۔</div><nav><a href="../job-seeker/index.html">کام تلاش کریں</a><a href="../employer/index.html">ملازم تلاش کریں</a><a href="../admin/index.html">ایڈمن</a></nav><main>
+<section class="card"><h1>نوکری تلاش کرنے والے کا فارم</h1><p>اپنا پیشہ منتخب کریں۔ ہر پیشے کی فیس الگ ہے؛ امیدوار کی فیس اسی ٹریڈ کی آجر فیس کا 50% ہے۔ پہلے فیس کا مرحلہ مکمل کریں، پھر فارم کھلے گا۔</p>
+<div id="step1">
+  <div class="grid">
+    <div><label>پیشہ / ٹریڈ *</label><select required id="trade"><option value="">پیشہ منتخب کریں</option></select></div>
+    <div><label>آپ کی فیس</label><input id="fee" readonly placeholder="ٹریڈ منتخب کریں"></div>
+  </div>
+  <div class="trade" style="margin-top:12px">
+    <b>ادائیگی کے اکاؤنٹس (Payment Details)</b>
+    <small><b>Account Name:</b> Rehman sarwar</small>
+    <small><b>JazzCash:</b> 03096706294</small>
+    <small><b>Easypaisa:</b> 03174295912</small>
+    <small><b>Easypaisa Merchant Till Number:</b> 991527973 (azfs shap)</small>
+  </div>
+  <div><label>ادائیگی کا ثبوت (صرف رسید/اسکرین شاٹ) *</label><input id="preProof" type="file" accept="image/*,.pdf"></div>
+  <div style="margin-top:10px"><label><input type="checkbox" id="paidCheck" style="width:auto"> میں نے اپنی فیس ادا کر دی ہے اور فیس و ویب سائٹ کی شرائط پڑھ چکا/چکی ہوں۔</label></div>
+  <div style="margin-top:12px"><button class="btn green" type="button" id="unlockBtn">فیس کنفرم کریں اور فارم کھولیں</button></div>
+</div>
+
+<form id="seekForm" class="grid" style="display:none;margin-top:14px">
+<div class="full"><p class="muted">منتخب پیشہ اور فیس کنفرم ہو چکی ہے؛ اب اپنی تفصیلات بھر کر درخواست جمع کریں۔</p></div>
+<div><label>پورا نام *</label><input required name="name"></div><div><label>موبائل نمبر *</label><input required name="phone" placeholder="03XXXXXXXXX"></div>
+<div><label>WhatsApp نمبر *</label><input required name="whatsapp" placeholder="03XXXXXXXXX"></div><div><label>ای میل</label><input type="email" name="email"></div>
+<div><label>پاس ورڈ *</label><input required type="password" name="password" minlength="8"></div><div><label>شہر *</label><input required name="city" placeholder="مثلاً لاہور، کراچی، پشاور"></div>
+<div><label>علاقہ</label><input name="area"></div><div><label>تجربہ</label><input name="experience" placeholder="مثلاً 2 سال"></div>
+<div><label>مطلوبہ تنخواہ</label><input name="salary"></div><div><label>کام کی نوعیت</label><select name="worktype"><option>فل ٹائم</option><option>پارٹ ٹائم</option><option>روزانہ / دیہاڑی</option><option>کنٹریکٹ</option></select></div>
+<div class="full"><button class="btn green" type="submit">درخواست جمع کریں</button></div>
+</form>
+<p class="muted">یہ ڈیمو فارم ہے۔ ابھی حقیقی اکاؤنٹ، محفوظ اپلوڈ یا ادائیگی جمع نہیں ہوتی۔ CNIC، ڈگری یا CV کا ثبوت اس فارم میں طلب نہیں کیا جاتا۔</p></section>
+<section class="card"><h2>تمام پیشے اور امیدواروں کی فیس</h2><input id="filter" placeholder="پیشہ تلاش کریں"><div id="list"></div></section>
+</main><footer>© AZFS Job Shops</footer><script src="../shared-data.js"></script><script>
+const fallbackData={fees:[{category:'الیکٹریشن',employer:1000,seeker:500},{category:'پلمبر',employer:1000,seeker:500},{category:'ڈرائیور',employer:1500,seeker:750},{category:'ٹائر / پنکچر کاریگر',employer:1000,seeker:500}]};
+const d=(window.AZFS_DATA&&Array.isArray(window.AZFS_DATA.fees))?window.AZFS_DATA:fallbackData;
+const sel=document.getElementById('trade');
+d.fees.forEach(x=>{let o=document.createElement('option');o.value=x.category;o.textContent=x.category;sel.append(o)});
+sel.onchange=()=>{let x=d.fees.find(z=>z.category===sel.value);document.getElementById('fee').value=x?'Rs '+x.seeker:'-'};
+document.getElementById('unlockBtn').onclick=()=>{
+  if(!sel.value){alert('پہلے پیشہ / ٹریڈ منتخب کریں۔');return}
+  if(!document.getElementById('preProof').files.length){alert('پہلے ادائیگی کا ثبوت (رسید/اسکرین شاٹ) لگائیں۔');return}
+  if(!document.getElementById('paidCheck').checked){alert('پہلے فیس ادائیگی اور شرائط کے چیک باکس پر ٹک کریں۔');return}
+  document.getElementById('step1').style.display='none';
+  document.getElementById('seekForm').style.display='grid';
+};
+function render(q=''){document.getElementById('list').innerHTML='<table><thead><tr><th>نمبر</th><th>ٹریڈ</th><th>امیدوار فیس</th></tr></thead><tbody>'+d.fees.filter(x=>x.category.toLowerCase().includes(q.toLowerCase())).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.category+'</td><td>Rs '+x.seeker+'</td></tr>').join('')+'</tbody></table>'}
+document.getElementById('filter').oninput=e=>render(e.target.value);render();
+document.getElementById('seekForm').onsubmit=e=>{e.preventDefault();alert('یہ صرف ڈیمو ہے۔ حقیقی سرور منسلک ہونے کے بعد فارم اور ادائیگی کا ثبوت محفوظ ہوگا۔')};
+</script></body></html>

@@ -1,0 +1,16 @@
+:root{--navy:#10243a;--blue:#1769aa;--gold:#f2b544;--bg:#f4f7fb;--green:#13845b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,'Noto Nastaliq Urdu',sans-serif;background:var(--bg);color:#172536;line-height:1.65}
+header{background:linear-gradient(120deg,#10243a,#174d75);color:#fff;padding:22px 16px;text-align:center}
+.brand{font-size:30px;font-weight:800;letter-spacing:1px}header p{margin:4px auto;max-width:850px}
+.notice{background:#fff1d6;color:#6d4200;border:2px solid #e7a72d;padding:12px;margin:14px auto;max-width:1100px;border-radius:10px;font-weight:bold;text-align:center}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}nav a,.btn{background:var(--blue);color:white;text-decoration:none;border:0;border-radius:8px;padding:10px 15px;display:inline-block;cursor:pointer;font-weight:bold}
+main{max-width:1100px;margin:16px auto;padding:0 12px}.card{background:white;border:1px solid #dce4ed;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #10243a0b}
+h1,h2,h3{color:var(--navy);margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{font-weight:bold;display:block;margin:8px 0 4px}input,select,textarea{width:100%;padding:12px;border:1px solid #c7d2df;border-radius:8px;background:white;font-size:16px}
+button{font-size:15px}.btn.green{background:var(--green)}.btn.gray{background:#536273}.muted{color:#607080;font-size:13px}
+.trade{border:1px solid #dce4ed;border-radius:9px;padding:10px;background:#fff}.trade b{display:block}.trade small{color:#526171}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:9px;border-bottom:1px solid #e3e9ef;text-align:right}th{background:#eaf1f7}
+.pill{padding:3px 8px;border-radius:30px;background:#fff1d6;color:#704700;font-size:12px}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:600px){.brand{font-size:25px}.card{padding:13px}th,td{font-size:13px;padding:6px}}
+q

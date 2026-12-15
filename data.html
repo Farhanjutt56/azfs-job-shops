@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ur" dir="rtl" id="dataHtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AZFS Job Shops — Data Page</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f5f9;color:#0f172a}
+    .wrap{max-width:1050px;margin:18px auto;padding:14px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .btn{padding:8px 13px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;cursor:pointer;text-decoration:none;font-size:13px}
+    .btn.dark{background:#0f172a;color:#fff;border-color:#0f172a}
+    .btn.ok{background:#15803d;color:#fff;border-color:#15803d}
+    .btn.warn{background:#b45309;color:#fff;border-color:#b45309}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+    .stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
+    .stat small{display:block;color:#475569;font-size:12px}
+    .stat b{font-size:22px;display:block;margin-top:4px}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    input,select{padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:14px}
+    input{flex:1;min-width:200px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right;vertical-align:middle}
+    html[dir="ltr"] th,html[dir="ltr"] td{text-align:left}
+    th{background:#f8fafc;color:#334155;font-weight:700}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+    .badge.pending{background:#fef3c7;color:#92400e}
+    .badge.approved{background:#dcfce7;color:#166534}
+    .actions{display:flex;gap:6px;flex-wrap:wrap}
+    .empty{text-align:center;padding:24px;color:#64748b}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <h1 id="pageTitle" style="margin:0;font-size:20px">ڈیٹا پیج — جابز اور درخواستیں</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="./index.html" class="btn" id="homeLink">← ہوم</a>
+        <button type="button" class="btn" id="langBtn">🌐 English</button>
+        <button type="button" class="btn" id="resetSampleBtn">سیمپل ڈیٹا ری سیٹ</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <small id="lblTotal">کل ریکارڈز</small>
+        <b id="statTotal">0</b>
+      </div>
+      <div class="stat">
+        <small id="lblPending">باقی / پینڈنگ</small>
+        <b id="statPending">0</b>
+      </div>
+      <div class="stat">
+        <small id="lblApproved">اوکے / لائیو</small>
+        <b id="statApproved">0</b>
+      </div>
+      <div class="stat">
+        <small id="lblFees">اوکے فیس مجموعہ</small>
+        <b id="statFees">Rs 0</b>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="searchBox" type="text" placeholder="نام، نمبر، یا کیٹگری تلاش کریں..." />
+        <select id="statusFilter">
+          <option value="ALL">سب (All)</option>
+          <option value="PENDING">پینڈنگ (Pending)</option>
+          <option value="APPROVED">اوکے / لائیو (Approved)</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thType">قسم</th>
+              <th id="thName">نام</th>
+              <th id="thCat">کیٹگری</th>
+              <th id="thFee">فیس</th>
+              <th id="thWa">WhatsApp</th>
+              <th id="thShot">اسکرین شاٹ</th>
+              <th id="thStatus">اسٹیٹس</th>
+              <th id="thAct">عمل</th>
+            </tr>
+          </thead>
+          <tbody id="dataRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="emptyMsg" style="display:none">کوئی ریکارڈ نہیں ملا۔</div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'azfs_job_records_v1';
+      let lang = 'ur';
+
+      const defaultRecords = [
+        { id: 1, type: 'Employer', name: 'طارق محمود', category: 'کار ڈرائیور / Car Driver', fee: 270, whatsapp: '03001234567', screenshot: '', status: 'PENDING' },
+        { id: 2, type: 'Job Seeker', name: 'بلال احمد', category: 'الیکٹریشن / Electrician', fee: 135, whatsapp: '03219876543', screenshot: '', status: 'APPROVED' },
+        { id: 3, type: 'Employer', name: 'المدینہ ورکشاپ', category: 'مکینک / Mechanic', fee: 260, whatsapp: '03095551122', screenshot: '', status: 'PENDING' }
+      ];
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultRecords));
+            return defaultRecords.slice();
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : defaultRecords.slice();
+        } catch (e) {
+          return defaultRecords.slice();
+        }
+      }
+
+      let records = loadRecords();
+
+      function saveRecords() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      }
+
+      function cleanWa(num) {
+        const digits = String(num || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('0')) return '92' + digits.slice(1);
+        return digits;
+      }
+
+      function render() {
+        const q = String(document.getElementById('searchBox').value || '').trim().toLowerCase();
+        const st = document.getElementById('statusFilter').value;
+
+        const total = records.length;
+        const pendingCount = records.filter(r => r.status === 'PENDING').length;
+        const approvedCount = records.filter(r => r.status === 'APPROVED').length;
+        const approvedFees = records
+          .filter(r => r.status === 'APPROVED')
+          .reduce((sum, r) => sum + (Number(r.fee) || 0), 0);
+
+        document.getElementById('statTotal').textContent = total;
+        document.getElementById('statPending').textContent = pendingCount;
+        document.getElementById('statApproved').textContent = approvedCount;
+        document.getElementById('statFees').textContent = 'Rs ' + approvedFees;
+
+        const filtered = records.filter(r => {
+          const matchStatus = st === 'ALL' || r.status === st;
+          const matchQuery = !q ||
+            String(r.name || '').toLowerCase().includes(q) ||
+            String(r.whatsapp || '').toLowerCase().includes(q) ||
+            String(r.category || '').toLowerCase().includes(q) ||
+            String(r.type || '').toLowerCase().includes(q);
+          return matchStatus && matchQuery;
+        });
+
+        const tbody = document.getElementById('dataRows');
+        const emptyMsg = document.getElementById('emptyMsg');
+
+        if (!filtered.length) {
+          tbody.innerHTML = '';
+          emptyMsg.style.display = 'block';
+          return;
+        }
+
+        emptyMsg.style.display = 'none';
+        tbody.innerHTML = filtered.map(r => {
+          const waDigits = cleanWa(r.whatsapp);
+          const waLink = waDigits
+            ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${waDigits}">${r.whatsapp}</a>`
+            : (r.whatsapp || '-');
+
+          const shotCell = r.screenshot
+            ? `<a class="btn" target="_blank" rel="noopener" href="${r.screenshot}">${lang === 'ur' ? 'دیکھیں' : 'View'}</a>`
+            : `<span style="color:#94a3b8">${lang === 'ur' ? 'موجود نہیں' : 'None'}</span>`;
+
+          const isApproved = r.status === 'APPROVED';
+          const badgeHtml = isApproved
+            ? `<span class="badge approved">${lang === 'ur' ? 'اوکے / لائیو' : 'APPROVED'}</span>`
+            : `<span class="badge pending">${lang === 'ur' ? 'پینڈنگ' : 'PENDING'}</span>`;
+
+          const toggleBtn = isApproved
+            ? `<button type="button" class="btn warn" data-act="pending" data-id="${r.id}">${lang === 'ur' ? 'پینڈنگ کریں' : 'Set Pending'}</button>`
+            : `<button type="button" class="btn ok" data-act="approve" data-id="${r.id}">${lang === 'ur' ? 'اوکے کریں' : 'Approve'}</button>`;
+
+          const delBtn = `<button type="button" class="btn" data-act="delete" data-id="${r.id}">${lang === 'ur' ? 'حذف' : 'Delete'}</button>`;
+
+          return `
+            <tr>
+              <td>${r.type || '-'}</td>
+              <td><b>${r.name || '-'}</b></td>
+              <td>${r.category || '-'}</td>
+              <td>Rs ${Number(r.fee) || 0}</td>
+              <td>${waLink}</td>
+              <td>${shotCell}</td>
+              <td>${badgeHtml}</td>
+              <td><div class="actions">${toggleBtn}${delBtn}</div></td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('button[data-act]').forEach(btn => {
+          btn.onclick = () => {
+            const id = Number(btn.dataset.id);
+            const act = btn.dataset.act;
+            if (act === 'approve') {
+              records = records.map(item => item.id === id ? Object.assign({}, item, { status: 'APPROVED' }) : item);
+            } else if (act === 'pending') {
+              records = records.map(item => item.id === id ? Object.assign({}, item, { status: 'PENDING' }) : item);
+            } else if (act === 'delete') {
+              records = records.filter(item => item.id !== id);
+            }
+            saveRecords();
+            render();
+          };
+        });
+      }
+
+      function applyLang() {
+        const ur = lang === 'ur';
+        document.getElementById('dataHtml').setAttribute('lang', ur ? 'ur' : 'en');
+        document.getElementById('dataHtml').setAttribute('dir', ur ? 'rtl' : 'ltr');
+        document.getElementById('langBtn').textContent = ur ? '🌐 English' : '🌐 اردو';
+        document.getElementById('pageTitle').textContent = ur ? 'ڈیٹا پیج — جابز اور درخواستیں' : 'Data Page — Jobs & Requests';
+        document.getElementById('homeLink').textContent = ur ? '← ہوم' : '← Home';
+        document.getElementById('resetSampleBtn').textContent = ur ? 'سیمپل ڈیٹا ری سیٹ' : 'Reset Sample Data';
+        document.getElementById('lblTotal').textContent = ur ? 'کل ریکارڈز' : 'Total Records';
+        document.getElementById('lblPending').textContent = ur ? 'باقی / پینڈنگ' : 'Pending';
+        document.getElementById('lblApproved').textContent = ur ? 'اوکے / لائیو' : 'Approved / Live';
+        document.getElementById('lblFees').textContent = ur ? 'اوکے فیس مجموعہ' : 'Approved Fees';
+        document.getElementById('searchBox').placeholder = ur ? 'نام، نمبر، یا کیٹگری تلاش کریں...' : 'Search name, WhatsApp, or category...';
+        document.getElementById('thType').textContent = ur ? 'قسم' : 'Type';
+        document.getElementById('thName').textContent = ur ? 'نام' : 'Name';
+        document.getElementById('thCat').textContent = ur ? 'کیٹگری' : 'Category';
+        document.getElementById('thFee').textContent = ur ? 'فیس' : 'Fee';
+        document.getElementById('thWa').textContent = 'WhatsApp';
+        document.getElementById('thShot').textContent = ur ? 'اسکرین شاٹ' : 'Screenshot';
+        document.getElementById('thStatus').textContent = ur ? 'اسٹیٹس' : 'Status';
+        document.getElementById('thAct').textContent = ur ? 'عمل' : 'Action';
+        document.getElementById('emptyMsg').textContent = ur ? 'کوئی ریکارڈ نہیں ملا۔' : 'No matching records found.';
+        render();
+      }
+
+      document.getElementById('langBtn').onclick = () => {
+        lang = lang === 'ur' ? 'en' : 'ur';
+        applyLang();
+      };
+      document.getElementById('searchBox').oninput = render;
+      document.getElementById('statusFilter').onchange = render;
+      document.getElementById('resetSampleBtn').onclick = () => {
+        records = defaultRecords.slice();
+        saveRecords();
+        render();
+      };
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>

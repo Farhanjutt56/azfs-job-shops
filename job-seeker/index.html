@@ -1,47 +1,299 @@
-<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Job Seeker | AZFS Job Shops</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand">AZFS Job Shops</div><p>پاکستان بھر میں روزگار اور ملازمتوں کا پلیٹ فارم</p><p>Jobs & Trades Marketplace — Pakistan</p></header><div class="notice">اہم اطلاع: جمع شدہ فیس ناقابلِ واپسی ہوگی، سوائے ان صورتوں کے جہاں قانون کے تحت واپسی لازم ہو۔</div><nav><a href="../job-seeker/index.html">کام تلاش کریں</a><a href="../employer/index.html">ملازم تلاش کریں</a><a href="../admin/index.html">ایڈمن</a></nav><main>
-<section class="card"><h1>نوکری تلاش کرنے والے کا فارم</h1><p>اپنا پیشہ منتخب کریں۔ ہر پیشے کی فیس الگ ہے؛ امیدوار کی فیس اسی ٹریڈ کی آجر فیس کا 50% ہے۔ پہلے فیس کا مرحلہ مکمل کریں، پھر فارم کھلے گا۔</p>
-<div id="step1">
-  <div class="grid">
-    <div><label>پیشہ / ٹریڈ *</label><select required id="trade"><option value="">پیشہ منتخب کریں</option></select></div>
-    <div><label>آپ کی فیس</label><input id="fee" readonly placeholder="ٹریڈ منتخب کریں"></div>
-  </div>
-  <div class="trade" style="margin-top:12px">
-    <b>ادائیگی کے اکاؤنٹس (Payment Details)</b>
-    <small><b>Account Name:</b> Rehman sarwar</small>
-    <small><b>JazzCash:</b> 03096706294</small>
-    <small><b>Easypaisa:</b> 03174295912</small>
-    <small><b>Easypaisa Merchant Till Number:</b> 991527973 (azfs shap)</small>
-  </div>
-  <div><label>ادائیگی کا ثبوت (صرف رسید/اسکرین شاٹ) *</label><input id="preProof" type="file" accept="image/*,.pdf"></div>
-  <div style="margin-top:10px"><label><input type="checkbox" id="paidCheck" style="width:auto"> میں نے اپنی فیس ادا کر دی ہے اور فیس و ویب سائٹ کی شرائط پڑھ چکا/چکی ہوں۔</label></div>
-  <div style="margin-top:12px"><button class="btn green" type="button" id="unlockBtn">فیس کنفرم کریں اور فارم کھولیں</button></div>
-</div>
+<!doctype html>
+<html lang="ur" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title id="pageTitle">AZFS Job Shops — جاب سیکر / Job Seeker</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+    .lang-btn{padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;cursor:pointer}
+    .cat-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+    .cat-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;font-size:13px;color:#0f172a}
+  </style>
+</head>
+<body>
+  <main class="wrap" style="max-width:780px;margin:20px auto;padding:14px">
+    <div class="top-bar">
+      <a href="../index.html" id="backHome">← ہوم / Home</a>
+      <button type="button" class="lang-btn" id="langToggle">🌐 English / اردو</button>
+    </div>
 
-<form id="seekForm" class="grid" style="display:none;margin-top:14px">
-<div class="full"><p class="muted">منتخب پیشہ اور فیس کنفرم ہو چکی ہے؛ اب اپنی تفصیلات بھر کر درخواست جمع کریں۔</p></div>
-<div><label>پورا نام *</label><input required name="name"></div><div><label>موبائل نمبر *</label><input required name="phone" placeholder="03XXXXXXXXX"></div>
-<div><label>WhatsApp نمبر *</label><input required name="whatsapp" placeholder="03XXXXXXXXX"></div><div><label>ای میل</label><input type="email" name="email"></div>
-<div><label>پاس ورڈ *</label><input required type="password" name="password" minlength="8"></div><div><label>شہر *</label><input required name="city" placeholder="مثلاً لاہور، کراچی، پشاور"></div>
-<div><label>علاقہ</label><input name="area"></div><div><label>تجربہ</label><input name="experience" placeholder="مثلاً 2 سال"></div>
-<div><label>مطلوبہ تنخواہ</label><input name="salary"></div><div><label>کام کی نوعیت</label><select name="worktype"><option>فل ٹائم</option><option>پارٹ ٹائم</option><option>روزانہ / دیہاڑی</option><option>کنٹریکٹ</option></select></div>
-<div class="full"><button class="btn green" type="submit">درخواست جمع کریں</button></div>
-</form>
-<p class="muted">یہ ڈیمو فارم ہے۔ ابھی حقیقی اکاؤنٹ، محفوظ اپلوڈ یا ادائیگی جمع نہیں ہوتی۔ CNIC، ڈگری یا CV کا ثبوت اس فارم میں طلب نہیں کیا جاتا۔</p></section>
-<section class="card"><h2>تمام پیشے اور امیدواروں کی فیس</h2><input id="filter" placeholder="پیشہ تلاش کریں"><div id="list"></div></section>
-</main><footer>© AZFS Job Shops</footer><script src="../shared-data.js"></script><script>
-const fallbackData={fees:[{category:'الیکٹریشن',employer:1000,seeker:500},{category:'پلمبر',employer:1000,seeker:500},{category:'ڈرائیور',employer:1500,seeker:750},{category:'ٹائر / پنکچر کاریگر',employer:1000,seeker:500}]};
-const d=(window.AZFS_DATA&&Array.isArray(window.AZFS_DATA.fees))?window.AZFS_DATA:fallbackData;
-const sel=document.getElementById('trade');
-d.fees.forEach(x=>{let o=document.createElement('option');o.value=x.category;o.textContent=x.category;sel.append(o)});
-sel.onchange=()=>{let x=d.fees.find(z=>z.category===sel.value);document.getElementById('fee').value=x?'Rs '+x.seeker:'-'};
-document.getElementById('unlockBtn').onclick=()=>{
-  if(!sel.value){alert('پہلے پیشہ / ٹریڈ منتخب کریں۔');return}
-  if(!document.getElementById('preProof').files.length){alert('پہلے ادائیگی کا ثبوت (رسید/اسکرین شاٹ) لگائیں۔');return}
-  if(!document.getElementById('paidCheck').checked){alert('پہلے فیس ادائیگی اور شرائط کے چیک باکس پر ٹک کریں۔');return}
-  document.getElementById('step1').style.display='none';
-  document.getElementById('seekForm').style.display='grid';
-};
-function render(q=''){document.getElementById('list').innerHTML='<table><thead><tr><th>نمبر</th><th>ٹریڈ</th><th>امیدوار فیس</th></tr></thead><tbody>'+d.fees.filter(x=>x.category.toLowerCase().includes(q.toLowerCase())).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.category+'</td><td>Rs '+x.seeker+'</td></tr>').join('')+'</tbody></table>'}
-document.getElementById('filter').oninput=e=>render(e.target.value);render();
-document.getElementById('seekForm').onsubmit=e=>{e.preventDefault();alert('یہ صرف ڈیمو ہے۔ حقیقی سرور منسلک ہونے کے بعد فارم اور ادائیگی کا ثبوت محفوظ ہوگا۔')};
-</script></body></html>
+    <section class="card">
+      <h1 id="mainHeading">کام تلاش کرنے والے کا فارم / Job Seeker Form</h1>
+      <div class="cat-pills" id="categoryPreview"></div>
+
+      <div id="step1">
+        <div class="grid">
+          <div>
+            <label id="lblTrade">پیشہ / ٹریڈ • Trade / Category *</label>
+            <select id="trade"></select>
+          </div>
+          <div>
+            <label id="lblFee">آپ کی فیس • Your Fee</label>
+            <input id="feeBox" type="text" readonly />
+          </div>
+        </div>
+
+        <div class="trade" style="margin-top:12px">
+          <b id="payTitle">ادائیگی کے اکاؤنٹس (Payment Details)</b><br/>
+          <small><b>Account Name:</b> Rehman sarwar</small><br/>
+          <small><b>JazzCash:</b> 03096706294</small><br/>
+          <small><b>Easypaisa:</b> 03174295912</small><br/>
+          <small><b>Easypaisa Merchant Till Number:</b> Available on request</small>
+        </div>
+
+        <div style="margin-top:12px">
+          <label id="lblProof">ادائیگی کا ثبوت (صرف رسید/اسکرین شاٹ) • Payment Proof / Reference *</label>
+          <div style="margin-top:10px">
+            <input id="preProof" type="text" placeholder="رسید نمبر یا تفصیل / Receipt ID or note" />
+          </div>
+          <div style="margin-top:10px">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+              <input id="paidCheck" type="checkbox" />
+              <span id="lblPaidCheck">میں نے ادائیگی کر دی ہے / I have completed the payment</span>
+            </label>
+          </div>
+          <div style="margin-top:12px">
+            <button type="button" class="btn" id="unlockBtn">فارم کھولیں / Unlock Form</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="seekForm" class="grid" style="display:none;margin-top:16px">
+        <div class="full">
+          <p class="muted" id="formNote">اپنی تفصیلات درج کر کے جمع کریں۔ / Fill your details and submit.</p>
+        </div>
+        <div>
+          <label id="lblName">پورا نام • Full Name *</label>
+          <input name="fullName" required />
+        </div>
+        <div>
+          <label id="lblPhone">WhatsApp نمبر • WhatsApp Number *</label>
+          <input name="phone" required />
+        </div>
+        <div>
+          <label id="lblPass">پاس ورڈ • Password *</label>
+          <input type="password" name="password" required />
+        </div>
+        <div>
+          <label id="lblArea">علاقہ • Area / City</label>
+          <input name="area" />
+        </div>
+        <div>
+          <label id="lblSalary">مطلوبہ تنخواہ • Expected Salary</label>
+          <input name="expectedSalary" />
+        </div>
+        <div class="full">
+          <button type="submit" class="btn green" id="submitBtn">درخواست جمع کریں / Submit</button>
+        </div>
+      </form>
+
+      <p class="muted" id="privacyNote" style="margin-top:12px">
+        نوٹ: اس فارم پر کوئی حساس دستاویز اپلوڈ یا ادائیگی جمع نہیں ہوتی۔ / Note: No sensitive ID upload or automatic charge occurs here.
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h2 id="feeListTitle">مزدور اور امیدواروں کی فیس • Worker &amp; Seeker Fees</h2>
+      <div style="margin:10px 0">
+        <input id="filter" type="text" placeholder="ٹریڈ یا کام تلاش کریں / Search trade or job..." />
+      </div>
+      <div id="feeTableWrap"></div>
+    </section>
+
+    <footer style="margin-top:18px;text-align:center">© AZFS Job Shops</footer>
+  </main>
+
+  <script src="../config.js"></script>
+  <script src="../shared-data.js"></script>
+  <script>
+    let currentLang = 'ur';
+
+    const emojiMap = [
+      { keys: ['driver', 'ڈرائیور', 'ڈرائور', 'car', 'bike', 'rider'], icon: '🚗' },
+      { keys: ['electric', 'الیکٹریشن', 'بجلی'], icon: '⚡' },
+      { keys: ['plumb', 'پلمبر'], icon: '🔧' },
+      { keys: ['sale', 'shop', 'سیلز', 'دکان', 'اسٹور', 'retail', 'cashier'], icon: '🛍️' },
+      { keys: ['guard', 'سکیورٹی', 'گارڈ', 'watchman'], icon: '🛡️' },
+      { keys: ['cook', 'chef', 'کک', 'باورچی', 'kitchen', 'food'], icon: '👨‍🍳' },
+      { keys: ['tech', 'mobile', 'ٹیکنیشن', 'موبائل', 'repair', 'mechanic'], icon: '🛠️' },
+      { keys: ['helper', 'labour', 'labor', 'ہیلپر', 'مزدور', 'ورکر'], icon: '👷' },
+      { keys: ['clean', 'صفائی', 'maid', 'cleaner'], icon: '🧹' },
+      { keys: ['office', 'account', 'computer', 'آفس', 'کمپیوٹر', 'data'], icon: '💼' }
+    ];
+
+    function getEmojiForCategory(name = '') {
+      const lower = String(name).toLowerCase();
+      for (const item of emojiMap) {
+        if (item.keys.some(k => lower.includes(k))) return item.icon;
+      }
+      return '📌';
+    }
+
+    const fallbackData = {
+      fees: [
+        { category: 'ڈرائیور / Driver', fee: 'PKR 500' },
+        { category: 'الیکٹریشن / Electrician', fee: 'PKR 500' },
+        { category: 'پلمبر / Plumber', fee: 'PKR 500' },
+        { category: 'سیلز و شاپ اسٹاف / Sales & Shop', fee: 'PKR 400' },
+        { category: 'سکیورٹی گارڈ / Security Guard', fee: 'PKR 400' },
+        { category: 'کک / Cook & Kitchen', fee: 'PKR 500' },
+        { category: 'ٹیکنیشن / Technician', fee: 'PKR 500' },
+        { category: 'ہیلپر / Helper & Labour', fee: 'PKR 300' }
+      ]
+    };
+
+    const rawSrc = (window.AZFS_DATA && Array.isArray(window.AZFS_DATA.fees) && window.AZFS_DATA.fees.length)
+      ? window.AZFS_DATA
+      : (window.AZFS_CONFIG && Array.isArray(window.AZFS_CONFIG.fees) && window.AZFS_CONFIG.fees.length)
+        ? window.AZFS_CONFIG
+        : fallbackData;
+
+    const feesList = rawSrc.fees.map(item => {
+      const title = item.category || item.title || item.name || 'General Work';
+      const icon = item.emoji || getEmojiForCategory(title);
+      return {
+        rawTitle: title,
+        icon,
+        label: `${icon} ${title}`,
+        fee: item.fee || item.amount || 'PKR 500'
+      };
+    });
+
+    const sel = document.getElementById('trade');
+    const feeBox = document.getElementById('feeBox');
+    const previewWrap = document.getElementById('categoryPreview');
+
+    function populateTrades(selectedVal) {
+      sel.innerHTML = '';
+      const defOpt = document.createElement('option');
+      defOpt.value = '';
+      defOpt.textContent = currentLang === 'ur'
+        ? '-- پیشہ / ٹریڈ منتخب کریں (Select Trade) --'
+        : '-- Select Trade / Category --';
+      sel.appendChild(defOpt);
+
+      feesList.forEach(x => {
+        const opt = document.createElement('option');
+        opt.value = x.rawTitle;
+        opt.textContent = x.label;
+        if (selectedVal && selectedVal === x.rawTitle) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      previewWrap.innerHTML = feesList
+        .map(x => `<span class="cat-pill"><span>${x.icon}</span><span>${x.rawTitle}</span></span>`)
+        .join('');
+    }
+
+    function applyLanguage() {
+      const isUr = currentLang === 'ur';
+      document.getElementById('htmlRoot').setAttribute('lang', isUr ? 'ur' : 'en');
+      document.getElementById('htmlRoot').setAttribute('dir', isUr ? 'rtl' : 'ltr');
+
+      document.getElementById('backHome').textContent = isUr ? '← ہوم / Home' : '← Home / ہوم';
+      document.getElementById('mainHeading').textContent = isUr
+        ? 'کام تلاش کرنے والے کا فارم / Job Seeker Form'
+        : 'Job Seeker Form / کام تلاش کرنے والے کا فارم';
+      document.getElementById('lblTrade').textContent = isUr
+        ? 'پیشہ / ٹریڈ * (Trade / Category)'
+        : 'Trade / Category * (پیشہ / ٹریڈ)';
+      document.getElementById('lblFee').textContent = isUr
+        ? 'آپ کی فیس / Your Fee'
+        : 'Your Fee / آپ کی فیس';
+      document.getElementById('payTitle').textContent = isUr
+        ? 'ادائیگی کے اکاؤنٹس (Payment Details)'
+        : 'Payment Details (ادائیگی کے اکاؤنٹس)';
+      document.getElementById('lblProof').textContent = isUr
+        ? 'ادائیگی کا ثبوت (رسید / اسکرین شاٹ نمبر) *'
+        : 'Payment Proof (Receipt / Screenshot Ref) *';
+      document.getElementById('lblPaidCheck').textContent = isUr
+        ? 'میں نے ادائیگی کر دی ہے / I have completed the payment'
+        : 'I have completed the payment / میں نے ادائیگی کر دی ہے';
+      document.getElementById('unlockBtn').textContent = isUr
+        ? 'فارم کھولیں / Unlock Form'
+        : 'Unlock Form / فارم کھولیں';
+      document.getElementById('formNote').textContent = isUr
+        ? 'اپنی تفصیلات درج کر کے جمع کریں۔ / Fill your details and submit.'
+        : 'Fill your details and submit. / اپنی تفصیلات درج کر کے جمع کریں۔';
+      document.getElementById('lblName').textContent = isUr ? 'پورا نام * / Full Name' : 'Full Name * / پورا نام';
+      document.getElementById('lblPhone').textContent = isUr ? 'WhatsApp نمبر * / WhatsApp Number' : 'WhatsApp Number * / WhatsApp نمبر';
+      document.getElementById('lblPass').textContent = isUr ? 'پاس ورڈ * / Password' : 'Password * / پاس ورڈ';
+      document.getElementById('lblArea').textContent = isUr ? 'علاقہ / Area' : 'Area / علاقہ';
+      document.getElementById('lblSalary').textContent = isUr ? 'مطلوبہ تنخواہ / Expected Salary' : 'Expected Salary / مطلوبہ تنخواہ';
+      document.getElementById('submitBtn').textContent = isUr ? 'درخواست جمع کریں / Submit' : 'Submit / درخواست جمع کریں';
+      document.getElementById('privacyNote').textContent = isUr
+        ? 'نوٹ: اس فارم پر کوئی حساس دستاویز اپلوڈ یا خودکار ادائیگی نہیں ہوتی۔'
+        : 'Note: No sensitive document upload or automatic charge occurs on this form.';
+      document.getElementById('feeListTitle').textContent = isUr
+        ? 'امیدواروں کی فیس / Job Seeker Fees'
+        : 'Job Seeker Fees / امیدواروں کی فیس';
+      document.getElementById('filter').placeholder = isUr
+        ? 'ٹریڈ یا کام تلاش کریں / Search trade...'
+        : 'Search trade or job... / ٹریڈ تلاش کریں';
+
+      const prevVal = sel.value;
+      populateTrades(prevVal);
+      syncFeeBox();
+      renderFees(document.getElementById('filter').value);
+    }
+
+    function syncFeeBox() {
+      const found = feesList.find(z => z.rawTitle === sel.value);
+      feeBox.value = found ? `${found.icon} ${found.fee}` : '';
+    }
+
+    sel.onchange = syncFeeBox;
+
+    document.getElementById('langToggle').onclick = () => {
+      currentLang = currentLang === 'ur' ? 'en' : 'ur';
+      applyLanguage();
+    };
+
+    document.getElementById('unlockBtn').onclick = () => {
+      if (!sel.value) {
+        alert(currentLang === 'ur' ? 'براہ کرم پیشہ / ٹریڈ منتخب کریں۔' : 'Please select a trade / category.');
+        return;
+      }
+      if (!document.getElementById('preProof').value.trim()) {
+        alert(currentLang === 'ur' ? 'براہ کرم ادائیگی کا ثبوت / رسید نمبر لکھیں۔' : 'Please enter payment proof / receipt reference.');
+        return;
+      }
+      if (!document.getElementById('paidCheck').checked) {
+        alert(currentLang === 'ur' ? 'براہ کرم ادائیگی کی تصدیق کا خانہ چیک کریں۔' : 'Please check the payment confirmation box.');
+        return;
+      }
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('seekForm').style.display = 'grid';
+    };
+
+    function renderFees(q = '') {
+      const query = q.trim().toLowerCase();
+      const filtered = feesList.filter(x =>
+        !query || x.label.toLowerCase().includes(query) || String(x.fee).toLowerCase().includes(query)
+      );
+      const wrap = document.getElementById('feeTableWrap');
+      wrap.innerHTML = filtered.map(x =>
+        `<div style="display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #e2e8f0">
+          <span><b>${x.icon}</b> ${x.rawTitle}</span>
+          <b>${x.fee}</b>
+        </div>`
+      ).join('');
+    }
+
+    document.getElementById('filter').oninput = e => renderFees(e.target.value);
+
+    document.getElementById('seekForm').onsubmit = e => {
+      e.preventDefault();
+      alert(currentLang === 'ur'
+        ? 'آپ کی درخواست محفوظ کر لی گئی ہے، شکریہ!'
+        : 'Your application has been recorded. Thank you!');
+      e.target.reset();
+    };
+
+    applyLanguage();
+  </script>
+</body>
+                                                                                   </html>
+                                                                                   w

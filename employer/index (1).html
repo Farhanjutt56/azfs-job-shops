@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ur" dir="rtl" id="empHtml">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AZFS Job Shops — Employer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10201C; --muted:#52645F; --green:#0B5D4B; --green-d:#073F33; --green-l:#E3F1EC;
+  --amber:#F2A900; --amber-d:#8A5A00; --amber-l:#FFF3D1;
+  --bg:#EDF2F0; --card:#FFFFFF; --line:#D0DCD8; --danger:#B42318; --danger-l:#FEE4E2; --ok:#067647;
+  --font-ur:'Noto Naskh Arabic','Segoe UI',Tahoma,serif;
+  --font-en:'Inter','Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ur);font-size:17px;line-height:1.9}
+html[lang="en"] body{font-family:var(--font-en);line-height:1.6;font-size:16px}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+.site-bar{background:var(--green-d);color:#fff}
+.site-bar-in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--amber);color:var(--green-d);display:grid;place-items:center;font-family:var(--font-en);font-weight:800;font-size:15px}
+.brand-name{font-family:var(--font-en);font-size:16px;letter-spacing:.2px}
+.bar-actions{display:flex;gap:8px;align-items:center}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;line-height:1.5}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+.hero{background:linear-gradient(160deg,var(--green-d) 0%,var(--green) 100%);color:#fff;padding:30px 16px 64px}
+.hero-in{max-width:960px;margin:0 auto}
+.hero h1{margin:0 0 6px;font-size:30px;line-height:1.7;font-weight:700}
+html[lang="en"] .hero h1{line-height:1.2;font-size:32px}
+.hero p{margin:0;max-width:620px;color:#D5EAE3;font-size:17px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0 0;padding:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:8px;font-size:15px;color:#fff}
+.trust svg{flex:none;width:20px;height:20px;color:var(--amber)}
+
+.wrap{max-width:960px;margin:-40px auto 40px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 6px 24px rgba(7,63,51,.07)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.step-no{flex:none;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:var(--font-en);font-weight:700;font-size:16px}
+.card.locked .step-no{background:#9DB1AB}
+.card-head h2{margin:0;font-size:21px;line-height:1.6}
+html[lang="en"] .card-head h2{font-size:20px;line-height:1.3}
+.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:16px}
+input[type=text],input[type=tel],input[type=search],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(11,93,75,.18)}
+input[readonly]{background:var(--green-l);font-weight:700;color:var(--green-d)}
+textarea{min-height:90px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid .full{grid-column:1/-1}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:25px}}
+
+.count-line{font-size:14px;color:var(--muted);margin:6px 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;max-height:210px;overflow-y:auto;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:#F8FBFA;margin:8px 0 4px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;line-height:1.7}
+.pill:hover{border-color:var(--green)}
+.pill.active{background:var(--green);border-color:var(--green);color:#fff}
+.pill small{opacity:.7;font-family:var(--font-en);margin-inline-start:6px}
+.empty{padding:14px;color:var(--muted);font-size:15px}
+
+.fee-tag{display:inline-block;margin-top:6px;background:var(--amber-l);color:var(--amber-d);border:1px solid #F5D27A;border-radius:10px;padding:4px 12px;font-size:14px}
+
+.pay-box{border:1.5px dashed var(--green);background:var(--green-l);border-radius:14px;padding:14px;margin-top:14px}
+.pay-box h3{margin:0 0 6px;font-size:18px;line-height:1.6}
+.pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #C5DDD5;flex-wrap:wrap}
+.pay-row:first-of-type{border-top:0}
+.pay-k{font-size:14px;color:var(--muted)}
+.pay-v{font-family:var(--font-en);font-weight:700;direction:ltr;unicode-bidi:plaintext}
+.copy{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:3px 14px;font:inherit;font-size:13px;cursor:pointer}
+.copy:hover{background:var(--green);color:#fff}
+
+.file-box{border:1.5px dashed var(--line);border-radius:12px;padding:12px;background:#fff}
+.shot-preview{display:none;margin-top:10px;max-width:220px;border-radius:10px;border:1px solid var(--line)}
+.check{display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;font-weight:600}
+.check input{width:22px;height:22px;margin-top:6px;accent-color:var(--green);flex:none}
+
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 24px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:var(--green);color:#fff;margin-top:14px;width:100%}
+.btn:hover{background:var(--green-d)}
+.btn.amber{background:var(--amber);color:#2B1B00}
+.btn.amber:hover{background:#D99700}
+
+.msg{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:15px;display:none}
+.msg.show{display:block}
+.msg.err{background:var(--danger-l);color:var(--danger);border:1px solid #F7B4AE}
+.msg.ok{background:#D1FADF;color:var(--ok);border:1px solid #9BE3B8}
+.msg.info{background:var(--amber-l);color:var(--amber-d);border:1px solid #F5D27A}
+
+#empForm{display:none}
+#empForm.open{display:block}
+.foot{text-align:center;color:var(--muted);font-size:14px;padding:6px 14px 30px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="site-bar">
+  <div class="site-bar-in">
+    <a class="brand" href="../index.html" aria-label="AZFS Job Shops">
+      <span class="brand-mark">AZ</span>
+      <span class="brand-name">AZFS Job Shops</span>
+    </a>
+    <div class="bar-actions">
+      <a class="btn-ghost" href="../index.html" id="empHome" data-i18n="home">ہوم</a>
+      <button type="button" class="btn-ghost" id="empLangBtn">🌐 English</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <h1 data-i18n="title">ملازم بھرتی کرنے والے کا فارم</h1>
+    <p data-i18n="sub">اپنی ضرورت کی کیٹگری چنیں، فیس ادا کریں اور اسامی پوسٹ کریں۔ آپ کی اسامی کام ڈھونڈنے والوں تک پہنچے گی۔</p>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="t1">ادائیگی کی تصدیق کے بعد پوسٹ</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="t2">سینکڑوں کیٹگریز</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="t3">اردو اور انگلش دونوں</span></li>
+    </ul>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section class="card" id="stepCat">
+    <div class="card-head"><span class="step-no">1</span><h2 data-i18n="s1">کیٹگری منتخب کریں</h2></div>
+    <input id="empCatSearch" type="search" data-ph="search" placeholder="کیٹگری تلاش کریں..." autocomplete="off" />
+    <div class="count-line" id="empStatus">Loading categories...</div>
+    <div class="pills" id="empPills" role="list"></div>
+
+    <div class="grid">
+      <div>
+        <label for="empRole" id="empLblCat">مطلوبہ کیٹگری / کام منتخب کریں *</label>
+        <select id="empRole"></select>
+      </div>
+      <div>
+        <label for="empFeeBox" id="empLblFee">مکمل فیس (100%)</label>
+        <input id="empFeeBox" type="text" readonly value="—" />
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="stepPay">
+    <div class="card-head"><span class="step-no">2</span><h2 data-i18n="s2">فیس ادا کریں</h2></div>
+
+    <div class="pay-box">
+      <h3 id="empPayHeading">ادائیگی کے اکاؤنٹس</h3>
+      <div class="pay-row"><span class="pay-k" id="lblAccName">اکاؤنٹ کا نام</span><span class="pay-v">Rehman sarwar</span></div>
+      <div class="pay-row"><span class="pay-k">JazzCash</span><span class="pay-v" id="jc">03096706294</span><button type="button" class="copy" data-copy="jc" data-i18n="copy">کاپی</button></div>
+      <div class="pay-row"><span class="pay-k">Easypaisa</span><span class="pay-v" id="ep">03174295912</span><button type="button" class="copy" data-copy="ep" data-i18n="copy">کاپی</button></div>
+      <div class="pay-row"><span class="pay-k" id="lblTill">Easypaisa Merchant Till Number</span><span class="pay-v" data-i18n="till">مانگنے پر دستیاب</span></div>
+    </div>
+
+    <label for="empScreenshot" id="empLblShot">ادائیگی کا اسکرین شاٹ لگائیں *</label>
+    <div class="file-box">
+      <input id="empScreenshot" type="file" accept="image/*" />
+      <img id="empShotPreview" class="shot-preview" alt="Payment Screenshot Preview" />
+    </div>
+
+    <label class="check" for="empPaidCheck">
+      <input id="empPaidCheck" type="checkbox" />
+      <span id="empLblPaid">میں نے فیس ادا کر کے اسکرین شاٹ لگا دیا ہے</span>
+    </label>
+
+    <button type="button" class="btn amber" id="empUnlockBtn">اسکرین شاٹ کے بعد فارم کھولیں</button>
+
+    <div class="msg info show" id="empLockedMsg">پہلے کیٹگری منتخب کریں، فیس ادا کر کے اسکرین شاٹ لگائیں اور کنفرم کریں — اس کے بعد ہی اسامی پوسٹ کرنے کا فارم کھلے گا۔</div>
+    <div class="msg err" id="empErr" role="alert"></div>
+  </section>
+
+  <section class="card locked" id="stepForm">
+    <div class="card-head"><span class="step-no">3</span><h2 data-i18n="s3">اسامی کی تفصیل</h2></div>
+    <div class="msg info show" id="formLockedHint" data-i18n="formLocked">یہ حصہ مرحلہ 1 اور 2 مکمل ہونے کے بعد کھلے گا۔</div>
+
+    <form id="empForm" novalidate>
+      <div class="msg ok show" id="empUnlockedMsg">اسکرین شاٹ لگ گیا — اب اسامی کی تفصیل درج کریں:</div>
+      <div class="grid">
+        <div>
+          <label for="fName" id="empLblName">ادارہ یا آپ کا نام *</label>
+          <input id="fName" name="employerName" type="text" required />
+        </div>
+        <div>
+          <label for="fPhone" id="empLblPhone">WhatsApp نمبر *</label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" required />
+        </div>
+        <div>
+          <label for="fArea" id="empLblArea">علاقہ / شہر *</label>
+          <input id="fArea" name="area" type="text" required />
+        </div>
+        <div>
+          <label for="fSalary" id="empLblSalary">تنخواہ کی حد</label>
+          <input id="fSalary" name="salary" type="text" />
+        </div>
+        <div class="full">
+          <label for="fDetails" id="empLblDetails">کام کی تفصیل</label>
+          <textarea id="fDetails" name="details"></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn" id="empSubmitBtn">اسامی پوسٹ کریں</button>
+      <div class="msg err" id="formErr" role="alert"></div>
+      <div class="msg ok" id="formOk" role="status"></div>
+    </form>
+  </section>
+
+  <p class="foot" data-i18n="foot">AZFS Job Shops — پاکستان میں کام دینے اور کام لینے والوں کا پلیٹ فارم</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var lang = 'ur';
+  try { var saved = localStorage.getItem('azfs_lang'); if (saved === 'en' || saved === 'ur') lang = saved; } catch (e) {}
+
+  var RAW = `عام مزدور|General Labourer|150
+تعمیراتی مزدور|Construction Worker|160
+بیلدار|Mason Helper (Beldar)|170
+لوڈر|Loader|180
+آن لوڈر|Unloader|190
+پیکنگ ورکر|Packing Worker|200
+گودام ورکر|Warehouse Worker|210
+صفائی والا|Cleaner|150
+گھر کی صفائی|Home Cleaner|160
+دفتر کی صفائی|Office Cleaner|170
+برتن دھونے والا|Dishwasher|180
+ہیلپر|Helper|190
+چوکیدار|Watchman|200
+مالی|Gardener (Mali)|210
+باغبان|Horticulturist|150
+سڑک کی صفائی کا ورکر|Street Sweeper|160
+کچرا اٹھانے والا|Waste Collector|170
+کار واش ورکر|Car Wash Worker|180
+گاڑی صاف کرنے والا|Vehicle Cleaner|190
+گھر اور دفتر کا معاون|Home & Office Assistant|200
+راج مستری|Head Mason (Raj Mistri)|280
+مستری کا ہیلپر|Mason Helper|220
+شٹرنگ مستری|Shuttering Mason|230
+سریا باندھنے والا|Steel Fixer|240
+ٹائل مستری|Tile Mason|250
+ماربل مستری|Marble Mason|260
+گرینائٹ مستری|Granite Mason|270
+پلاسٹر مستری|Plaster Mason|280
+اینٹوں کا کام کرنے والا|Bricklayer|220
+چھت ڈالنے والا|Roof Slab Worker|230
+پینٹر|Painter|240
+وال پینٹ ڈیزائنر|Wall Paint Designer|250
+وال پیپر لگانے والا|Wallpaper Fitter|260
+بڑھئی|Carpenter|270
+دروازے بنانے والا|Door Maker|280
+المونیم ورکر|Aluminum Worker|220
+شیشہ لگانے والا|Glass Fitter|230
+ویلڈر|Welder|240
+آئرن گیٹ بنانے والا|Iron Gate Maker|250
+پلمبر|Plumber|260
+الیکٹریشن|Electrician|270
+سولر پینل ٹیکنیشن|Solar Panel Technician|280
+سیلنگ ورکر|Ceiling Worker|220
+واٹر پروفنگ ورکر|Waterproofing Worker|230
+کار ڈرائیور|Car Driver|270
+ہیوی ڈرائیور|Heavy Vehicle Driver|280
+ٹرک ڈرائیور|Truck Driver|290
+بس ڈرائیور|Bus Driver|300
+وین ڈرائیور|Van Driver|310
+رکشہ ڈرائیور|Rickshaw Driver|250
+موٹر سائیکل رائیڈر|Motorcycle Rider|260
+ڈلیوری رائیڈر|Delivery Rider|270
+ٹیکسی ڈرائیور|Taxi Driver|280
+ٹریکٹر ڈرائیور|Tractor Driver|290
+فورک لفٹ آپریٹر|Forklift Operator|300
+کرین آپریٹر|Crane Operator|310
+ایکسکیویٹر آپریٹر|Excavator Operator|250
+کار مکینک|Car Mechanic|260
+ڈیزل مکینک|Diesel Mechanic|270
+موٹر سائیکل مکینک|Bike Mechanic|280
+آٹو الیکٹریشن|Auto Electrician|290
+آٹو پینٹر|Auto Painter|300
+ڈینٹر|Denter|310
+ٹائر پنکچر والا|Tyre Puncture Repair|250
+ٹائر فٹر|Tyre Fitter|260
+وہیل الائنمنٹ ٹیکنیشن|Wheel Alignment Tech|270
+کار AC مکینک|Car AC Mechanic|280
+بیٹری ٹیکنیشن|Battery Technician|290
+کار واش اور ڈیٹیلنگ|Car Wash & Detailing|300
+فیکٹری ورکر|Factory Worker|290
+مشین آپریٹر|Machine Operator|230
+پروڈکشن ورکر|Production Worker|240
+کوالٹی چیکر|Quality Checker|250
+پیکنگ مشین آپریٹر|Packing Machine Operator|260
+گارمنٹس ورکر|Garments Worker|270
+کپڑا کاٹنے والا|Cloth Cutter|280
+سلائی مشین آپریٹر|Sewing Machine Operator|290
+فوڈ فیکٹری ورکر|Food Factory Worker|230
+پلاسٹک فیکٹری ورکر|Plastic Factory Worker|240
+پیپر فیکٹری ورکر|Paper Factory Worker|250
+اسٹیل فیکٹری ورکر|Steel Factory Worker|260
+کیمیکل فیکٹری ورکر|Chemical Factory Worker|270
+پرنٹنگ پریس ورکر|Printing Press Worker|280
+CNC آپریٹر|CNC Operator|290
+لیتھ مشین آپریٹر|Lathe Machine Operator|230
+ملنگ مشین آپریٹر|Milling Machine Operator|240
+بوائلر آپریٹر|Boiler Operator|250
+پیکنگ سپروائزر|Packing Supervisor|260
+فیکٹری سپروائزر|Factory Supervisor|270
+دکاندار|Shopkeeper|270
+سیلز مین|Salesman|280
+سیلز گرل|Salesgirl|220
+کیشیئر|Cashier|230
+سپر اسٹور ورکر|Super Store Worker|240
+اسٹور کیپر|Storekeeper|250
+اسٹاک کنٹرولر|Stock Controller|260
+مارکیٹنگ ورکر|Marketing Worker|270
+مارکیٹنگ مینیجر|Marketing Manager|280
+سیلز مینیجر|Sales Manager|220
+شاپ اسسٹنٹ|Shop Assistant|230
+موبائل شاپ ورکر|Mobile Shop Worker|240
+موبائل ریپیئرنگ ٹیکنیشن|Mobile Repair Technician|250
+الیکٹرانکس ریپیئرنگ|Electronics Repair|260
+کمپیوٹر شاپ ورکر|Computer Shop Worker|270
+گودام انچارج|Warehouse Incharge|280
+خریداری اسسٹنٹ|Purchase Assistant|220
+ڈسٹری بیوشن ورکر|Distribution Worker|230
+آرڈر بکنگ ورکر|Order Booking Worker|240
+کسٹمر سروس نمائندہ|Customer Service Rep|250
+باورچی|Cook|260
+اسسٹنٹ باورچی|Assistant Cook|270
+روٹی بنانے والا|Roti Maker|280
+نان بائی|Nanbai|220
+تندورچی|Tandoorchi|230
+ویٹر|Waiter|240
+ویٹریس|Waitress|250
+ہوٹل ریسیپشنسٹ|Hotel Receptionist|260
+ہوٹل مینیجر|Hotel Manager|270
+کچن ہیلپر|Kitchen Helper|280
+برتن دھونے والا (ہوٹل)|Kitchen Dishwasher|220
+باربی کیو کاریگر|BBQ Chef|230
+پیزا میکر|Pizza Maker|240
+بیکر|Baker|250
+کیک ڈیکوریٹر|Cake Decorator|260
+پیسٹری شیف|Pastry Chef|270
+چائے بنانے والا|Tea Maker|280
+جوس بنانے والا|Juice Maker|220
+فوڈ ڈلیوری ورکر|Food Delivery Worker|230
+کیٹرنگ ورکر|Catering Worker|240
+درزی|Tailor|260
+لیڈیز ٹیلر|Ladies Tailor|270
+ماسٹر درزی|Master Tailor|280
+کڑھائی کرنے والا|Embroidery Worker|290
+فیشن ڈیزائنر|Fashion Designer|230
+کپڑوں کا کٹنگ ماسٹر|Cutting Master|240
+استری کرنے والا|Ironing Worker|250
+لانڈری ورکر|Laundry Worker|260
+ڈرائی کلیننگ ورکر|Dry Cleaning Worker|270
+موچی|Cobbler|280
+جوتا بنانے والا|Shoe Maker|290
+جوتا مرمت کرنے والا|Shoe Repairer|230
+حجام|Barber|240
+ہیئر ڈریسر|Hairdresser|250
+بیوٹیشن|Beautician|260
+میک اپ آرٹسٹ|Makeup Artist|270
+مہندی آرٹسٹ|Mehndi Artist|280
+مساج تھراپسٹ|Massage Therapist|290
+جم ٹرینر|Gym Trainer|230
+فٹنس انسٹرکٹر|Fitness Instructor|240
+سکیورٹی گارڈ|Security Guard|280
+سکیورٹی سپروائزر|Security Supervisor|290
+CCTV آپریٹر|CCTV Operator|300
+فائر سیفٹی ورکر|Fire Safety Worker|310
+فائر فائٹر|Firefighter|320
+سیفٹی آفیسر|Safety Officer|260
+گیٹ کیپر|Gatekeeper|270
+پارکنگ اٹینڈنٹ|Parking Attendant|280
+آفس بوائے|Office Boy|310
+آفس اسسٹنٹ|Office Assistant|320
+ریسیپشنسٹ|Receptionist|330
+ڈیٹا انٹری آپریٹر|Data Entry Operator|340
+کمپیوٹر آپریٹر|Computer Operator|280
+کمپیوٹر ٹائپسٹ|Computer Typist|290
+کال سینٹر ایجنٹ|Call Center Agent|300
+ٹیلی مارکیٹر|Telemarketer|310
+اکاؤنٹنٹ|Accountant|320
+اسسٹنٹ اکاؤنٹنٹ|Assistant Accountant|330
+آڈٹ اسسٹنٹ|Audit Assistant|340
+HR آفیسر|HR Officer|280
+HR مینیجر|HR Manager|290
+آفس مینیجر|Office Manager|300
+ایڈمن آفیسر|Admin Officer|310
+سیکرٹری|Secretary|320
+پرچیز آفیسر|Purchase Officer|330
+ڈسپیچ آفیسر|Dispatch Officer|340
+ریکارڈ کیپر|Record Keeper|280
+سپروائزر|Supervisor|290
+برانچ مینیجر|Branch Manager|300
+آپریشنز مینیجر|Operations Manager|310
+ویب ڈویلپر|Web Developer|390
+سافٹ ویئر ڈویلپر|Software Developer|400
+موبائل ایپ ڈویلپر|Mobile App Developer|410
+گرافک ڈیزائنر|Graphic Designer|350
+ویڈیو ایڈیٹر|Video Editor|360
+فوٹو ایڈیٹر|Photo Editor|370
+فوٹوگرافر|Photographer|380
+ویڈیو گرافر|Videographer|390
+سوشل میڈیا مینیجر|Social Media Manager|400
+ڈیجیٹل مارکیٹر|Digital Marketer|410
+SEO ایکسپرٹ|SEO Expert|350
+ویب ڈیزائنر|Web Designer|360
+UI/UX ڈیزائنر|UI/UX Designer|370
+نیٹ ورک ٹیکنیشن|Network Technician|380
+کمپیوٹر ہارڈویئر ٹیکنیشن|Computer Hardware Tech|390
+سافٹ ویئر ٹیکنیشن|Software Technician|400
+موبائل ایپ ٹیسٹر|Mobile App Tester|410
+آن لائن کسٹمر سپورٹ|Online Customer Support|350
+ورچوئل اسسٹنٹ|Virtual Assistant|360
+کانٹینٹ رائٹر|Content Writer|370
+اسکول ٹیچر|School Teacher|330
+کالج ٹیچر|College Teacher|340
+یونیورسٹی لیکچرر|University Lecturer|350
+قرآن ٹیچر|Quran Teacher|360
+عربی ٹیچر|Arabic Teacher|300
+انگلش ٹیچر|English Teacher|310
+اردو ٹیچر|Urdu Teacher|320
+ریاضی ٹیچر|Math Teacher|330
+سائنس ٹیچر|Science Teacher|340
+کمپیوٹر ٹیچر|Computer Teacher|350
+ٹیوشن ٹیچر|Tuition Teacher|360
+اکیڈمی ٹیچر|Academy Teacher|300
+پرنسپل|Principal|310
+وائس پرنسپل|Vice Principal|320
+اسکول کلرک|School Clerk|330
+لائبریرین|Librarian|340
+لیب اسسٹنٹ|Lab Assistant|350
+ٹریننگ انسٹرکٹر|Training Instructor|360
+ڈرائیونگ انسٹرکٹر|Driving Instructor|300
+اسکل ٹرینر|Skill Trainer|310
+ڈاکٹر|Doctor|420
+ڈینٹسٹ|Dentist|430
+نرس|Nurse|440
+لیڈی ہیلتھ ورکر|Lady Health Worker|450
+ڈسپنسر|Dispenser|460
+فارمیسی اسسٹنٹ|Pharmacy Assistant|400
+فارماسسٹ|Pharmacist|410
+لیب ٹیکنیشن|Lab Technician|420
+ایکسرے ٹیکنیشن|X-Ray Technician|430
+الٹراساؤنڈ ٹیکنیشن|Ultrasound Technician|440
+فزیوتھراپسٹ|Physiotherapist|450
+میڈیکل ریسیپشنسٹ|Medical Receptionist|460
+ہسپتال اٹینڈنٹ|Hospital Attendant|400
+وارڈ بوائے|Ward Boy|410
+OT ٹیکنیشن|OT Technician|420
+ایمبولینس ڈرائیور|Ambulance Driver|430
+ڈینٹل ٹیکنیشن|Dental Technician|440`;
+  var CATEGORIES = RAW.trim().split('\n').map(function (line) {
+    var p = line.split('|');
+    return { ur: p[0].trim(), en: p[1].trim(), fee: parseInt(p[2], 10) };
+  });
+
+  var T = {
+    ur: {
+      home: 'ہوم', title: 'ملازم بھرتی کرنے والے کا فارم',
+      sub: 'اپنی ضرورت کی کیٹگری چنیں، فیس ادا کریں اور اسامی پوسٹ کریں۔ آپ کی اسامی کام ڈھونڈنے والوں تک پہنچے گی۔',
+      t1: 'ادائیگی کی تصدیق کے بعد پوسٹ', t2: 'سینکڑوں کیٹگریز', t3: 'اردو اور انگلش دونوں',
+      s1: 'کیٹگری منتخب کریں', s2: 'فیس ادا کریں', s3: 'اسامی کی تفصیل',
+      search: 'کیٹگری تلاش کریں...',
+      cat: 'مطلوبہ کیٹگری / کام منتخب کریں *', choose: '— کیٹگری منتخب کریں —',
+      fee: 'مکمل فیس (100%)', rs: 'روپے',
+      pay: 'ادائیگی کے اکاؤنٹس', acc: 'اکاؤنٹ کا نام', till: 'مانگنے پر دستیاب', till_lbl: 'ایزی پیسہ مرچنٹ ٹل نمبر',
+      copy: 'کاپی', copied: 'کاپی ہو گیا',
+      shot: 'ادائیگی کا اسکرین شاٹ لگائیں *', paid: 'میں نے فیس ادا کر کے اسکرین شاٹ لگا دیا ہے',
+      unlock: 'اسکرین شاٹ کے بعد فارم کھولیں',
+      locked: 'پہلے کیٹگری منتخب کریں، فیس ادا کر کے اسکرین شاٹ لگائیں اور کنفرم کریں — اس کے بعد ہی اسامی پوسٹ کرنے کا فارم کھلے گا۔',
+      formLocked: 'یہ حصہ مرحلہ 1 اور 2 مکمل ہونے کے بعد کھلے گا۔',
+      unlocked: 'اسکرین شاٹ لگ گیا — اب اسامی کی تفصیل درج کریں:',
+      name: 'ادارہ یا آپ کا نام *', phone: 'WhatsApp نمبر *', area: 'علاقہ / شہر *', salary: 'تنخواہ کی حد', details: 'کام کی تفصیل',
+      submit: 'اسامی پوسٹ کریں',
+      eCat: 'پہلے کیٹگری منتخب کریں۔', eShot: 'ادائیگی کا اسکرین شاٹ لگائیں۔', eCheck: 'تصدیق کا باکس ٹک کریں۔',
+      eForm: 'نام، WhatsApp نمبر اور علاقہ لازمی ہیں۔', ePhone: 'WhatsApp نمبر درست لکھیں (کم از کم 10 ہندسے)۔',
+      okPost: 'آپ کی اسامی محفوظ ہو گئی۔ ادائیگی کی تصدیق کے بعد یہ شائع ہو گی۔',
+      count: function (n, t) { return n + ' / ' + t + ' کیٹگریز'; },
+      none: 'کوئی کیٹگری نہیں ملی۔ دوسرا لفظ لکھ کر دیکھیں۔',
+      foot: 'AZFS Job Shops — پاکستان میں کام دینے اور کام لینے والوں کا پلیٹ فارم',
+      langBtn: '🌐 English'
+    },
+    en: {
+      home: 'Home', title: 'Employer Form',
+      sub: 'Pick the category you need, pay the fee and post your job. Your job reaches people who are looking for work.',
+      t1: 'Posted after payment is verified', t2: 'Hundreds of categories', t3: 'Urdu and English both',
+      s1: 'Choose a category', s2: 'Pay the fee', s3: 'Job details',
+      search: 'Search category...',
+      cat: 'Select the category / job you need *', choose: '— Select a category —',
+      fee: 'Full fee (100%)', rs: 'Rs',
+      pay: 'Payment accounts', acc: 'Account Name', till: 'Available on request', till_lbl: 'Easypaisa Merchant Till Number',
+      copy: 'Copy', copied: 'Copied',
+      shot: 'Attach payment screenshot *', paid: 'I have paid the fee and attached the screenshot',
+      unlock: 'Open the form after the screenshot',
+      locked: 'First choose a category, pay the fee, attach the screenshot and confirm. Only then the job posting form will open.',
+      formLocked: 'This part opens after steps 1 and 2 are done.',
+      unlocked: 'Screenshot attached. Now enter the job details:',
+      name: 'Company or your name *', phone: 'WhatsApp number *', area: 'Area / City *', salary: 'Salary range', details: 'Job description',
+      submit: 'Post job',
+      eCat: 'Choose a category first.', eShot: 'Attach the payment screenshot.', eCheck: 'Tick the confirmation box.',
+      eForm: 'Name, WhatsApp number and area are required.', ePhone: 'Enter a valid WhatsApp number (at least 10 digits).',
+      okPost: 'Your job is saved. It will be published after payment is verified.',
+      count: function (n, t) { return n + ' of ' + t + ' categories'; },
+      none: 'No category found. Try a different word.',
+      foot: 'AZFS Job Shops — a platform for people who give work and people who want work in Pakistan',
+      langBtn: '🌐 اردو'
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var role = $('empRole'), feeBox = $('empFeeBox'), pills = $('empPills'), search = $('empCatSearch');
+  var unlocked = false;
+
+  function t(k) { return T[lang][k]; }
+  function label(c) { return lang === 'ur' ? c.ur : c.en; }
+  function feeText(n) { return lang === 'ur' ? n + ' ' + t('rs') : t('rs') + ' ' + n; }
+  function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
+
+  function showMsg(id, text) { var el = $(id); el.textContent = text; el.classList.add('show'); }
+  function hideMsg(id) { $(id).classList.remove('show'); }
+
+  function renderSelect() {
+    var cur = role.value;
+    role.innerHTML = '';
+    var o = document.createElement('option'); o.value = ''; o.textContent = t('choose'); role.appendChild(o);
+    CATEGORIES.forEach(function (c, i) {
+      var op = document.createElement('option'); op.value = String(i); op.textContent = label(c); role.appendChild(op);
+    });
+    role.value = cur;
+    updateFee();
+  }
+
+  function renderPills() {
+    var q = search.value.trim().toLowerCase();
+    pills.innerHTML = '';
+    var shown = 0;
+    CATEGORIES.forEach(function (c, i) {
+      if (q && c.ur.toLowerCase().indexOf(q) === -1 && c.en.toLowerCase().indexOf(q) === -1) return;
+      shown++;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill' + (role.value === String(i) ? ' active' : '');
+      b.textContent = label(c);
+      b.addEventListener('click', function () {
+        role.value = String(i);
+        updateFee();
+        renderPills();
+        hideMsg('empErr');
+      });
+      pills.appendChild(b);
+    });
+    if (!shown) { var d = document.createElement('div'); d.className = 'empty'; d.textContent = t('none'); pills.appendChild(d); }
+    setText('empStatus', t('count')(shown, CATEGORIES.length));
+  }
+
+  function updateFee() {
+    if (role.value === '') { feeBox.value = '—'; return; }
+    feeBox.value = feeText(CATEGORIES[+role.value].fee);
+  }
+
+  function applyLang() {
+    var h = $('empHtml');
+    h.lang = lang; h.dir = lang === 'ur' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = T[lang][el.getAttribute('data-i18n')]; if (v) el.textContent = v; });
+    document.querySelectorAll('[data-ph]').forEach(function (el) { el.placeholder = T[lang][el.getAttribute('data-ph')]; });
+    setText('empLblCat', t('cat')); setText('empLblFee', t('fee')); setText('empPayHeading', t('pay'));
+    setText('lblAccName', t('acc')); setText('lblTill', t('till_lbl')); setText('empLblShot', t('shot'));
+    setText('empLblPaid', t('paid')); setText('empUnlockBtn', t('unlock')); setText('empLockedMsg', t('locked'));
+    setText('empUnlockedMsg', t('unlocked')); setText('empLblName', t('name')); setText('empLblPhone', t('phone'));
+    setText('empLblArea', t('area')); setText('empLblSalary', t('salary')); setText('empLblDetails', t('details'));
+    setText('empSubmitBtn', t('submit')); setText('empLangBtn', t('langBtn'));
+    document.title = 'AZFS Job Shops — ' + (lang === 'ur' ? 'ملازم' : 'Employer');
+    renderSelect(); renderPills();
+    hideMsg('empErr'); hideMsg('formErr');
+  }
+
+  $('empLangBtn').addEventListener('click', function () {
+    lang = lang === 'ur' ? 'en' : 'ur';
+    try { localStorage.setItem('azfs_lang', lang); } catch (e) {}
+    applyLang();
+  });
+
+  search.addEventListener('input', renderPills);
+  role.addEventListener('change', function () { updateFee(); renderPills(); hideMsg('empErr'); });
+
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var txt = $(b.getAttribute('data-copy')).textContent.trim();
+      var done = function () { var old = b.textContent; b.textContent = t('copied'); setTimeout(function () { b.textContent = old; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); } else { done(); }
+    });
+  });
+
+  var shotInput = $('empScreenshot'), shotPrev = $('empShotPreview');
+  shotInput.addEventListener('change', function () {
+    var f = shotInput.files && shotInput.files[0];
+    if (f && f.type.indexOf('image/') === 0) {
+      shotPrev.src = URL.createObjectURL(f); shotPrev.style.display = 'block'; hideMsg('empErr');
+    } else { shotPrev.style.display = 'none'; shotPrev.removeAttribute('src'); }
+  });
+
+  $('empUnlockBtn').addEventListener('click', function () {
+    if (role.value === '') { showMsg('empErr', t('eCat')); $('stepCat').scrollIntoView({ block: 'start' }); return; }
+    if (!shotInput.files || !shotInput.files[0]) { showMsg('empErr', t('eShot')); return; }
+    if (!$('empPaidCheck').checked) { showMsg('empErr', t('eCheck')); return; }
+    hideMsg('empErr'); hideMsg('empLockedMsg');
+    unlocked = true;
+    $('stepForm').classList.remove('locked');
+    hideMsg('formLockedHint');
+    $('empForm').classList.add('open');
+    $('stepForm').scrollIntoView({ block: 'start' });
+  });
+
+  $('empForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!unlocked) return;
+    hideMsg('formErr'); hideMsg('formOk');
+    var f = e.target;
+    var name = f.employerName.value.trim(), phone = f.phone.value.trim(), area = f.area.value.trim();
+    if (!name || !phone || !area) { showMsg('formErr', t('eForm')); return; }
+    if (phone.replace(/\D/g, '').length < 10) { showMsg('formErr', t('ePhone')); return; }
+    var c = CATEGORIES[+role.value];
+    var rec = {
+      id: 'emp_' + Date.now(), createdAt: new Date().toISOString(),
+      categoryUr: c.ur, categoryEn: c.en, fee: c.fee,
+      employerName: name, phone: phone, area: area,
+      salary: f.salary.value.trim(), details: f.details.value.trim(),
+      screenshotName: shotInput.files[0].name, status: 'pending'
+    };
+    try {
+      var list = JSON.parse(localStorage.getItem('azfs_employer_posts') || '[]');
+      list.push(rec);
+      localStorage.setItem('azfs_employer_posts', JSON.stringify(list));
+    } catch (err) {}
+    showMsg('formOk', t('okPost'));
+    f.reset();
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>

@@ -1,278 +1,287 @@
+<!doctype html>
+<html lang="ur" dir="rtl" id="jsHtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AZFS Job Shops — Job Seeker</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .wrap{max-width:780px;margin:18px auto;padding:14px}
+    .top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+    .lang-btn{padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;cursor:pointer}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#f1f5f9;border:1px solid #cbd5e1;font-size:13px;color:#0f172a;cursor:pointer}
+    .pill.active{background:#0f172a;color:#fff;border-color:#0f172a}
+    .pay-box{margin-top:12px;padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1}
+    .locked-note{margin-top:10px;padding:10px;border-radius:8px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;font-size:14px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top-bar">
+      <a href="../index.html" id="jsHome">← ہوم / Home</a>
+      <button type="button" class="lang-btn" id="jsLangBtn">🌐 English / اردو</button>
+    </div>
+
+    <section class="card">
+      <h1 id="jsTitle">کام تلاش کرنے والے کا فارم / Job Seeker</h1>
+      <div class="pills" id="jsPills"></div>
+
+      <div id="jsPaymentStep">
+        <div class="grid">
+          <div>
+            <label id="jsLblCat">کیٹگری / کام منتخب کریں *</label>
+            <select id="trade"></select>
+          </div>
+          <div>
+            <label id="jsLblFee">مقررہ فیس / Fee</label>
+            <input id="feeBox" type="text" readonly />
+          </div>
+        </div>
+
+        <div class="pay-box">
+          <b id="jsPayHeading">ادائیگی کے اکاؤنٹس / Payment Details</b><br/>
+          <small><b>Account Name:</b> Rehman sarwar</small><br/>
+          <small><b>JazzCash:</b> 03096706294</small><br/>
+          <small><b>Easypaisa:</b> 03174295912</small><br/>
+          <small><b>Easypaisa Merchant Till Number:</b> Available on request</small>
+        </div>
+
+        <div style="margin-top:12px">
+          <label id="jsLblProof">ادائیگی کا ثبوت / رسید نمبر *</label>
+          <input id="preProof" type="text" placeholder="رسید نمبر یا ٹرانزیکشن آئی ڈی / Receipt or Trx ID" />
+        </div>
+
+        <div style="margin-top:10px">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input id="paidCheck" type="checkbox" />
+            <span id="jsLblPaid">میں نے فیس ادا کر دی ہے / I have paid the fee</span>
+          </label>
+        </div>
+
+        <div style="margin-top:12px">
+          <button type="button" class="btn" id="unlockBtn">فیس کے بعد فارم کھولیں / Unlock Form After Payment</button>
+        </div>
+
+        <div class="locked-note" id="jsLockedMsg">
+          پہلے کیٹگری منتخب کریں، فیس ادا کر کے رسید نمبر لکھیں اور کنفرم کریں — اس کے بعد ہی آگے کا فارم کھلے گا۔
+        </div>
+      </div>
+
+      <form id="seekForm" class="grid" style="display:none;margin-top:16px">
+        <div class="full">
+          <b id="jsUnlockedMsg">فیس کی تصدیق ہو گئی — اب اپنی مکمل تفصیل درج کریں:</b>
+        </div>
+        <div>
+          <label id="jsLblName">پورا نام / Full Name *</label>
+          <input name="fullName" required />
+        </div>
+        <div>
+          <label id="jsLblPhone">WhatsApp نمبر / WhatsApp Number *</label>
+          <input name="phone" required />
+        </div>
+        <div>
+          <label id="jsLblPass">پاس ورڈ / Password *</label>
+          <input type="password" name="password" required />
+        </div>
+        <div>
+          <label id="jsLblArea">علاقہ / Area</label>
+          <input name="area" />
+        </div>
+        <div>
+          <label id="jsLblSalary">مطلوبہ تنخواہ / Expected Salary</label>
+          <input name="expectedSalary" />
+        </div>
+        <div class="full">
+          <button type="submit" class="btn green" id="jsSubmitBtn">درخواست جمع کریں / Submit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h2 id="jsFeeListTitle">کیٹگریز اور فیس / Categories &amp; Fees</h2>
+      <div style="margin:10px 0">
+        <input id="filter" type="text" placeholder="تلاش کریں / Search..." />
+      </div>
+      <div id="feeTableWrap"></div>
+    </section>
+  </main>
+
+  <script src="../config.js"></script>
+  <script src="../shared-data.js"></script>
   <script>
-    let currentLang = 'ur';
+    (function () {
+      let lang = 'ur';
 
-    const emojiMap = [
-      { keys: ['driver', 'ڈرائیور', 'ڈرائور', 'car', 'bike', 'rider'], icon: '🚗' },
-      { keys: ['electric', 'الیکٹریشن', 'بجلی'], icon: '⚡' },
-      { keys: ['plumb', 'پلمبر'], icon: '🔧' },
-      { keys: ['sale', 'shop', 'سیلز', 'دکان', 'اسٹور', 'retail', 'cashier'], icon: '🛍️' },
-      { keys: ['guard', 'سکیورٹی', 'گارڈ', 'watchman'], icon: '🛡️' },
-      { keys: ['cook', 'chef', 'کک', 'باورچی', 'kitchen', 'food'], icon: '👨‍🍳' },
-      { keys: ['tech', 'mobile', 'ٹیکنیشن', 'موبائل', 'repair', 'mechanic'], icon: '🛠️' },
-      { keys: ['helper', 'labour', 'labor', 'ہیلپر', 'مزدور', 'ورکر'], icon: '👷' },
-      { keys: ['clean', 'صفائی', 'maid', 'cleaner'], icon: '🧹' },
-      { keys: ['office', 'account', 'computer', 'آفس', 'کمپیوٹر', 'data'], icon: '💼' }
-    ];
+      const emojis = [
+        { k: ['driver', 'ڈرائیور', 'ڈرائور', 'rider', 'bike'], e: '🚗' },
+        { k: ['electric', 'الیکٹریشن', 'بجلی'], e: '⚡' },
+        { k: ['plumb', 'پلمبر'], e: '🔧' },
+        { k: ['sale', 'shop', 'سیلز', 'دکان', 'cashier'], e: '🛍️' },
+        { k: ['guard', 'گارڈ', 'سکیورٹی'], e: '🛡️' },
+        { k: ['cook', 'chef', 'کک', 'food'], e: '👨‍🍳' },
+        { k: ['tech', 'mobile', 'ٹیکنیشن', 'موبائل', 'repair'], e: '🛠️' },
+        { k: ['helper', 'labour', 'labor', 'ہیلپر', 'مزدور'], e: '👷' },
+        { k: ['clean', 'صفائی', 'maid'], e: '🧹' },
+        { k: ['office', 'computer', 'آفس', 'کمپیوٹر'], e: '💼' }
+      ];
 
-    function getEmojiForCategory(name = '') {
-      const lower = String(name).toLowerCase();
-      for (const item of emojiMap) {
-        if (item.keys.some(k => lower.includes(k))) return item.icon;
+      function getEmoji(text) {
+        const low = String(text || '').toLowerCase();
+        for (const item of emojis) {
+          if (item.k.some(w => low.includes(w))) return item.e;
+        }
+        return '📌';
       }
-      return '📌';
-    }
 
-    const fallbackData = {
-      fees: [
+      const defaults = [
         { category: 'ڈرائیور / Driver', fee: 'PKR 500' },
         { category: 'الیکٹریشن / Electrician', fee: 'PKR 500' },
         { category: 'پلمبر / Plumber', fee: 'PKR 500' },
-        { category: 'سیلز و شاپ اسٹاف / Sales & Shop', fee: 'PKR 400' },
+        { category: 'سیلز و شاپ / Sales & Shop', fee: 'PKR 400' },
         { category: 'سکیورٹی گارڈ / Security Guard', fee: 'PKR 400' },
-        { category: 'کک / Cook & Kitchen', fee: 'PKR 500' },
+        { category: 'کک / Cook', fee: 'PKR 500' },
         { category: 'ٹیکنیشن / Technician', fee: 'PKR 500' },
         { category: 'ہیلپر / Helper & Labour', fee: 'PKR 300' }
-      ]
-    };
+      ];
 
-    const rawSrc = (window.AZFS_DATA && Array.isArray(window.AZFS_DATA.fees) && window.AZFS_DATA.fees.length)
-      ? window.AZFS_DATA
-      : (window.AZFS_CONFIG && Array.isArray(window.AZFS_CONFIG.fees) && window.AZFS_CONFIG.fees.length)
-        ? window.AZFS_CONFIG
-        : fallbackData;
+      const sourceFees = (window.AZFS_DATA && Array.isArray(window.AZFS_DATA.fees) && window.AZFS_DATA.fees.length)
+        ? window.AZFS_DATA.fees
+        : (window.AZFS_CONFIG && Array.isArray(window.AZFS_CONFIG.fees) && window.AZFS_CONFIG.fees.length)
+          ? window.AZFS_CONFIG.fees
+          : defaults;
 
-    const feesList = rawSrc.fees.map(item => {
-      const title = item.category || item.title || item.name || 'General Work';
-      const icon = item.emoji || getEmojiForCategory(title);
-      return {
-        rawTitle: title,
-        icon,
-        label: `${icon} ${title}`,
-        fee: item.fee || item.amount || 'PKR 500'
-      };
-    });
-
-    const sel = document.getElementById('trade');
-    const feeBox = document.getElementById('feeBox');
-    const previewWrap = document.getElementById('categoryPreview');
-    const step1Box = document.getElementById('step1');
-    const seekForm = document.getElementById('seekForm');
-
-    const statusBanner = document.createElement('div');
-    statusBanner.id = 'approvalStatusBox';
-    statusBanner.style.cssText = 'margin-top:12px;padding:10px 12px;border-radius:8px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;font-size:14px;';
-    step1Box.insertAdjacentElement('afterend', statusBanner);
-
-    function getApprovals() {
-      try {
-        return JSON.parse(localStorage.getItem('azfs_approved_payments') || '{}');
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function getPendingList() {
-      try {
-        return JSON.parse(localStorage.getItem('azfs_pending_payments') || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function savePendingPayment(proofRef, tradeName) {
-      const list = getPendingList();
-      if (!list.some(item => item.ref === proofRef)) {
-        list.push({
-          ref: proofRef,
-          trade: tradeName,
-          status: 'PENDING_ADMIN_APPROVAL',
-          createdAt: new Date().toISOString()
-        });
-        localStorage.setItem('azfs_pending_payments', JSON.stringify(list));
-      }
-    }
-
-    function isPaymentApprovedByAdmin(proofRef) {
-      const approvals = getApprovals();
-      return Boolean(proofRef && approvals[proofRef] === true);
-    }
-
-    function refreshApprovalUI() {
-      const ref = document.getElementById('preProof').value.trim();
-      const approved = isPaymentApprovedByAdmin(ref);
-      const pendingList = getPendingList();
-      const isPending = ref && pendingList.some(item => item.ref === ref);
-
-      if (approved) {
-        statusBanner.style.background = '#dcfce7';
-        statusBanner.style.color = '#14532d';
-        statusBanner.style.borderColor = '#22c55e';
-        statusBanner.textContent = currentLang === 'ur'
-          ? `منظور شدہ (${ref}): ایڈمن نے پیمنٹ اپروو کر دی ہے، اب آپ فارم بھر سکتے ہیں۔`
-          : `Approved (${ref}): Admin approved your payment. You can now fill the form.`;
-        step1Box.style.display = 'none';
-        seekForm.style.display = 'grid';
-      } else {
-        seekForm.style.display = 'none';
-        step1Box.style.display = 'block';
-        statusBanner.style.background = '#fef3c7';
-        statusBanner.style.color = '#78350f';
-        statusBanner.style.borderColor = '#f59e0b';
-        if (isPending) {
-          statusBanner.textContent = currentLang === 'ur'
-            ? `زیرِ غور (Pending Approval): رسید "${ref}" جمع ہے، لیکن ایڈمن نے ابھی اپروو نہیں کی۔ اپروول کے بغیر فارم نہیں کھلے گا۔`
-            : `Pending Approval: Receipt "${ref}" is waiting for admin approval. Form stays locked until admin approves.`;
-        } else {
-          statusBanner.textContent = currentLang === 'ur'
-            ? 'نوٹ: جب تک ایڈمن آپ کی پیمنٹ/رسید اپروو نہ کرے، فارم خودکار طور پر نہیں کھلے گا۔'
-            : 'Note: Form will not open until admin approves your payment reference.';
-        }
-      }
-    }
-
-    function populateTrades(selectedVal) {
-      sel.innerHTML = '';
-      const defOpt = document.createElement('option');
-      defOpt.value = '';
-      defOpt.textContent = currentLang === 'ur'
-        ? '-- پیشہ / ٹریڈ منتخب کریں (Select Trade) --'
-        : '-- Select Trade / Category --';
-      sel.appendChild(defOpt);
-
-      feesList.forEach(x => {
-        const opt = document.createElement('option');
-        opt.value = x.rawTitle;
-        opt.textContent = x.label;
-        if (selectedVal && selectedVal === x.rawTitle) opt.selected = true;
-        sel.appendChild(opt);
+      const list = sourceFees.map(f => {
+        const cat = f.category || f.title || f.name || 'General Work';
+        return {
+          cat,
+          icon: f.emoji || getEmoji(cat),
+          fee: f.fee || f.amount || 'PKR 500'
+        };
       });
 
-      previewWrap.innerHTML = feesList
-        .map(x => `<span class="cat-pill"><span>${x.icon}</span><span>${x.rawTitle}</span></span>`)
-        .join('');
-    }
+      const tradeEl = document.getElementById('trade');
+      const feeBoxEl = document.getElementById('feeBox');
+      const pillsEl = document.getElementById('jsPills');
+      const payStepEl = document.getElementById('jsPaymentStep');
+      const formEl = document.getElementById('seekForm');
 
-    function applyLanguage() {
-      const isUr = currentLang === 'ur';
-      document.getElementById('htmlRoot').setAttribute('lang', isUr ? 'ur' : 'en');
-      document.getElementById('htmlRoot').setAttribute('dir', isUr ? 'rtl' : 'ltr');
-
-      document.getElementById('backHome').textContent = isUr ? '← ہوم / Home' : '← Home / ہوم';
-      document.getElementById('mainHeading').textContent = isUr
-        ? 'کام تلاش کرنے والے کا فارم / Job Seeker Form'
-        : 'Job Seeker Form / کام تلاش کرنے والے کا فارم';
-      document.getElementById('lblTrade').textContent = isUr
-        ? 'پیشہ / ٹریڈ * (Trade / Category)'
-        : 'Trade / Category * (پیشہ / ٹریڈ)';
-      document.getElementById('lblFee').textContent = isUr
-        ? 'آپ کی فیس / Your Fee'
-        : 'Your Fee / آپ کی فیس';
-      document.getElementById('payTitle').textContent = isUr
-        ? 'ادائیگی کے اکاؤنٹس (Payment Details)'
-        : 'Payment Details (ادائیگی کے اکاؤنٹس)';
-      document.getElementById('lblProof').textContent = isUr
-        ? 'ادائیگی کا ثبوت (رسید / اسکرین شاٹ نمبر) *'
-        : 'Payment Proof (Receipt / Screenshot Ref) *';
-      document.getElementById('lblPaidCheck').textContent = isUr
-        ? 'میں نے ادائیگی کر دی ہے / I have completed the payment'
-        : 'I have completed the payment / میں نے ادائیگی کر دی ہے';
-      document.getElementById('unlockBtn').textContent = isUr
-        ? 'منظوری چیک کریں / Submit for Admin Approval'
-        : 'Submit for Admin Approval / منظوری چیک کریں';
-      document.getElementById('formNote').textContent = isUr
-        ? 'ایڈمن منظوری کے بعد اپنی تفصیلات درج کر کے جمع کریں۔ / Fill your details after admin approval.'
-        : 'Fill your details and submit. / اپنی تفصیلات درج کر کے جمع کریں۔';
-      document.getElementById('lblName').textContent = isUr ? 'پورا نام * / Full Name' : 'Full Name * / پورا نام';
-      document.getElementById('lblPhone').textContent = isUr ? 'WhatsApp نمبر * / WhatsApp Number' : 'WhatsApp Number * / WhatsApp نمبر';
-      document.getElementById('lblPass').textContent = isUr ? 'پاس ورڈ * / Password' : 'Password * / پاس ورڈ';
-      document.getElementById('lblArea').textContent = isUr ? 'علاقہ / Area' : 'Area / علاقہ';
-      document.getElementById('lblSalary').textContent = isUr ? 'مطلوبہ تنخواہ / Expected Salary' : 'Expected Salary / مطلوبہ تنخواہ';
-      document.getElementById('submitBtn').textContent = isUr ? 'درخواست جمع کریں / Submit' : 'Submit / درخواست جمع کریں';
-      document.getElementById('privacyNote').textContent = isUr
-        ? 'نوٹ: اس فارم پر کوئی حساس دستاویز اپلوڈ یا خودکار ادائیگی نہیں ہوتی۔'
-        : 'Note: No sensitive document upload or automatic charge occurs on this form.';
-      document.getElementById('feeListTitle').textContent = isUr
-        ? 'امیدواروں کی فیس / Job Seeker Fees'
-        : 'Job Seeker Fees / امیدواروں کی فیس';
-      document.getElementById('filter').placeholder = isUr
-        ? 'ٹریڈ یا کام تلاش کریں / Search trade...'
-        : 'Search trade or job... / ٹریڈ تلاش کریں';
-
-      const prevVal = sel.value;
-      populateTrades(prevVal);
-      syncFeeBox();
-      renderFees(document.getElementById('filter').value);
-      refreshApprovalUI();
-    }
-
-    function syncFeeBox() {
-      const found = feesList.find(z => z.rawTitle === sel.value);
-      feeBox.value = found ? `${found.icon} ${found.fee}` : '';
-    }
-
-    sel.onchange = syncFeeBox;
-
-    document.getElementById('langToggle').onclick = () => {
-      currentLang = currentLang === 'ur' ? 'en' : 'ur';
-      applyLanguage();
-    };
-
-    document.getElementById('unlockBtn').onclick = () => {
-      const proofVal = document.getElementById('preProof').value.trim();
-      if (!sel.value) {
-        alert(currentLang === 'ur' ? 'براہ کرم پیشہ / ٹریڈ منتخب کریں۔' : 'Please select a trade / category.');
-        return;
-      }
-      if (!proofVal) {
-        alert(currentLang === 'ur' ? 'براہ کرم ادائیگی کا ثبوت / رسید نمبر لکھیں۔' : 'Please enter payment proof / receipt reference.');
-        return;
-      }
-      if (!document.getElementById('paidCheck').checked) {
-        alert(currentLang === 'ur' ? 'براہ کرم ادائیگی کی تصدیق کا خانہ چیک کریں۔' : 'Please check the payment confirmation box.');
-        return;
+      function syncFee() {
+        const found = list.find(i => i.cat === tradeEl.value);
+        feeBoxEl.value = found ? `${found.icon} ${found.fee}` : '';
+        document.querySelectorAll('#jsPills .pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.cat === tradeEl.value);
+        });
       }
 
-      savePendingPayment(proofVal, sel.value);
-      refreshApprovalUI();
+      function renderDropdown(keepVal) {
+        tradeEl.innerHTML = '';
+        const op0 = document.createElement('option');
+        op0.value = '';
+        op0.textContent = lang === 'ur' ? '-- کیٹگری منتخب کریں --' : '-- Select Category --';
+        tradeEl.appendChild(op0);
 
-      if (!isPaymentApprovedByAdmin(proofVal)) {
-        alert(currentLang === 'ur'
-          ? 'آپ کی پیمنٹ تفصیل Pending Approval میں محفوظ ہو گئی ہے۔ ایڈمن اپروو کرے گا تو فارم کھلے گا۔'
-          : 'Your payment reference is saved as Pending Approval. Form unlocks only after admin approval.');
+        list.forEach(item => {
+          const op = document.createElement('option');
+          op.value = item.cat;
+          op.textContent = `${item.icon} ${item.cat}`;
+          if (keepVal && keepVal === item.cat) op.selected = true;
+          tradeEl.appendChild(op);
+        });
+
+        pillsEl.innerHTML = list.map(item =>
+          `<button type="button" class="pill ${item.cat === tradeEl.value ? 'active' : ''}" data-cat="${item.cat}">
+            <span>${item.icon}</span><span>${item.cat}</span>
+          </button>`
+        ).join('');
+
+        pillsEl.querySelectorAll('.pill').forEach(btn => {
+          btn.onclick = () => {
+            tradeEl.value = btn.dataset.cat;
+            syncFee();
+          };
+        });
       }
-    };
 
-    function renderFees(q = '') {
-      const query = q.trim().toLowerCase();
-      const filtered = feesList.filter(x =>
-        !query || x.label.toLowerCase().includes(query) || String(x.fee).toLowerCase().includes(query)
-      );
-      const wrap = document.getElementById('feeTableWrap');
-      wrap.innerHTML = filtered.map(x =>
-        `<div style="display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #e2e8f0">
-          <span><b>${x.icon}</b> ${x.rawTitle}</span>
-          <b>${x.fee}</b>
-        </div>`
-      ).join('');
-    }
-
-    document.getElementById('filter').oninput = e => renderFees(e.target.value);
-
-    seekForm.onsubmit = e => {
-      e.preventDefault();
-      const ref = document.getElementById('preProof').value.trim();
-      if (!isPaymentApprovedByAdmin(ref)) {
-        alert(currentLang === 'ur'
-          ? 'ایڈمن اپروول کے بغیر درخواست جمع نہیں ہو سکتی۔'
-          : 'Cannot submit without admin payment approval.');
-        refreshApprovalUI();
-        return;
+      function renderTable(q) {
+        const term = String(q || '').trim().toLowerCase();
+        const rows = list.filter(i => !term || i.cat.toLowerCase().includes(term) || String(i.fee).toLowerCase().includes(term));
+        document.getElementById('feeTableWrap').innerHTML = rows.map(i =>
+          `<div style="display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #e2e8f0">
+            <span><b>${i.icon}</b> ${i.cat}</span>
+            <b>${i.fee}</b>
+          </div>`
+        ).join('');
       }
-      alert(currentLang === 'ur'
-        ? 'آپ کی درخواست محفوظ کر لی گئی ہے، شکریہ!'
-        : 'Your application has been recorded. Thank you!');
-      e.target.reset();
-    };
 
-    applyLanguage();
-        </script>
+      function applyLang() {
+        const ur = lang === 'ur';
+        document.getElementById('jsHtml').setAttribute('lang', ur ? 'ur' : 'en');
+        document.getElementById('jsHtml').setAttribute('dir', ur ? 'rtl' : 'ltr');
+        document.getElementById('jsHome').textContent = ur ? '← ہوم / Home' : '← Home / ہوم';
+        document.getElementById('jsTitle').textContent = ur ? 'کام تلاش کرنے والے کا فارم / Job Seeker' : 'Job Seeker / کام تلاش کرنے والے کا فارم';
+        document.getElementById('jsLblCat').textContent = ur ? 'کیٹگری / کام منتخب کریں *' : 'Select Category / Role *';
+        document.getElementById('jsLblFee').textContent = ur ? 'مقررہ فیس / Fee' : 'Fee / مقررہ فیس';
+        document.getElementById('jsPayHeading').textContent = ur ? 'ادائیگی کے اکاؤنٹس / Payment Details' : 'Payment Details / ادائیگی کے اکاؤنٹس';
+        document.getElementById('jsLblProof').textContent = ur ? 'ادائیگی کا ثبوت / رسید نمبر *' : 'Payment Proof / Receipt ID *';
+        document.getElementById('jsLblPaid').textContent = ur ? 'میں نے فیس ادا کر دی ہے / I have paid the fee' : 'I have paid the fee / میں نے فیس ادا کر دی ہے';
+        document.getElementById('unlockBtn').textContent = ur ? 'فیس کے بعد فارم کھولیں / Unlock Form' : 'Unlock Form After Payment / فیس کے بعد فارم کھولیں';
+        document.getElementById('jsLockedMsg').textContent = ur
+          ? 'پہلے کیٹگری منتخب کریں، فیس ادا کر کے رسید نمبر لکھیں اور کنفرم کریں — اس کے بعد ہی آگے کا فارم کھلے گا۔'
+          : 'Select category first, pay the fee, enter receipt ID and confirm — then the full form unlocks.';
+        document.getElementById('jsUnlockedMsg').textContent = ur ? 'فیس کی تصدیق ہو گئی — اب اپنی تفصیل درج کریں:' : 'Payment confirmed — fill your details below:';
+        document.getElementById('jsLblName').textContent = ur ? 'پورا نام / Full Name *' : 'Full Name * / پورا نام';
+        document.getElementById('jsLblPhone').textContent = ur ? 'WhatsApp نمبر / WhatsApp Number *' : 'WhatsApp Number * / WhatsApp نمبر';
+        document.getElementById('jsLblPass').textContent = ur ? 'پاس ورڈ / Password *' : 'Password * / پاس ورڈ';
+        document.getElementById('jsLblArea').textContent = ur ? 'علاقہ / Area' : 'Area / علاقہ';
+        document.getElementById('jsLblSalary').textContent = ur ? 'مطلوبہ تنخواہ / Expected Salary' : 'Expected Salary / مطلوبہ تنخواہ';
+        document.getElementById('jsSubmitBtn').textContent = ur ? 'درخواست جمع کریں / Submit' : 'Submit / درخواست جمع کریں';
+        document.getElementById('jsFeeListTitle').textContent = ur ? 'کیٹگریز اور فیس / Categories & Fees' : 'Categories & Fees / کیٹگریز اور فیس';
+        document.getElementById('filter').placeholder = ur ? 'تلاش کریں / Search...' : 'Search... / تلاش کریں';
+
+        const prev = tradeEl.value;
+        renderDropdown(prev);
+        syncFee();
+        renderTable(document.getElementById('filter').value);
+      }
+
+      tradeEl.onchange = syncFee;
+      document.getElementById('filter').oninput = e => renderTable(e.target.value);
+      document.getElementById('jsLangBtn').onclick = () => {
+        lang = lang === 'ur' ? 'en' : 'ur';
+        applyLang();
+      };
+
+      document.getElementById('unlockBtn').onclick = () => {
+        const proof = document.getElementById('preProof').value.trim();
+        const paid = document.getElementById('paidCheck').checked;
+        if (!tradeEl.value) {
+          alert(lang === 'ur' ? 'پہلے کیٹگری منتخب کریں۔' : 'Please select a category first.');
+          return;
+        }
+        if (!proof) {
+          alert(lang === 'ur' ? 'براہ کرم ادائیگی کی رسید / ثبوت نمبر لکھیں۔' : 'Please enter payment receipt / proof reference.');
+          return;
+        }
+        if (!paid) {
+          alert(lang === 'ur' ? 'براہ کرم فیس ادا کرنے کا خانہ چیک کریں۔' : 'Please check the payment confirmation box.');
+          return;
+        }
+        payStepEl.style.display = 'none';
+        formEl.style.display = 'grid';
+      };
+
+      formEl.onsubmit = e => {
+        e.preventDefault();
+        alert(lang === 'ur' ? 'آپ کی درخواست جمع ہو گئی ہے، شکریہ!' : 'Your application has been submitted. Thank you!');
+        formEl.reset();
+        formEl.style.display = 'none';
+        payStepEl.style.display = 'block';
+        syncFee();
+      };
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>

@@ -1,178 +1,264 @@
 <!doctype html>
-<html lang="ur" dir="rtl" id="empHtmlRoot">
+<html lang="ur" dir="rtl" id="empHtml">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AZFS Job Shops — ایمپلائر / Employer</title>
+  <title>AZFS Job Shops — Employer</title>
   <link rel="stylesheet" href="./style.css" />
   <style>
+    .wrap{max-width:780px;margin:18px auto;padding:14px}
     .top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
     .lang-btn{padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;cursor:pointer}
-    .cat-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
-    .cat-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;font-size:13px;color:#0f172a}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#f1f5f9;border:1px solid #cbd5e1;font-size:13px;color:#0f172a;cursor:pointer}
+    .pill.active{background:#0f172a;color:#fff;border-color:#0f172a}
+    .pay-box{margin-top:12px;padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1}
+    .locked-note{margin-top:10px;padding:10px;border-radius:8px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;font-size:14px}
   </style>
 </head>
 <body>
-  <main class="wrap" style="max-width:780px;margin:20px auto;padding:14px">
+  <main class="wrap">
     <div class="top-bar">
-      <a href="../index.html" id="empBackHome">← ہوم / Home</a>
-      <button type="button" class="lang-btn" id="empLangToggle">🌐 English / اردو</button>
+      <a href="../index.html" id="empHome">← ہوم / Home</a>
+      <button type="button" class="lang-btn" id="empLangBtn">🌐 English / اردو</button>
     </div>
 
     <section class="card">
-      <h1 id="empHeading">ملازم بھرتی کرنے والے کا فارم / Employer Hiring Form</h1>
-      <div class="cat-pills" id="empCatPreview"></div>
+      <h1 id="empTitle">ملازم بھرتی کرنے والے کا فارم / Employer</h1>
+      <div class="pills" id="empPills"></div>
 
-      <form id="empForm" class="grid">
-        <div>
-          <label id="lblEmpRole">مطلوبہ کام / کیٹگری • Needed Role / Category *</label>
-          <select id="empRole" name="role" required></select>
+      <div id="empPaymentStep">
+        <div class="grid">
+          <div>
+            <label id="empLblCat">مطلوبہ کیٹگری / کام منتخب کریں *</label>
+            <select id="empRole"></select>
+          </div>
+          <div>
+            <label id="empLblFee">مقررہ فیس / Fee</label>
+            <input id="empFeeBox" type="text" readonly />
+          </div>
+        </div>
+
+        <div class="pay-box">
+          <b id="empPayHeading">ادائیگی کے اکاؤنٹس / Payment Details</b><br/>
+          <small><b>Account Name:</b> Rehman sarwar</small><br/>
+          <small><b>JazzCash:</b> 03096706294</small><br/>
+          <small><b>Easypaisa:</b> 03174295912</small><br/>
+          <small><b>Easypaisa Merchant Till Number:</b> Available on request</small>
+        </div>
+
+        <div style="margin-top:12px">
+          <label id="empLblProof">ادائیگی کا ثبوت / رسید نمبر *</label>
+          <input id="empProof" type="text" placeholder="رسید نمبر یا ٹرانزیکشن آئی ڈی / Receipt or Trx ID" />
+        </div>
+
+        <div style="margin-top:10px">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input id="empPaidCheck" type="checkbox" />
+            <span id="empLblPaid">میں نے فیس ادا کر دی ہے / I have paid the fee</span>
+          </label>
+        </div>
+
+        <div style="margin-top:12px">
+          <button type="button" class="btn" id="empUnlockBtn">فیس کے بعد فارم کھولیں / Unlock Form After Payment</button>
+        </div>
+
+        <div class="locked-note" id="empLockedMsg">
+          پہلے کیٹگری منتخب کریں، فیس ادا کر کے رسید نمبر لکھیں اور کنفرم کریں — اس کے بعد ہی اسامی پوسٹ کرنے کا فارم کھلے گا۔
+        </div>
+      </div>
+
+      <form id="empForm" class="grid" style="display:none;margin-top:16px">
+        <div class="full">
+          <b id="empUnlockedMsg">فیس کی تصدیق ہو گئی — اب اسامی کی تفصیل درج کریں:</b>
         </div>
         <div>
-          <label id="lblEmpName">ادارہ یا آپ کا نام • Business / Employer Name *</label>
+          <label id="empLblName">ادارہ یا آپ کا نام / Employer Name *</label>
           <input name="employerName" required />
         </div>
         <div>
-          <label id="lblEmpPhone">WhatsApp نمبر • WhatsApp Number *</label>
+          <label id="empLblPhone">WhatsApp نمبر / WhatsApp Number *</label>
           <input name="phone" required />
         </div>
         <div>
-          <label id="lblEmpArea">علاقہ / شہر • Area / City *</label>
+          <label id="empLblArea">علاقہ / شہر / Area or City *</label>
           <input name="area" required />
         </div>
+        <div>
+          <label id="empLblSalary">تنخواہ کی حد / Salary Offer</label>
+          <input name="salary" />
+        </div>
         <div class="full">
-          <label id="lblEmpDetails">کام کی تفصیل اور تنخواہ • Job Details &amp; Salary</label>
+          <label id="empLblDetails">کام کی تفصیل / Job Details</label>
           <input name="details" />
         </div>
         <div class="full">
-          <button type="submit" class="btn green" id="empSubmitBtn">اسامی پوسٹ کریں / Post Requirement</button>
+          <button type="submit" class="btn green" id="empSubmitBtn">اسامی پوسٹ کریں / Post Job</button>
         </div>
       </form>
-
-      <div class="trade" style="margin-top:14px">
-        <b id="empPayTitle">ادائیگی کے اکاؤنٹس (Payment Details)</b><br/>
-        <small><b>Account Name:</b> Rehman sarwar</small><br/>
-        <small><b>JazzCash:</b> 03096706294</small><br/>
-        <small><b>Easypaisa:</b> 03174295912</small>
-      </div>
     </section>
-
-    <footer style="margin-top:18px;text-align:center">© AZFS Job Shops</footer>
   </main>
 
   <script src="../config.js"></script>
   <script src="../shared-data.js"></script>
   <script>
-    let empLang = 'ur';
+    (function () {
+      let lang = 'ur';
 
-    const empEmojiMap = [
-      { keys: ['driver', 'ڈرائیور', 'ڈرائور', 'car', 'bike', 'rider'], icon: '🚗' },
-      { keys: ['electric', 'الیکٹریشن', 'بجلی'], icon: '⚡' },
-      { keys: ['plumb', 'پلمبر'], icon: '🔧' },
-      { keys: ['sale', 'shop', 'سیلز', 'دکان', 'اسٹور', 'retail', 'cashier'], icon: '🛍️' },
-      { keys: ['guard', 'سکیورٹی', 'گارڈ', 'watchman'], icon: '🛡️' },
-      { keys: ['cook', 'chef', 'کک', 'باورچی', 'kitchen', 'food'], icon: '👨‍🍳' },
-      { keys: ['tech', 'mobile', 'ٹیکنیشن', 'موبائل', 'repair', 'mechanic'], icon: '🛠️' },
-      { keys: ['helper', 'labour', 'labor', 'ہیلپر', 'مزدور', 'ورکر'], icon: '👷' },
-      { keys: ['clean', 'صفائی', 'maid', 'cleaner'], icon: '🧹' },
-      { keys: ['office', 'account', 'computer', 'آفس', 'کمپیوٹر', 'data'], icon: '💼' }
-    ];
+      const emojis = [
+        { k: ['driver', 'ڈرائیور', 'ڈرائور', 'rider', 'bike'], e: '🚗' },
+        { k: ['electric', 'الیکٹریشن', 'بجلی'], e: '⚡' },
+        { k: ['plumb', 'پلمبر'], e: '🔧' },
+        { k: ['sale', 'shop', 'سیلز', 'دکان', 'cashier'], e: '🛍️' },
+        { k: ['guard', 'گارڈ', 'سکیورٹی'], e: '🛡️' },
+        { k: ['cook', 'chef', 'کک', 'food'], e: '👨‍🍳' },
+        { k: ['tech', 'mobile', 'ٹیکنیشن', 'موبائل', 'repair'], e: '🛠️' },
+        { k: ['helper', 'labour', 'labor', 'ہیلپر', 'مزدور'], e: '👷' },
+        { k: ['clean', 'صفائی', 'maid'], e: '🧹' },
+        { k: ['office', 'computer', 'آفس', 'کمپیوٹر'], e: '💼' }
+      ];
 
-    function empEmoji(name = '') {
-      const lower = String(name).toLowerCase();
-      for (const item of empEmojiMap) {
-        if (item.keys.some(k => lower.includes(k))) return item.icon;
+      function getEmoji(text) {
+        const low = String(text || '').toLowerCase();
+        for (const item of emojis) {
+          if (item.k.some(w => low.includes(w))) return item.e;
+        }
+        return '📌';
       }
-      return '📌';
-    }
 
-    const empFallback = [
-      'ڈرائیور / Driver',
-      'الیکٹریشن / Electrician',
-      'پلمبر / Plumber',
-      'سیلز و شاپ اسٹاف / Sales & Shop',
-      'سکیورٹی گارڈ / Security Guard',
-      'کک / Cook & Kitchen',
-      'ٹیکنیشن / Technician',
-      'ہیلپر / Helper & Labour'
-    ];
+      const defaults = [
+        { category: 'ڈرائیور / Driver', fee: 'PKR 600' },
+        { category: 'الیکٹریشن / Electrician', fee: 'PKR 600' },
+        { category: 'پلمبر / Plumber', fee: 'PKR 600' },
+        { category: 'سیلز و شاپ / Sales & Shop', fee: 'PKR 500' },
+        { category: 'سکیورٹی گارڈ / Security Guard', fee: 'PKR 500' },
+        { category: 'کک / Cook', fee: 'PKR 600' },
+        { category: 'ٹیکنیشن / Technician', fee: 'PKR 600' },
+        { category: 'ہیلپر / Helper & Labour', fee: 'PKR 400' }
+      ];
 
-    const empSrc = (window.AZFS_DATA && Array.isArray(window.AZFS_DATA.fees) && window.AZFS_DATA.fees.length)
-      ? window.AZFS_DATA.fees.map(x => x.category || x.title || x.name).filter(Boolean)
-      : empFallback;
+      const sourceFees = (window.AZFS_DATA && Array.isArray(window.AZFS_DATA.fees) && window.AZFS_DATA.fees.length)
+        ? window.AZFS_DATA.fees
+        : (window.AZFS_CONFIG && Array.isArray(window.AZFS_CONFIG.fees) && window.AZFS_CONFIG.fees.length)
+          ? window.AZFS_CONFIG.fees
+          : defaults;
 
-    const empSelect = document.getElementById('empRole');
-    const empPreview = document.getElementById('empCatPreview');
-
-    function renderEmpCategories(selected) {
-      empSelect.innerHTML = '';
-      const first = document.createElement('option');
-      first.value = '';
-      first.textContent = empLang === 'ur' ? '-- کام / کیٹگری منتخب کریں --' : '-- Select Role / Category --';
-      empSelect.appendChild(first);
-
-      empSrc.forEach(cat => {
-        const icon = empEmoji(cat);
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = `${icon} ${cat}`;
-        if (selected && selected === cat) opt.selected = true;
-        empSelect.appendChild(opt);
+      const list = sourceFees.map(f => {
+        const cat = f.category || f.title || f.name || 'General Work';
+        return {
+          cat,
+          icon: f.emoji || getEmoji(cat),
+          fee: f.employerFee || f.fee || 'PKR 600'
+        };
       });
 
-      empPreview.innerHTML = empSrc
-        .map(cat => `<span class="cat-pill"><span>${empEmoji(cat)}</span><span>${cat}</span></span>`)
-        .join('');
-    }
+      const roleEl = document.getElementById('empRole');
+      const feeBoxEl = document.getElementById('empFeeBox');
+      const pillsEl = document.getElementById('empPills');
+      const payStepEl = document.getElementById('empPaymentStep');
+      const formEl = document.getElementById('empForm');
 
-    function applyEmpLang() {
-      const isUr = empLang === 'ur';
-      document.getElementById('empHtmlRoot').setAttribute('lang', isUr ? 'ur' : 'en');
-      document.getElementById('empHtmlRoot').setAttribute('dir', isUr ? 'rtl' : 'ltr');
+      function syncFee() {
+        const found = list.find(i => i.cat === roleEl.value);
+        feeBoxEl.value = found ? `${found.icon} ${found.fee}` : '';
+        document.querySelectorAll('#empPills .pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.cat === roleEl.value);
+        });
+      }
 
-      document.getElementById('empBackHome').textContent = isUr ? '← ہوم / Home' : '← Home / ہوم';
-      document.getElementById('empHeading').textContent = isUr
-        ? 'ملازم بھرتی کرنے والے کا فارم / Employer Hiring Form'
-        : 'Employer Hiring Form / ملازم بھرتی کرنے والے کا فارم';
-      document.getElementById('lblEmpRole').textContent = isUr
-        ? 'مطلوبہ کام / کیٹگری * (Role / Category)'
-        : 'Role / Category * (مطلوبہ کام / کیٹگری)';
-      document.getElementById('lblEmpName').textContent = isUr
-        ? 'ادارہ یا آپ کا نام * / Employer Name'
-        : 'Employer / Business Name * / ادارہ یا نام';
-      document.getElementById('lblEmpPhone').textContent = isUr
-        ? 'WhatsApp نمبر * / WhatsApp Number'
-        : 'WhatsApp Number * / WhatsApp نمبر';
-      document.getElementById('lblEmpArea').textContent = isUr
-        ? 'علاقہ / شہر * / Area or City'
-        : 'Area or City * / علاقہ یا شہر';
-      document.getElementById('lblEmpDetails').textContent = isUr
-        ? 'کام کی تفصیل اور تنخواہ / Job Details & Salary'
-        : 'Job Details & Salary / کام کی تفصیل اور تنخواہ';
-      document.getElementById('empSubmitBtn').textContent = isUr
-        ? 'اسامی پوسٹ کریں / Post Requirement'
-        : 'Post Requirement / اسامی پوسٹ کریں';
-      document.getElementById('empPayTitle').textContent = isUr
-        ? 'ادائیگی کے اکاؤنٹس (Payment Details)'
-        : 'Payment Details (ادائیگی کے اکاؤنٹس)';
+      function renderDropdown(keepVal) {
+        roleEl.innerHTML = '';
+        const op0 = document.createElement('option');
+        op0.value = '';
+        op0.textContent = lang === 'ur' ? '-- کیٹگری منتخب کریں --' : '-- Select Category --';
+        roleEl.appendChild(op0);
 
-      renderEmpCategories(empSelect.value);
-    }
+        list.forEach(item => {
+          const op = document.createElement('option');
+          op.value = item.cat;
+          op.textContent = `${item.icon} ${item.cat}`;
+          if (keepVal && keepVal === item.cat) op.selected = true;
+          roleEl.appendChild(op);
+        });
 
-    document.getElementById('empLangToggle').onclick = () => {
-      empLang = empLang === 'ur' ? 'en' : 'ur';
-      applyEmpLang();
-    };
+        pillsEl.innerHTML = list.map(item =>
+          `<button type="button" class="pill ${item.cat === roleEl.value ? 'active' : ''}" data-cat="${item.cat}">
+            <span>${item.icon}</span><span>${item.cat}</span>
+          </button>`
+        ).join('');
 
-    document.getElementById('empForm').onsubmit = e => {
-      e.preventDefault();
-      alert(empLang === 'ur'
-        ? 'آپ کی ضرورت محفوظ کر لی گئی ہے، شکریہ!'
-        : 'Your hiring requirement has been recorded. Thank you!');
-      e.target.reset();
-    };
+        pillsEl.querySelectorAll('.pill').forEach(btn => {
+          btn.onclick = () => {
+            roleEl.value = btn.dataset.cat;
+            syncFee();
+          };
+        });
+      }
 
-    applyEmpLang();
+      function applyLang() {
+        const ur = lang === 'ur';
+        document.getElementById('empHtml').setAttribute('lang', ur ? 'ur' : 'en');
+        document.getElementById('empHtml').setAttribute('dir', ur ? 'rtl' : 'ltr');
+        document.getElementById('empHome').textContent = ur ? '← ہوم / Home' : '← Home / ہوم';
+        document.getElementById('empTitle').textContent = ur ? 'ملازم بھرتی کرنے والے کا فارم / Employer' : 'Employer / ملازم بھرتی کرنے والے کا فارم';
+        document.getElementById('empLblCat').textContent = ur ? 'مطلوبہ کیٹگری / کام منتخب کریں *' : 'Select Needed Category / Role *';
+        document.getElementById('empLblFee').textContent = ur ? 'مقررہ فیس / Fee' : 'Fee / مقررہ فیس';
+        document.getElementById('empPayHeading').textContent = ur ? 'ادائیگی کے اکاؤنٹس / Payment Details' : 'Payment Details / ادائیگی کے اکاؤنٹس';
+        document.getElementById('empLblProof').textContent = ur ? 'ادائیگی کا ثبوت / رسید نمبر *' : 'Payment Proof / Receipt ID *';
+        document.getElementById('empLblPaid').textContent = ur ? 'میں نے فیس ادا کر دی ہے / I have paid the fee' : 'I have paid the fee / میں نے فیس ادا کر دی ہے';
+        document.getElementById('empUnlockBtn').textContent = ur ? 'فیس کے بعد فارم کھولیں / Unlock Form' : 'Unlock Form After Payment / فیس کے بعد فارم کھولیں';
+        document.getElementById('empLockedMsg').textContent = ur
+          ? 'پہلے کیٹگری منتخب کریں، فیس ادا کر کے رسید نمبر لکھیں اور کنفرم کریں — اس کے بعد ہی اسامی پوسٹ کرنے کا فارم کھلے گا۔'
+          : 'Select category first, pay the fee, enter receipt ID and confirm — then the job post form unlocks.';
+        document.getElementById('empUnlockedMsg').textContent = ur ? 'فیس کی تصدیق ہو گئی — اب اسامی کی تفصیل درج کریں:' : 'Payment confirmed — enter job details below:';
+        document.getElementById('empLblName').textContent = ur ? 'ادارہ یا آپ کا نام / Employer Name *' : 'Employer Name * / ادارہ یا نام';
+        document.getElementById('empLblPhone').textContent = ur ? 'WhatsApp نمبر / WhatsApp Number *' : 'WhatsApp Number * / WhatsApp نمبر';
+        document.getElementById('empLblArea').textContent = ur ? 'علاقہ / شہر / Area or City *' : 'Area or City * / علاقہ یا شہر';
+        document.getElementById('empLblSalary').textContent = ur ? 'تنخواہ کی حد / Salary Offer' : 'Salary Offer / تنخواہ کی حد';
+        document.getElementById('empLblDetails').textContent = ur ? 'کام کی تفصیل / Job Details' : 'Job Details / کام کی تفصیل';
+        document.getElementById('empSubmitBtn').textContent = ur ? 'اسامی پوسٹ کریں / Post Job' : 'Post Job / اسامی پوسٹ کریں';
+
+        const prev = roleEl.value;
+        renderDropdown(prev);
+        syncFee();
+      }
+
+      roleEl.onchange = syncFee;
+      document.getElementById('empLangBtn').onclick = () => {
+        lang = lang === 'ur' ? 'en' : 'ur';
+        applyLang();
+      };
+
+      document.getElementById('empUnlockBtn').onclick = () => {
+        const proof = document.getElementById('empProof').value.trim();
+        const paid = document.getElementById('empPaidCheck').checked;
+        if (!roleEl.value) {
+          alert(lang === 'ur' ? 'پہلے کیٹگری منتخب کریں۔' : 'Please select a category first.');
+          return;
+        }
+        if (!proof) {
+          alert(lang === 'ur' ? 'براہ کرم ادائیگی کی رسید / ثبوت نمبر لکھیں۔' : 'Please enter payment receipt / proof reference.');
+          return;
+        }
+        if (!paid) {
+          alert(lang === 'ur' ? 'براہ کرم فیس ادا کرنے کا خانہ چیک کریں۔' : 'Please check the payment confirmation box.');
+          return;
+        }
+        payStepEl.style.display = 'none';
+        formEl.style.display = 'grid';
+      };
+
+      formEl.onsubmit = e => {
+        e.preventDefault();
+        alert(lang === 'ur' ? 'آپ کی اسامی محفوظ ہو گئی ہے، شکریہ!' : 'Your job post has been saved. Thank you!');
+        formEl.reset();
+        formEl.style.display = 'none';
+        payStepEl.style.display = 'block';
+        syncFee();
+      };
+
+      applyLang();
+    })();
   </script>
 </body>
 </html>

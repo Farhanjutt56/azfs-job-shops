@@ -14,6 +14,7 @@
     .pill.active{background:#0f172a;color:#fff;border-color:#0f172a}
     .pay-box{margin-top:12px;padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1}
     .locked-note{margin-top:10px;padding:10px;border-radius:8px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;font-size:14px}
+    .shot-preview{margin-top:10px;max-width:260px;border-radius:8px;border:1px solid #cbd5e1;display:none}
   </style>
 </head>
 <body>
@@ -34,7 +35,7 @@
             <select id="trade"></select>
           </div>
           <div>
-            <label id="jsLblFee">مقررہ فیس / Fee</label>
+            <label id="jsLblFee">آپ کی فیس (50% آدھی) / Half Fee</label>
             <input id="feeBox" type="text" readonly />
           </div>
         </div>
@@ -48,29 +49,30 @@
         </div>
 
         <div style="margin-top:12px">
-          <label id="jsLblProof">ادائیگی کا ثبوت / رسید نمبر *</label>
-          <input id="preProof" type="text" placeholder="رسید نمبر یا ٹرانزیکشن آئی ڈی / Receipt or Trx ID" />
+          <label id="jsLblShot">ادائیگی کا اسکرین شاٹ لگائیں / Upload Payment Screenshot *</label>
+          <input id="jsScreenshot" type="file" accept="image/*" />
+          <img id="jsShotPreview" class="shot-preview" alt="Payment Screenshot Preview" />
         </div>
 
         <div style="margin-top:10px">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
             <input id="paidCheck" type="checkbox" />
-            <span id="jsLblPaid">میں نے فیس ادا کر دی ہے / I have paid the fee</span>
+            <span id="jsLblPaid">میں نے اپنی آدھی فیس ادا کر کے اسکرین شاٹ لگا دیا ہے / I have paid 50% &amp; attached screenshot</span>
           </label>
         </div>
 
         <div style="margin-top:12px">
-          <button type="button" class="btn" id="unlockBtn">فیس کے بعد فارم کھولیں / Unlock Form After Payment</button>
+          <button type="button" class="btn" id="unlockBtn">اسکرین شاٹ کے بعد فارم کھولیں / Unlock Form</button>
         </div>
 
         <div class="locked-note" id="jsLockedMsg">
-          پہلے کیٹگری منتخب کریں، فیس ادا کر کے رسید نمبر لکھیں اور کنفرم کریں — اس کے بعد ہی آگے کا فارم کھلے گا۔
+          پہلے کیٹگری منتخب کریں، آدھی فیس ادا کر کے اسکرین شاٹ لگائیں اور کنفرم کریں — اس کے بعد ہی آگے کا فارم کھلے گا۔
         </div>
       </div>
 
       <form id="seekForm" class="grid" style="display:none;margin-top:16px">
         <div class="full">
-          <b id="jsUnlockedMsg">فیس کی تصدیق ہو گئی — اب اپنی مکمل تفصیل درج کریں:</b>
+          <b id="jsUnlockedMsg">اسکرین شاٹ لگ گیا — اب اپنی مکمل تفصیل درج کریں:</b>
         </div>
         <div>
           <label id="jsLblName">پورا نام / Full Name *</label>
@@ -99,7 +101,7 @@
     </section>
 
     <section class="card" style="margin-top:16px">
-      <h2 id="jsFeeListTitle">کیٹگریز اور فیس / Categories &amp; Fees</h2>
+      <h2 id="jsFeeListTitle">کیٹگریز اور آدھی فیس / Categories &amp; 50% Fees</h2>
       <div style="margin:10px 0">
         <input id="filter" type="text" placeholder="تلاش کریں / Search..." />
       </div>
@@ -107,68 +109,50 @@
     </section>
   </main>
 
-  <script src="../config.js"></script>
-  <script src="../shared-data.js"></script>
   <script>
     (function () {
       let lang = 'ur';
 
-      const emojis = [
-        { k: ['driver', 'ڈرائیور', 'ڈرائور', 'rider', 'bike'], e: '🚗' },
-        { k: ['electric', 'الیکٹریشن', 'بجلی'], e: '⚡' },
-        { k: ['plumb', 'پلمبر'], e: '🔧' },
-        { k: ['sale', 'shop', 'سیلز', 'دکان', 'cashier'], e: '🛍️' },
-        { k: ['guard', 'گارڈ', 'سکیورٹی'], e: '🛡️' },
-        { k: ['cook', 'chef', 'کک', 'food'], e: '👨‍🍳' },
-        { k: ['tech', 'mobile', 'ٹیکنیشن', 'موبائل', 'repair'], e: '🛠️' },
-        { k: ['helper', 'labour', 'labor', 'ہیلپر', 'مزدور'], e: '👷' },
-        { k: ['clean', 'صفائی', 'maid'], e: '🧹' },
-        { k: ['office', 'computer', 'آفس', 'کمپیوٹر'], e: '💼' }
-      ];
-
-      function getEmoji(text) {
-        const low = String(text || '').toLowerCase();
-        for (const item of emojis) {
-          if (item.k.some(w => low.includes(w))) return item.e;
-        }
-        return '📌';
-      }
-
-      const defaults = [
-        { category: 'ڈرائیور / Driver', fee: 'PKR 500' },
-        { category: 'الیکٹریشن / Electrician', fee: 'PKR 500' },
-        { category: 'پلمبر / Plumber', fee: 'PKR 500' },
-        { category: 'سیلز و شاپ / Sales & Shop', fee: 'PKR 400' },
-        { category: 'سکیورٹی گارڈ / Security Guard', fee: 'PKR 400' },
-        { category: 'کک / Cook', fee: 'PKR 500' },
-        { category: 'ٹیکنیشن / Technician', fee: 'PKR 500' },
-        { category: 'ہیلپر / Helper & Labour', fee: 'PKR 300' }
-      ];
-
-      const sourceFees = (window.AZFS_DATA && Array.isArray(window.AZFS_DATA.fees) && window.AZFS_DATA.fees.length)
-        ? window.AZFS_DATA.fees
-        : (window.AZFS_CONFIG && Array.isArray(window.AZFS_CONFIG.fees) && window.AZFS_CONFIG.fees.length)
-          ? window.AZFS_CONFIG.fees
-          : defaults;
-
-      const list = sourceFees.map(f => {
-        const cat = f.category || f.title || f.name || 'General Work';
-        return {
-          cat,
-          icon: f.emoji || getEmoji(cat),
-          fee: f.fee || f.amount || 'PKR 500'
-        };
-      });
+      const categories = [
+        { cat: 'ہیلپر و لیبر / Helper & Labour', icon: '👷', employerFee: 50 },
+        { cat: 'صفائی و ہاؤس کیپنگ / Cleaning & Staff', icon: '🧹', employerFee: 75 },
+        { cat: 'سکیورٹی گارڈ / Security Guard', icon: '🛡️', employerFee: 120 },
+        { cat: 'سیلز و دکان اسٹاف / Sales & Shop', icon: '🛍️', employerFee: 150 },
+        { cat: 'کک و باورچی / Cook & Kitchen', icon: '👨‍🍳', employerFee: 200 },
+        { cat: 'پلمبر / Plumber', icon: '🔧', employerFee: 300 },
+        { cat: 'الیکٹریشن / Electrician', icon: '⚡', employerFee: 400 },
+        { cat: 'ڈرائیور و ٹیکنیشن / Driver & Tech', icon: '🚗', employerFee: 500 }
+      ].map(item => ({
+        ...item,
+        seekerFee: Math.round(item.employerFee / 2)
+      }));
 
       const tradeEl = document.getElementById('trade');
       const feeBoxEl = document.getElementById('feeBox');
       const pillsEl = document.getElementById('jsPills');
       const payStepEl = document.getElementById('jsPaymentStep');
       const formEl = document.getElementById('seekForm');
+      const shotInput = document.getElementById('jsScreenshot');
+      const shotPreview = document.getElementById('jsShotPreview');
+
+      shotInput.onchange = () => {
+        const file = shotInput.files && shotInput.files[0];
+        if (file) {
+          shotPreview.src = URL.createObjectURL(file);
+          shotPreview.style.display = 'block';
+        } else {
+          shotPreview.src = '';
+          shotPreview.style.display = 'none';
+        }
+      };
+
+      function fmtFee(num) {
+        return `PKR ${num}`;
+      }
 
       function syncFee() {
-        const found = list.find(i => i.cat === tradeEl.value);
-        feeBoxEl.value = found ? `${found.icon} ${found.fee}` : '';
+        const found = categories.find(i => i.cat === tradeEl.value);
+        feeBoxEl.value = found ? `${found.icon} ${fmtFee(found.seekerFee)}` : '';
         document.querySelectorAll('#jsPills .pill').forEach(p => {
           p.classList.toggle('active', p.dataset.cat === tradeEl.value);
         });
@@ -181,17 +165,17 @@
         op0.textContent = lang === 'ur' ? '-- کیٹگری منتخب کریں --' : '-- Select Category --';
         tradeEl.appendChild(op0);
 
-        list.forEach(item => {
+        categories.forEach(item => {
           const op = document.createElement('option');
           op.value = item.cat;
-          op.textContent = `${item.icon} ${item.cat}`;
+          op.textContent = `${item.icon} ${item.cat} (${fmtFee(item.seekerFee)})`;
           if (keepVal && keepVal === item.cat) op.selected = true;
           tradeEl.appendChild(op);
         });
 
-        pillsEl.innerHTML = list.map(item =>
+        pillsEl.innerHTML = categories.map(item =>
           `<button type="button" class="pill ${item.cat === tradeEl.value ? 'active' : ''}" data-cat="${item.cat}">
-            <span>${item.icon}</span><span>${item.cat}</span>
+            <span>${item.icon}</span><span>${item.cat}</span><b>${fmtFee(item.seekerFee)}</b>
           </button>`
         ).join('');
 
@@ -205,11 +189,13 @@
 
       function renderTable(q) {
         const term = String(q || '').trim().toLowerCase();
-        const rows = list.filter(i => !term || i.cat.toLowerCase().includes(term) || String(i.fee).toLowerCase().includes(term));
+        const rows = categories.filter(i =>
+          !term || i.cat.toLowerCase().includes(term) || fmtFee(i.seekerFee).toLowerCase().includes(term)
+        );
         document.getElementById('feeTableWrap').innerHTML = rows.map(i =>
           `<div style="display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #e2e8f0">
             <span><b>${i.icon}</b> ${i.cat}</span>
-            <b>${i.fee}</b>
+            <b>${fmtFee(i.seekerFee)}</b>
           </div>`
         ).join('');
       }
@@ -221,22 +207,24 @@
         document.getElementById('jsHome').textContent = ur ? '← ہوم / Home' : '← Home / ہوم';
         document.getElementById('jsTitle').textContent = ur ? 'کام تلاش کرنے والے کا فارم / Job Seeker' : 'Job Seeker / کام تلاش کرنے والے کا فارم';
         document.getElementById('jsLblCat').textContent = ur ? 'کیٹگری / کام منتخب کریں *' : 'Select Category / Role *';
-        document.getElementById('jsLblFee').textContent = ur ? 'مقررہ فیس / Fee' : 'Fee / مقررہ فیس';
+        document.getElementById('jsLblFee').textContent = ur ? 'آپ کی فیس (50% آدھی) / Half Fee' : 'Half Fee (50%) / آپ کی آدھی فیس';
         document.getElementById('jsPayHeading').textContent = ur ? 'ادائیگی کے اکاؤنٹس / Payment Details' : 'Payment Details / ادائیگی کے اکاؤنٹس';
-        document.getElementById('jsLblProof').textContent = ur ? 'ادائیگی کا ثبوت / رسید نمبر *' : 'Payment Proof / Receipt ID *';
-        document.getElementById('jsLblPaid').textContent = ur ? 'میں نے فیس ادا کر دی ہے / I have paid the fee' : 'I have paid the fee / میں نے فیس ادا کر دی ہے';
-        document.getElementById('unlockBtn').textContent = ur ? 'فیس کے بعد فارم کھولیں / Unlock Form' : 'Unlock Form After Payment / فیس کے بعد فارم کھولیں';
+        document.getElementById('jsLblShot').textContent = ur ? 'ادائیگی کا اسکرین شاٹ لگائیں *' : 'Upload Payment Screenshot *';
+        document.getElementById('jsLblPaid').textContent = ur
+          ? 'میں نے اپنی آدھی فیس ادا کر کے اسکرین شاٹ لگا دیا ہے / I have paid 50% & attached screenshot'
+          : 'I have paid 50% & attached screenshot / میں نے اپنی آدھی فیس ادا کر کے اسکرین شاٹ لگا دیا ہے';
+        document.getElementById('unlockBtn').textContent = ur ? 'اسکرین شاٹ کے بعد فارم کھولیں / Unlock Form' : 'Unlock Form After Screenshot / فارم کھولیں';
         document.getElementById('jsLockedMsg').textContent = ur
-          ? 'پہلے کیٹگری منتخب کریں، فیس ادا کر کے رسید نمبر لکھیں اور کنفرم کریں — اس کے بعد ہی آگے کا فارم کھلے گا۔'
-          : 'Select category first, pay the fee, enter receipt ID and confirm — then the full form unlocks.';
-        document.getElementById('jsUnlockedMsg').textContent = ur ? 'فیس کی تصدیق ہو گئی — اب اپنی تفصیل درج کریں:' : 'Payment confirmed — fill your details below:';
+          ? 'پہلے کیٹگری منتخب کریں، آدھی فیس ادا کر کے اسکرین شاٹ لگائیں اور کنفرم کریں — اس کے بعد ہی آگے کا فارم کھلے گا۔'
+          : 'Select category first, pay the 50% fee, attach screenshot and confirm — then the full form unlocks.';
+        document.getElementById('jsUnlockedMsg').textContent = ur ? 'اسکرین شاٹ لگ گیا — اب اپنی تفصیل درج کریں:' : 'Screenshot attached — enter your details below:';
         document.getElementById('jsLblName').textContent = ur ? 'پورا نام / Full Name *' : 'Full Name * / پورا نام';
         document.getElementById('jsLblPhone').textContent = ur ? 'WhatsApp نمبر / WhatsApp Number *' : 'WhatsApp Number * / WhatsApp نمبر';
         document.getElementById('jsLblPass').textContent = ur ? 'پاس ورڈ / Password *' : 'Password * / پاس ورڈ';
         document.getElementById('jsLblArea').textContent = ur ? 'علاقہ / Area' : 'Area / علاقہ';
         document.getElementById('jsLblSalary').textContent = ur ? 'مطلوبہ تنخواہ / Expected Salary' : 'Expected Salary / مطلوبہ تنخواہ';
         document.getElementById('jsSubmitBtn').textContent = ur ? 'درخواست جمع کریں / Submit' : 'Submit / درخواست جمع کریں';
-        document.getElementById('jsFeeListTitle').textContent = ur ? 'کیٹگریز اور فیس / Categories & Fees' : 'Categories & Fees / کیٹگریز اور فیس';
+        document.getElementById('jsFeeListTitle').textContent = ur ? 'کیٹگریز اور آدھی فیس / Categories & 50% Fees' : 'Categories & 50% Fees / کیٹگریز اور آدھی فیس';
         document.getElementById('filter').placeholder = ur ? 'تلاش کریں / Search...' : 'Search... / تلاش کریں';
 
         const prev = tradeEl.value;
@@ -253,18 +241,18 @@
       };
 
       document.getElementById('unlockBtn').onclick = () => {
-        const proof = document.getElementById('preProof').value.trim();
+        const hasShot = shotInput.files && shotInput.files.length > 0;
         const paid = document.getElementById('paidCheck').checked;
         if (!tradeEl.value) {
           alert(lang === 'ur' ? 'پہلے کیٹگری منتخب کریں۔' : 'Please select a category first.');
           return;
         }
-        if (!proof) {
-          alert(lang === 'ur' ? 'براہ کرم ادائیگی کی رسید / ثبوت نمبر لکھیں۔' : 'Please enter payment receipt / proof reference.');
+        if (!hasShot) {
+          alert(lang === 'ur' ? 'براہ کرم ادائیگی کا اسکرین شاٹ لگائیں۔' : 'Please attach the payment screenshot.');
           return;
         }
         if (!paid) {
-          alert(lang === 'ur' ? 'براہ کرم فیس ادا کرنے کا خانہ چیک کریں۔' : 'Please check the payment confirmation box.');
+          alert(lang === 'ur' ? 'براہ کرم تصدیق کا خانہ چیک کریں۔' : 'Please check the confirmation box.');
           return;
         }
         payStepEl.style.display = 'none';
@@ -275,6 +263,8 @@
         e.preventDefault();
         alert(lang === 'ur' ? 'آپ کی درخواست جمع ہو گئی ہے، شکریہ!' : 'Your application has been submitted. Thank you!');
         formEl.reset();
+        shotPreview.src = '';
+        shotPreview.style.display = 'none';
         formEl.style.display = 'none';
         payStepEl.style.display = 'block';
         syncFee();

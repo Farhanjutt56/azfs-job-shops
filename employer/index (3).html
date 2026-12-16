@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="ur" dir="rtl" id="pgHtml">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AZFS Job Shops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10201C; --muted:#52645F; --green:#0B5D4B; --green-d:#073F33; --green-l:#E3F1EC;
+  --amber:#F2A900; --amber-d:#8A5A00; --amber-l:#FFF3D1;
+  --bg:#EDF2F0; --card:#FFFFFF; --line:#D0DCD8;
+  --danger:#B42318; --danger-l:#FEE4E2; --ok:#067647; --ok-l:#D1FADF;
+  --font-ur:'Noto Naskh Arabic','Segoe UI',Tahoma,serif;
+  --font-en:'Inter','Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ur);font-size:17px;line-height:1.9}
+html[lang="en"] body{font-family:var(--font-en);line-height:1.6;font-size:16px}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hidden{display:none !important}
+
+/* ---------- top bar ---------- */
+.site-bar{background:var(--green-d);color:#fff;position:sticky;top:0;z-index:20}
+.site-bar-in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--amber);color:var(--green-d);display:grid;place-items:center;font-family:var(--font-en);font-weight:800;font-size:15px}
+.brand-name{font-family:var(--font-en);font-size:16px;letter-spacing:.2px}
+.bar-actions{display:flex;gap:8px;align-items:center}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;line-height:1.5}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,var(--green-d) 0%,var(--green) 100%);color:#fff;padding:30px 16px 76px}
+.hero-in{max-width:960px;margin:0 auto}
+.hero-emoji{font-size:44px;line-height:1.2;display:block}
+.hero h1{margin:0 0 6px;font-size:30px;line-height:1.7;font-weight:700}
+html[lang="en"] .hero h1{line-height:1.2;font-size:32px}
+.hero p{margin:0;max-width:620px;color:#D5EAE3;font-size:17px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0 0;padding:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:8px;font-size:15px;color:#fff}
+.hero-cta{display:inline-block;margin-top:18px;background:var(--amber);color:#2B1B00;font-weight:700;text-decoration:none;padding:10px 22px;border-radius:999px}
+
+/* ---------- layout ---------- */
+.wrap{max-width:960px;margin:-46px auto 40px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 6px 24px rgba(7,63,51,.07)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.step-no{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:var(--font-en);font-weight:700;font-size:17px}
+.card.locked .step-no{background:#9DB1AB}
+.card.done .step-no{background:var(--ok)}
+.card-head h2{margin:0;font-size:21px;line-height:1.6}
+html[lang="en"] .card-head h2{font-size:20px;line-height:1.3}
+.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+
+/* ---------- progress ---------- */
+.progress{display:flex;gap:6px;margin-bottom:16px}
+.progress div{flex:1;height:8px;border-radius:99px;background:#CFE0DA;transition:background .3s}
+.progress div.on{background:var(--green)}
+.progress-text{font-size:14px;color:var(--muted);margin:-8px 0 14px}
+
+/* ---------- forms ---------- */
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:16px}
+input[type=text],input[type=tel],input[type=search],input[type=number],input[type=date],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(11,93,75,.18)}
+input.bad,select.bad,textarea.bad{border-color:var(--danger);background:#FFF8F7}
+textarea{min-height:110px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid .full{grid-column:1/-1}
+.counter{font-size:13px;color:var(--muted);text-align:end;margin-top:2px}
+.field-err{color:var(--danger);font-size:13px;margin:2px 0 0}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:25px}}
+
+/* ---------- category picker (pictures) ---------- */
+.tools{display:flex;gap:8px;align-items:center}
+.tools input{flex:1}
+.voice-btn{flex:none;border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:12px;padding:10px 14px;font:inherit;font-size:20px;cursor:pointer;line-height:1.2}
+.voice-btn.on{background:var(--green);color:#fff}
+.groups{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 10px;-webkit-overflow-scrolling:touch}
+.gtab{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;min-width:84px;line-height:1.5}
+.gtab .em{font-size:30px;line-height:1.3}
+.gtab.on{background:var(--green);color:#fff;border-color:var(--green)}
+.count-line{font-size:14px;color:var(--muted);margin:2px 0 8px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;max-height:540px;overflow-y:auto;padding:4px;border:1.5px solid var(--line);border-radius:14px;background:#F8FBFA}
+.ghead{grid-column:1/-1;font-weight:700;color:var(--green-d);padding:8px 4px 4px;border-bottom:2px solid var(--green-l);display:flex;gap:8px;align-items:center;position:sticky;top:0;background:#F8FBFA;z-index:1}
+.ccard{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px 6px 10px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);position:relative;line-height:1.5}
+.ccard:hover{border-color:var(--green)}
+.ccard .em{font-size:46px;line-height:1.25;display:block}
+.ccard .nm{display:block;font-weight:700;font-size:15px;margin-top:4px}
+.ccard .fe{display:block;font-size:13px;color:var(--amber-d);margin-top:2px}
+.ccard.on{border-color:var(--green);background:var(--green-l);box-shadow:0 0 0 3px rgba(11,93,75,.2)}
+.ccard.on::after{content:"✔";position:absolute;top:4px;inset-inline-end:8px;color:var(--green);font-weight:800;font-size:18px}
+.empty{padding:18px;color:var(--muted);font-size:15px;grid-column:1/-1;text-align:center}
+.cgrid.frozen{opacity:.55;pointer-events:none}
+
+.picked{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px;border-radius:14px;background:var(--green-l);border:1.5px solid var(--green)}
+.picked .em{font-size:56px;line-height:1.2}
+.picked .pk-name{font-weight:700;font-size:20px;line-height:1.5}
+.picked .pk-fee{display:inline-block;margin-top:2px;background:var(--amber-l);color:var(--amber-d);border:1px solid #F5D27A;border-radius:10px;padding:2px 12px;font-size:15px;font-weight:700}
+.picked.none{background:#F4F7F6;border-color:var(--line);border-style:dashed;color:var(--muted)}
+.picked.none .em{opacity:.5}
+
+/* ---------- payment ---------- */
+.pay-box{border:1.5px dashed var(--green);background:var(--green-l);border-radius:14px;padding:14px;margin-top:14px}
+.pay-box h3{margin:0 0 6px;font-size:18px;line-height:1.6}
+.pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #C5DDD5;flex-wrap:wrap}
+.pay-row:first-of-type{border-top:0}
+.pay-k{font-size:14px;color:var(--muted)}
+.pay-v{font-family:var(--font-en);font-weight:700;direction:ltr;unicode-bidi:plaintext}
+.pay-amount{margin-top:10px;font-size:19px;font-weight:700;color:var(--green-d)}
+.copy{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:3px 14px;font:inherit;font-size:13px;cursor:pointer}
+.copy:hover{background:var(--green);color:#fff}
+.file-box{border:1.5px dashed var(--line);border-radius:12px;padding:12px;background:#fff}
+.shot-preview{display:none;margin-top:10px;max-width:220px;border-radius:10px;border:1px solid var(--line)}
+.check{display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;font-weight:600}
+.check input{width:22px;height:22px;margin-top:6px;accent-color:var(--green);flex:none}
+
+/* ---------- approval status ---------- */
+.status{text-align:center;padding:22px 14px;border-radius:14px;margin-top:6px}
+.status .st-em{font-size:56px;line-height:1.2;display:block}
+.status .st-title{font-size:20px;font-weight:700;line-height:1.6}
+.status .st-text{color:var(--muted);font-size:15px;margin:2px 0 0}
+.status.pending{background:var(--amber-l);border:1.5px solid #F5D27A}
+.status.approved{background:var(--ok-l);border:1.5px solid #9BE3B8}
+.status.rejected{background:var(--danger-l);border:1.5px solid #F7B4AE}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber-d);margin:0 3px;animation:blink 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.link-btn{background:none;border:0;color:var(--green);text-decoration:underline;font:inherit;cursor:pointer;padding:6px;margin-top:6px}
+
+/* ---------- buttons / messages ---------- */
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 24px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:var(--green);color:#fff;margin-top:14px;width:100%}
+.btn:hover{background:var(--green-d)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.amber{background:var(--amber);color:#2B1B00}
+.btn.amber:hover{background:#D99700}
+.btn.line{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.btn.line:hover{background:var(--green-l)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.btn-row{grid-template-columns:1fr}}
+.msg{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:15px;display:none}
+.msg.show{display:block}
+.msg.err{background:var(--danger-l);color:var(--danger);border:1px solid #F7B4AE}
+.msg.ok{background:var(--ok-l);color:var(--ok);border:1px solid #9BE3B8}
+.msg.info{background:var(--amber-l);color:var(--amber-d);border:1px solid #F5D27A}
+#pageForm{display:none}
+#pageForm.open{display:block}
+
+/* ---------- preview ---------- */
+.preview{display:none;margin-top:14px;border:1.5px solid var(--green);border-radius:14px;overflow:hidden}
+.preview.show{display:block}
+.pv-head{background:var(--green);color:#fff;padding:10px 14px;font-weight:700}
+.pv-body{padding:12px 14px}
+.pv-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pv-row:last-child{border-bottom:0}
+.pv-k{color:var(--muted)}
+.pv-v{font-weight:600;text-align:end}
+
+/* ---------- how it works / faq ---------- */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.how{grid-template-columns:1fr}}
+.how-item{border:1px solid var(--line);border-radius:14px;padding:14px;background:#F8FBFA}
+.how-item .em{font-size:34px;display:block;line-height:1.3}
+.how-item b{display:block;margin-bottom:4px}
+.how-item span.tx{color:var(--muted);font-size:15px}
+details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:8px;background:#fff}
+summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:inline-end;color:var(--green);font-size:22px;line-height:1.2}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 12px;color:var(--muted);font-size:15px}
+
+/* ---------- toast / foot ---------- */
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green-d);color:#fff;padding:10px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:all .25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{text-align:center;color:var(--muted);font-size:14px;padding:6px 14px 30px}
+.demo-note{display:none;text-align:center;font-size:13px;color:var(--amber-d);background:var(--amber-l);padding:6px 10px}
+.demo-note.show{display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.progress div{transition:none}.dots span{animation:none;opacity:1}}
+
+</style>
+</head>
+<body>
+
+<div class="demo-note" id="demoNote"></div>
+
+<header class="site-bar">
+  <div class="site-bar-in">
+    <a class="brand" href="../index.html" aria-label="AZFS Job Shops">
+      <span class="brand-mark">AZ</span>
+      <span class="brand-name">AZFS Job Shops</span>
+    </a>
+    <div class="bar-actions">
+      <a class="btn-ghost" href="../index.html" data-i18n="home">ہوم</a>
+      <button type="button" class="btn-ghost" id="langBtn">🌐 English</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="hero-emoji" aria-hidden="true">🏢</span>
+    <h1 data-i18n="title"></h1>
+    <p data-i18n="sub"></p>
+    <ul class="trust">
+      <li>✅ <span data-i18n="t1"></span></li>
+      <li>🖼️ <span id="trustCount"></span></li>
+      <li>🔊 <span data-i18n="t3"></span></li>
+    </ul>
+    <a class="hero-cta" href="#stepCat" data-i18n="start"></a>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="progress" id="progress" aria-hidden="true"><div class="on"></div><div></div><div></div></div>
+  <p class="progress-text" id="progressText"></p>
+
+  <section class="card" id="stepHow">
+    <div class="card-head"><h2 data-i18n="howTitle"></h2></div>
+    <div class="how">
+      <div class="how-item"><span class="em">🖼️</span><b data-i18n="how1t"></b><span class="tx" data-i18n="how1d"></span></div>
+      <div class="how-item"><span class="em">💳</span><b data-i18n="how2t"></b><span class="tx" data-i18n="how2d"></span></div>
+      <div class="how-item"><span class="em">📝</span><b data-i18n="how3t"></b><span class="tx" data-i18n="how3d"></span></div>
+    </div>
+  </section>
+
+  <section class="card" id="stepCat">
+    <div class="card-head"><span class="step-no">1</span><h2 data-i18n="s1"></h2></div>
+    <p class="hint" data-i18n="catHint"></p>
+
+    <div class="tools">
+      <input id="catSearch" type="search" data-ph="search" autocomplete="off" />
+      <button type="button" class="voice-btn" id="voiceBtn" aria-pressed="false" title="Voice">🔊</button>
+    </div>
+
+    <div class="groups" id="groups" role="tablist"></div>
+    <div class="count-line" id="catCount"></div>
+    <div class="cgrid" id="cgrid"></div>
+
+    <div class="picked none" id="picked">
+      <span class="em" id="pkEm">👆</span>
+      <div>
+        <div class="pk-name" id="pkName"></div>
+        <span class="pk-fee hidden" id="pkFee"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="stepPay">
+    <div class="card-head"><span class="step-no">2</span><h2 data-i18n="s2"></h2></div>
+
+    <div id="payInputs">
+      <div class="pay-box">
+        <h3 data-i18n="pay"></h3>
+        <div class="pay-row"><span class="pay-k" data-i18n="acc"></span><span class="pay-v">Rehman sarwar</span></div>
+        <div class="pay-row"><span class="pay-k">JazzCash</span><span class="pay-v" id="jc">03096706294</span><button type="button" class="copy" data-copy="jc" data-i18n="copy"></button></div>
+        <div class="pay-row"><span class="pay-k">Easypaisa</span><span class="pay-v" id="ep">03174295912</span><button type="button" class="copy" data-copy="ep" data-i18n="copy"></button></div>
+        <div class="pay-row"><span class="pay-k" data-i18n="till_lbl"></span><span class="pay-v" data-i18n="till"></span></div>
+        <div class="pay-amount" id="payAmount"></div>
+      </div>
+
+      <label for="payPhone" data-i18n="payPhone"></label>
+      <input id="payPhone" type="tel" inputmode="tel" placeholder="03XXXXXXXXX" />
+
+      <label for="shotInput" data-i18n="shot"></label>
+      <div class="file-box">
+        <input id="shotInput" type="file" accept="image/*" />
+        <img id="shotPreview" class="shot-preview" alt="Payment Screenshot Preview" />
+      </div>
+
+      <label class="check" for="paidCheck">
+        <input id="paidCheck" type="checkbox" />
+        <span data-i18n="paid"></span>
+      </label>
+
+      <button type="button" class="btn amber" id="sendBtn" data-i18n="send"></button>
+      <div class="msg info show" id="lockedMsg" data-i18n="locked"></div>
+      <div class="msg err" id="payErr" role="alert"></div>
+    </div>
+
+    <div class="status hidden" id="statusBox" role="status">
+      <span class="st-em" id="stEm"></span>
+      <div class="st-title" id="stTitle"></div>
+      <p class="st-text" id="stText"></p>
+      <div class="dots hidden" id="stDots"><span></span><span></span><span></span></div>
+      <button type="button" class="link-btn hidden" id="stReset"></button>
+    </div>
+  </section>
+
+  <section class="card locked" id="stepForm">
+    <div class="card-head"><span class="step-no">3</span><h2 data-i18n="s3"></h2></div>
+    <div class="msg info show" id="formLockedHint" data-i18n="formLocked"></div>
+
+    <form id="pageForm" novalidate>
+      <div class="msg ok show" data-i18n="unlocked"></div>
+      <div class="grid">
+        <div>
+          <label for="fName" data-i18n="name"></label>
+          <input id="fName" type="text" autocomplete="name" />
+          <p class="field-err" id="e_fName"></p>
+        </div>
+        <div>
+          <label for="fPhone" data-i18n="phone"></label>
+          <input id="fPhone" type="tel" inputmode="tel" placeholder="03XXXXXXXXX" />
+          <p class="field-err" id="e_fPhone"></p>
+        </div>
+        <div>
+          <label for="fCity" data-i18n="city"></label>
+          <select id="fCity"></select>
+          <p class="field-err" id="e_fCity"></p>
+        </div>
+        <div>
+          <label for="fArea" data-i18n="area"></label>
+          <input id="fArea" type="text" />
+          <p class="field-err" id="e_fArea"></p>
+        </div>
+        <div>
+          <label for="fType" data-i18n="type"></label>
+          <select id="fType"></select>
+        </div>
+        <div>
+          <label for="fVac" data-i18n="vac"></label>
+          <input id="fVac" type="number" min="1" max="500" value="1" inputmode="numeric" />
+        </div>
+        <div>
+          <label for="fMin" data-i18n="min"></label>
+          <input id="fMin" type="number" min="0" inputmode="numeric" />
+        </div>
+        <div>
+          <label for="fMax" data-i18n="max"></label>
+          <input id="fMax" type="number" min="0" inputmode="numeric" />
+          <p class="field-err" id="e_fMax"></p>
+        </div>
+        <div>
+          <label for="fGender" data-i18n="gender"></label>
+          <select id="fGender"></select>
+        </div>
+        <div>
+          <label for="fExp" data-i18n="exp"></label>
+          <select id="fExp"></select>
+        </div>
+        <div class="full">
+          <label for="fDeadline" data-i18n="deadline"></label>
+          <input id="fDeadline" type="date" />
+        </div>
+        <div class="full">
+          <label for="fDetails" data-i18n="details"></label>
+          <textarea id="fDetails" maxlength="500"></textarea>
+          <div class="counter" id="detCount">0 / 500</div>
+        </div>
+
+      </div>
+
+      <div class="preview" id="preview"><div class="pv-head" data-i18n="pvHead"></div><div class="pv-body" id="pvBody"></div></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn line" id="previewBtn" data-i18n="preview"></button>
+        <button type="submit" class="btn" id="submitBtn"></button>
+      </div>
+      <div class="msg err" id="formErr" role="alert"></div>
+      <div class="msg ok" id="formOk" role="status"></div>
+    </form>
+    <div class="msg ok" id="doneMsg" role="status"></div>
+  </section>
+
+  <section class="card" id="stepFaq">
+    <div class="card-head"><h2 data-i18n="faqTitle"></h2></div>
+    <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+    <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+    <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+    <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+    <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+  </section>
+
+  <p class="foot" data-i18n="foot"></p>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+'use strict';
+var CATS = [
+  [0, "👷", "عام مزدور", "General Labourer", 150],
+  [0, "🏗️", "تعمیراتی مزدور", "Construction Worker", 160],
+  [0, "🧱", "بیلدار", "Mason Helper (Beldar)", 170],
+  [0, "🏋️", "لوڈر", "Loader", 180],
+  [0, "📥", "آن لوڈر", "Unloader", 190],
+  [0, "📦", "پیکنگ ورکر", "Packing Worker", 200],
+  [0, "🏭", "گودام ورکر", "Warehouse Worker", 210],
+  [0, "🧹", "صفائی والا", "Cleaner", 150],
+  [0, "🏠", "گھر کی صفائی", "Home Cleaner", 160],
+  [0, "🧽", "دفتر کی صفائی", "Office Cleaner", 170],
+  [0, "🍽️", "برتن دھونے والا", "Dishwasher", 180],
+  [0, "🤝", "ہیلپر", "Helper", 190],
+  [0, "💂", "چوکیدار", "Watchman", 200],
+  [0, "🌳", "مالی", "Gardener (Mali)", 210],
+  [0, "🌱", "باغبان", "Horticulturist", 150],
+  [0, "🛣️", "سڑک کی صفائی کا ورکر", "Street Sweeper", 160],
+  [0, "🗑️", "کچرا اٹھانے والا", "Waste Collector", 170],
+  [0, "🚿", "کار واش ورکر", "Car Wash Worker", 180],
+  [0, "🚙", "گاڑی صاف کرنے والا", "Vehicle Cleaner", 190],
+  [0, "🏢", "گھر اور دفتر کا معاون", "Home & Office Assistant", 200],
+  [1, "🧑‍🏭", "راج مستری", "Head Mason (Raj Mistri)", 280],
+  [1, "🪣", "مستری کا ہیلپر", "Mason Helper", 220],
+  [1, "🪵", "شٹرنگ مستری", "Shuttering Mason", 230],
+  [1, "🔩", "سریا باندھنے والا", "Steel Fixer", 240],
+  [1, "🔲", "ٹائل مستری", "Tile Mason", 250],
+  [1, "⬜", "ماربل مستری", "Marble Mason", 260],
+  [1, "🪨", "گرینائٹ مستری", "Granite Mason", 270],
+  [1, "🏚️", "پلاسٹر مستری", "Plaster Mason", 280],
+  [1, "🧱", "اینٹوں کا کام کرنے والا", "Bricklayer", 220],
+  [1, "🏠", "چھت ڈالنے والا", "Roof Slab Worker", 230],
+  [1, "🎨", "پینٹر", "Painter", 240],
+  [1, "🖼️", "وال پینٹ ڈیزائنر", "Wall Paint Designer", 250],
+  [1, "📜", "وال پیپر لگانے والا", "Wallpaper Fitter", 260],
+  [1, "🪚", "بڑھئی", "Carpenter", 270],
+  [1, "🚪", "دروازے بنانے والا", "Door Maker", 280],
+  [1, "🪟", "المونیم ورکر", "Aluminum Worker", 220],
+  [1, "🪞", "شیشہ لگانے والا", "Glass Fitter", 230],
+  [1, "🔥", "ویلڈر", "Welder", 240],
+  [1, "⛩️", "آئرن گیٹ بنانے والا", "Iron Gate Maker", 250],
+  [1, "🚰", "پلمبر", "Plumber", 260],
+  [1, "💡", "الیکٹریشن", "Electrician", 270],
+  [1, "☀️", "سولر پینل ٹیکنیشن", "Solar Panel Technician", 280],
+  [1, "🏛️", "سیلنگ ورکر", "Ceiling Worker", 220],
+  [1, "💧", "واٹر پروفنگ ورکر", "Waterproofing Worker", 230],
+  [2, "🚗", "کار ڈرائیور", "Car Driver", 270],
+  [2, "🚛", "ہیوی ڈرائیور", "Heavy Vehicle Driver", 280],
+  [2, "🚚", "ٹرک ڈرائیور", "Truck Driver", 290],
+  [2, "🚌", "بس ڈرائیور", "Bus Driver", 300],
+  [2, "🚐", "وین ڈرائیور", "Van Driver", 310],
+  [2, "🛺", "رکشہ ڈرائیور", "Rickshaw Driver", 250],
+  [2, "🏍️", "موٹر سائیکل رائیڈر", "Motorcycle Rider", 260],
+  [2, "🛵", "ڈلیوری رائیڈر", "Delivery Rider", 270],
+  [2, "🚕", "ٹیکسی ڈرائیور", "Taxi Driver", 280],
+  [2, "🚜", "ٹریکٹر ڈرائیور", "Tractor Driver", 290],
+  [2, "🦺", "فورک لفٹ آپریٹر", "Forklift Operator", 300],
+  [2, "🏗️", "کرین آپریٹر", "Crane Operator", 310],
+  [2, "🚧", "ایکسکیویٹر آپریٹر", "Excavator Operator", 250],
+  [3, "🔧", "کار مکینک", "Car Mechanic", 260],
+  [3, "⛽", "ڈیزل مکینک", "Diesel Mechanic", 270],
+  [3, "🛠️", "موٹر سائیکل مکینک", "Bike Mechanic", 280],
+  [3, "⚡", "آٹو الیکٹریشن", "Auto Electrician", 290],
+  [3, "🖌️", "آٹو پینٹر", "Auto Painter", 300],
+  [3, "🔨", "ڈینٹر", "Denter", 310],
+  [3, "🕳️", "ٹائر پنکچر والا", "Tyre Puncture Repair", 250],
+  [3, "🛞", "ٹائر فٹر", "Tyre Fitter", 260],
+  [3, "⚙️", "وہیل الائنمنٹ ٹیکنیشن", "Wheel Alignment Tech", 270],
+  [3, "❄️", "کار AC مکینک", "Car AC Mechanic", 280],
+  [3, "🔋", "بیٹری ٹیکنیشن", "Battery Technician", 290],
+  [3, "✨", "کار واش اور ڈیٹیلنگ", "Car Wash & Detailing", 300],
+  [4, "🏭", "فیکٹری ورکر", "Factory Worker", 290],
+  [4, "⚙️", "مشین آپریٹر", "Machine Operator", 230],
+  [4, "📈", "پروڈکشن ورکر", "Production Worker", 240],
+  [4, "✅", "کوالٹی چیکر", "Quality Checker", 250],
+  [4, "📦", "پیکنگ مشین آپریٹر", "Packing Machine Operator", 260],
+  [4, "👕", "گارمنٹس ورکر", "Garments Worker", 270],
+  [4, "✂️", "کپڑا کاٹنے والا", "Cloth Cutter", 280],
+  [4, "🧵", "سلائی مشین آپریٹر", "Sewing Machine Operator", 290],
+  [4, "🥫", "فوڈ فیکٹری ورکر", "Food Factory Worker", 230],
+  [4, "🧴", "پلاسٹک فیکٹری ورکر", "Plastic Factory Worker", 240],
+  [4, "📄", "پیپر فیکٹری ورکر", "Paper Factory Worker", 250],
+  [4, "🔩", "اسٹیل فیکٹری ورکر", "Steel Factory Worker", 260],
+  [4, "🧪", "کیمیکل فیکٹری ورکر", "Chemical Factory Worker", 270],
+  [4, "🖨️", "پرنٹنگ پریس ورکر", "Printing Press Worker", 280],
+  [4, "🤖", "CNC آپریٹر", "CNC Operator", 290],
+  [4, "🛠️", "لیتھ مشین آپریٹر", "Lathe Machine Operator", 230],
+  [4, "🔧", "ملنگ مشین آپریٹر", "Milling Machine Operator", 240],
+  [4, "♨️", "بوائلر آپریٹر", "Boiler Operator", 250],
+  [4, "📋", "پیکنگ سپروائزر", "Packing Supervisor", 260],
+  [4, "🧑‍💼", "فیکٹری سپروائزر", "Factory Supervisor", 270],
+  [5, "🏪", "دکاندار", "Shopkeeper", 270],
+  [5, "🛍️", "سیلز مین", "Salesman", 280],
+  [5, "👩‍💼", "سیلز گرل", "Salesgirl", 220],
+  [5, "💵", "کیشیئر", "Cashier", 230],
+  [5, "🛒", "سپر اسٹور ورکر", "Super Store Worker", 240],
+  [5, "🗃️", "اسٹور کیپر", "Storekeeper", 250],
+  [5, "📊", "اسٹاک کنٹرولر", "Stock Controller", 260],
+  [5, "📣", "مارکیٹنگ ورکر", "Marketing Worker", 270],
+  [5, "📈", "مارکیٹنگ مینیجر", "Marketing Manager", 280],
+  [5, "💼", "سیلز مینیجر", "Sales Manager", 220],
+  [5, "🙋", "شاپ اسسٹنٹ", "Shop Assistant", 230],
+  [5, "📱", "موبائل شاپ ورکر", "Mobile Shop Worker", 240],
+  [5, "🪛", "موبائل ریپیئرنگ ٹیکنیشن", "Mobile Repair Technician", 250],
+  [5, "🔌", "الیکٹرانکس ریپیئرنگ", "Electronics Repair", 260],
+  [5, "🖥️", "کمپیوٹر شاپ ورکر", "Computer Shop Worker", 270],
+  [5, "🏬", "گودام انچارج", "Warehouse Incharge", 280],
+  [5, "🧾", "خریداری اسسٹنٹ", "Purchase Assistant", 220],
+  [5, "📬", "ڈسٹری بیوشن ورکر", "Distribution Worker", 230],
+  [5, "📝", "آرڈر بکنگ ورکر", "Order Booking Worker", 240],
+  [5, "🎧", "کسٹمر سروس نمائندہ", "Customer Service Rep", 250],
+  [6, "👨‍🍳", "باورچی", "Cook", 260],
+  [6, "🍲", "اسسٹنٹ باورچی", "Assistant Cook", 270],
+  [6, "🫓", "روٹی بنانے والا", "Roti Maker", 280],
+  [6, "🥖", "نان بائی", "Nanbai", 220],
+  [6, "🔥", "تندورچی", "Tandoorchi", 230],
+  [6, "🤵", "ویٹر", "Waiter", 240],
+  [6, "💁‍♀️", "ویٹریس", "Waitress", 250],
+  [6, "🛎️", "ہوٹل ریسیپشنسٹ", "Hotel Receptionist", 260],
+  [6, "🏨", "ہوٹل مینیجر", "Hotel Manager", 270],
+  [6, "🥘", "کچن ہیلپر", "Kitchen Helper", 280],
+  [6, "🧼", "برتن دھونے والا (ہوٹل)", "Kitchen Dishwasher", 220],
+  [6, "🍖", "باربی کیو کاریگر", "BBQ Chef", 230],
+  [6, "🍕", "پیزا میکر", "Pizza Maker", 240],
+  [6, "🍞", "بیکر", "Baker", 250],
+  [6, "🎂", "کیک ڈیکوریٹر", "Cake Decorator", 260],
+  [6, "🧁", "پیسٹری شیف", "Pastry Chef", 270],
+  [6, "🍵", "چائے بنانے والا", "Tea Maker", 280],
+  [6, "🧃", "جوس بنانے والا", "Juice Maker", 220],
+  [6, "🥡", "فوڈ ڈلیوری ورکر", "Food Delivery Worker", 230],
+  [6, "🍛", "کیٹرنگ ورکر", "Catering Worker", 240],
+  [7, "🪡", "درزی", "Tailor", 260],
+  [7, "👗", "لیڈیز ٹیلر", "Ladies Tailor", 270],
+  [7, "📏", "ماسٹر درزی", "Master Tailor", 280],
+  [7, "🌸", "کڑھائی کرنے والا", "Embroidery Worker", 290],
+  [7, "👠", "فیشن ڈیزائنر", "Fashion Designer", 230],
+  [7, "✂️", "کپڑوں کا کٹنگ ماسٹر", "Cutting Master", 240],
+  [7, "👔", "استری کرنے والا", "Ironing Worker", 250],
+  [7, "🧺", "لانڈری ورکر", "Laundry Worker", 260],
+  [7, "🫧", "ڈرائی کلیننگ ورکر", "Dry Cleaning Worker", 270],
+  [7, "👞", "موچی", "Cobbler", 280],
+  [7, "👟", "جوتا بنانے والا", "Shoe Maker", 290],
+  [7, "🥾", "جوتا مرمت کرنے والا", "Shoe Repairer", 230],
+  [7, "💈", "حجام", "Barber", 240],
+  [7, "💇", "ہیئر ڈریسر", "Hairdresser", 250],
+  [7, "💄", "بیوٹیشن", "Beautician", 260],
+  [7, "💅", "میک اپ آرٹسٹ", "Makeup Artist", 270],
+  [7, "🖐️", "مہندی آرٹسٹ", "Mehndi Artist", 280],
+  [7, "💆", "مساج تھراپسٹ", "Massage Therapist", 290],
+  [7, "🏋️‍♂️", "جم ٹرینر", "Gym Trainer", 230],
+  [7, "🤸", "فٹنس انسٹرکٹر", "Fitness Instructor", 240],
+  [8, "🛡️", "سکیورٹی گارڈ", "Security Guard", 280],
+  [8, "🎖️", "سکیورٹی سپروائزر", "Security Supervisor", 290],
+  [8, "📹", "CCTV آپریٹر", "CCTV Operator", 300],
+  [8, "🧯", "فائر سیفٹی ورکر", "Fire Safety Worker", 310],
+  [8, "🚒", "فائر فائٹر", "Firefighter", 320],
+  [8, "⛑️", "سیفٹی آفیسر", "Safety Officer", 260],
+  [8, "🔐", "گیٹ کیپر", "Gatekeeper", 270],
+  [8, "🅿️", "پارکنگ اٹینڈنٹ", "Parking Attendant", 280],
+  [9, "☕", "آفس بوائے", "Office Boy", 310],
+  [9, "🗂️", "آفس اسسٹنٹ", "Office Assistant", 320],
+  [9, "📞", "ریسیپشنسٹ", "Receptionist", 330],
+  [9, "⌨️", "ڈیٹا انٹری آپریٹر", "Data Entry Operator", 340],
+  [9, "💻", "کمپیوٹر آپریٹر", "Computer Operator", 280],
+  [9, "🖋️", "کمپیوٹر ٹائپسٹ", "Computer Typist", 290],
+  [9, "☎️", "کال سینٹر ایجنٹ", "Call Center Agent", 300],
+  [9, "📲", "ٹیلی مارکیٹر", "Telemarketer", 310],
+  [9, "🧮", "اکاؤنٹنٹ", "Accountant", 320],
+  [9, "💰", "اسسٹنٹ اکاؤنٹنٹ", "Assistant Accountant", 330],
+  [9, "🔍", "آڈٹ اسسٹنٹ", "Audit Assistant", 340],
+  [9, "🧑‍🤝‍🧑", "HR آفیسر", "HR Officer", 280],
+  [9, "👥", "HR مینیجر", "HR Manager", 290],
+  [9, "🗄️", "آفس مینیجر", "Office Manager", 300],
+  [9, "📑", "ایڈمن آفیسر", "Admin Officer", 310],
+  [9, "📒", "سیکرٹری", "Secretary", 320],
+  [9, "🏷️", "پرچیز آفیسر", "Purchase Officer", 330],
+  [9, "📮", "ڈسپیچ آفیسر", "Dispatch Officer", 340],
+  [9, "📚", "ریکارڈ کیپر", "Record Keeper", 280],
+  [9, "👀", "سپروائزر", "Supervisor", 290],
+  [9, "🏦", "برانچ مینیجر", "Branch Manager", 300],
+  [9, "⚙️", "آپریشنز مینیجر", "Operations Manager", 310],
+  [10, "🌐", "ویب ڈویلپر", "Web Developer", 390],
+  [10, "👨‍💻", "سافٹ ویئر ڈویلپر", "Software Developer", 400],
+  [10, "📱", "موبائل ایپ ڈویلپر", "Mobile App Developer", 410],
+  [10, "🖍️", "گرافک ڈیزائنر", "Graphic Designer", 350],
+  [10, "🎬", "ویڈیو ایڈیٹر", "Video Editor", 360],
+  [10, "🖼️", "فوٹو ایڈیٹر", "Photo Editor", 370],
+  [10, "📷", "فوٹوگرافر", "Photographer", 380],
+  [10, "🎥", "ویڈیو گرافر", "Videographer", 390],
+  [10, "💬", "سوشل میڈیا مینیجر", "Social Media Manager", 400],
+  [10, "📈", "ڈیجیٹل مارکیٹر", "Digital Marketer", 410],
+  [10, "🔎", "SEO ایکسپرٹ", "SEO Expert", 350],
+  [10, "🧩", "ویب ڈیزائنر", "Web Designer", 360],
+  [10, "📐", "UI/UX ڈیزائنر", "UI/UX Designer", 370],
+  [10, "📡", "نیٹ ورک ٹیکنیشن", "Network Technician", 380],
+  [10, "🖥️", "کمپیوٹر ہارڈویئر ٹیکنیشن", "Computer Hardware Tech", 390],
+  [10, "💿", "سافٹ ویئر ٹیکنیشن", "Software Technician", 400],
+  [10, "🐞", "موبائل ایپ ٹیسٹر", "Mobile App Tester", 410],
+  [10, "🎧", "آن لائن کسٹمر سپورٹ", "Online Customer Support", 350],
+  [10, "🗓️", "ورچوئل اسسٹنٹ", "Virtual Assistant", 360],
+  [10, "✍️", "کانٹینٹ رائٹر", "Content Writer", 370],
+  [11, "🏫", "اسکول ٹیچر", "School Teacher", 330],
+  [11, "🎓", "کالج ٹیچر", "College Teacher", 340],
+  [11, "👨‍🏫", "یونیورسٹی لیکچرر", "University Lecturer", 350],
+  [11, "📖", "قرآن ٹیچر", "Quran Teacher", 360],
+  [11, "🕌", "عربی ٹیچر", "Arabic Teacher", 300],
+  [11, "🔤", "انگلش ٹیچر", "English Teacher", 310],
+  [11, "📝", "اردو ٹیچر", "Urdu Teacher", 320],
+  [11, "➗", "ریاضی ٹیچر", "Math Teacher", 330],
+  [11, "🔬", "سائنس ٹیچر", "Science Teacher", 340],
+  [11, "💻", "کمپیوٹر ٹیچر", "Computer Teacher", 350],
+  [11, "🧑‍🎓", "ٹیوشن ٹیچر", "Tuition Teacher", 360],
+  [11, "🏛️", "اکیڈمی ٹیچر", "Academy Teacher", 300],
+  [11, "🧑‍🏫", "پرنسپل", "Principal", 310],
+  [11, "🪪", "وائس پرنسپل", "Vice Principal", 320],
+  [11, "🖊️", "اسکول کلرک", "School Clerk", 330],
+  [11, "📕", "لائبریرین", "Librarian", 340],
+  [11, "⚗️", "لیب اسسٹنٹ", "Lab Assistant", 350],
+  [11, "🎯", "ٹریننگ انسٹرکٹر", "Training Instructor", 360],
+  [11, "🚦", "ڈرائیونگ انسٹرکٹر", "Driving Instructor", 300],
+  [11, "🛠️", "اسکل ٹرینر", "Skill Trainer", 310],
+  [12, "🩺", "ڈاکٹر", "Doctor", 420],
+  [12, "🦷", "ڈینٹسٹ", "Dentist", 430],
+  [12, "👩‍⚕️", "نرس", "Nurse", 440],
+  [12, "💉", "لیڈی ہیلتھ ورکر", "Lady Health Worker", 450],
+  [12, "💊", "ڈسپنسر", "Dispenser", 460],
+  [12, "⚕️", "فارمیسی اسسٹنٹ", "Pharmacy Assistant", 400],
+  [12, "🧑‍⚕️", "فارماسسٹ", "Pharmacist", 410],
+  [12, "🧫", "لیب ٹیکنیشن", "Lab Technician", 420],
+  [12, "🩻", "ایکسرے ٹیکنیشن", "X-Ray Technician", 430],
+  [12, "📟", "الٹراساؤنڈ ٹیکنیشن", "Ultrasound Technician", 440],
+  [12, "🦵", "فزیوتھراپسٹ", "Physiotherapist", 450],
+  [12, "📋", "میڈیکل ریسیپشنسٹ", "Medical Receptionist", 460],
+  [12, "🏥", "ہسپتال اٹینڈنٹ", "Hospital Attendant", 400],
+  [12, "🛏️", "وارڈ بوائے", "Ward Boy", 410],
+  [12, "😷", "OT ٹیکنیشن", "OT Technician", 420],
+  [12, "🚑", "ایمبولینس ڈرائیور", "Ambulance Driver", 430],
+  [12, "🪥", "ڈینٹل ٹیکنیشن", "Dental Technician", 440]
+];
+var GROUPS = [
+  ["👷", "عام مزدوری اور صفائی", "Labour & cleaning"],
+  ["🏗️", "تعمیرات اور ہنر", "Construction & trades"],
+  ["🚗", "ڈرائیونگ", "Driving"],
+  ["🔧", "مکینک", "Mechanics"],
+  ["🏭", "فیکٹری", "Factory"],
+  ["🏪", "دکان اور سیلز", "Shop & sales"],
+  ["👨‍🍳", "کھانا اور ہوٹل", "Food & hotel"],
+  ["🪡", "درزی اور بیوٹی", "Tailor & beauty"],
+  ["🛡️", "سکیورٹی", "Security"],
+  ["💼", "دفتری کام", "Office"],
+  ["💻", "کمپیوٹر اور ڈیزائن", "Computer & design"],
+  ["🎓", "تعلیم", "Education"],
+  ["🩺", "صحت", "Health"]
+];
+
+/* option lists shared by both pages */
+var CITIES = [
+  ['لاہور','Lahore'],['کراچی','Karachi'],['اسلام آباد','Islamabad'],['راولپنڈی','Rawalpindi'],
+  ['فیصل آباد','Faisalabad'],['ملتان','Multan'],['گوجرانوالہ','Gujranwala'],['سیالکوٹ','Sialkot'],
+  ['پشاور','Peshawar'],['کوئٹہ','Quetta'],['حیدرآباد','Hyderabad'],['سرگودھا','Sargodha'],
+  ['بہاولپور','Bahawalpur'],['سکھر','Sukkur'],['ایبٹ آباد','Abbottabad'],['دیگر','Other']
+];
+var GENDERS = [['کوئی بھی','Anyone'],['مرد','Male'],['خواتین','Female']];
+var EXPS = [['بغیر تجربہ','No experience'],['1 سال تک','Up to 1 year'],['2 سے 3 سال','2 to 3 years'],['5 سال یا زیادہ','5+ years']];
+
+
+var JOBTYPES = [['روزانہ اجرت','Daily wage'],['ماہانہ فل ٹائم','Full-time monthly'],['پارٹ ٹائم','Part-time'],['کنٹریکٹ','Contract']];
+
+var PAGE = {
+  role: 'employer',
+  factor: 1,
+  collection: 'jobs',
+  fields: ['fName', 'fPhone', 'fCity', 'fArea', 'fMax'],
+  selects: [
+    { id: 'fCity', data: CITIES, ph: 'chooseCity' },
+    { id: 'fType', data: JOBTYPES },
+    { id: 'fGender', data: GENDERS },
+    { id: 'fExp', data: EXPS }
+  ],
+  T: {
+    ur: {
+      pageName:'ملازم', title:'ملازم بھرتی کرنے والے کا فارم',
+      sub:'جس کام کے لیے آدمی چاہیے اس کی تصویر چنیں، پوری فیس بھیجیں، ایڈمن کی منظوری کے بعد اسامی پوسٹ کریں۔',
+      feeLabel:'مکمل فیس (100%)',
+      how1d:'جس کام کے لیے آدمی چاہیے اس کی تصویر پر ٹچ کریں۔ فیس خود نظر آئے گی۔',
+      how2d:'JazzCash یا Easypaisa سے مکمل فیس بھیجیں اور اسکرین شاٹ لگائیں۔',
+      how3d:'ایڈمن کی منظوری کے بعد فارم کھلے گا۔ اسامی کی تفصیل بھر کر پوسٹ کریں۔',
+      name:'ادارہ یا آپ کا نام *', phone:'WhatsApp نمبر *', city:'شہر *', area:'علاقہ / محلہ *',
+      chooseCity:'— شہر منتخب کریں —',
+      type:'کام کی قسم', vac:'کتنے آدمی چاہییں', min:'تنخواہ (کم از کم)', max:'تنخواہ (زیادہ سے زیادہ)',
+      gender:'مطلوبہ امیدوار', exp:'تجربہ', deadline:'آخری تاریخ', details:'کام کی تفصیل',
+      submit:'اسامی پوسٹ کریں',
+      pvType:'کام کی قسم', pvVac:'آدمی', pvSal:'تنخواہ', pvWho:'امیدوار', pvExp:'تجربہ', pvDead:'آخری تاریخ', pvDet:'تفصیل',
+      eMax:'زیادہ سے زیادہ تنخواہ کم از کم سے کم نہیں ہو سکتی۔',
+      okPost:'آپ کی اسامی جمع ہو گئی۔ نئی اسامی کے لیے دوبارہ فیس ادا کرنی ہو گی۔'
+    },
+    en: {
+      pageName:'Employer', title:'Employer Form',
+      sub:'Pick the picture of the worker you need, send the full fee, and post your job once the admin approves.',
+      feeLabel:'Full fee (100%)',
+      how1d:'Tap the picture of the worker you need. The fee shows by itself.',
+      how2d:'Send the full fee by JazzCash or Easypaisa and attach the screenshot.',
+      how3d:'The form opens after the admin approves. Fill in the job details and post.',
+      name:'Company or your name *', phone:'WhatsApp number *', city:'City *', area:'Area / Locality *',
+      chooseCity:'— Select a city —',
+      type:'Job type', vac:'How many people needed', min:'Salary (minimum)', max:'Salary (maximum)',
+      gender:'Preferred candidate', exp:'Experience', deadline:'Last date to apply', details:'Job description',
+      submit:'Post job',
+      pvType:'Job type', pvVac:'People', pvSal:'Salary', pvWho:'Candidate', pvExp:'Experience', pvDead:'Last date', pvDet:'Details',
+      eMax:'Maximum salary cannot be lower than the minimum.',
+      okPost:'Your job is submitted. For another job you will need to pay the fee again.'
+    }
+  },
+
+  init: function () {
+    var d = new Date();
+    $('fDeadline').min = d.toISOString().slice(0, 10);
+    $('fDetails').addEventListener('input', function () { setText('detCount', $('fDetails').value.length + ' / 500'); });
+  },
+
+  validate: function (err) {
+    var ok = true;
+    if (!$('fName').value.trim()) { err('fName', 'eName'); ok = false; }
+    if (!validPhone($('fPhone').value.trim())) { err('fPhone', 'ePhone'); ok = false; }
+    if ($('fCity').value === '') { err('fCity', 'eCity'); ok = false; }
+    if (!$('fArea').value.trim()) { err('fArea', 'eArea'); ok = false; }
+    var mn = $('fMin').value, mx = $('fMax').value;
+    if (mn !== '' && mx !== '' && +mx < +mn) { err('fMax', 'eMax'); ok = false; }
+    return ok;
+  },
+
+  record: function () {
+    var ci = +$('fCity').value;
+    return {
+      employerName: $('fName').value.trim(), phone: $('fPhone').value.trim(),
+      cityUr: CITIES[ci][0], cityEn: CITIES[ci][1], area: $('fArea').value.trim(),
+      jobType: JOBTYPES[+$('fType').value][1], vacancies: +$('fVac').value || 1,
+      salaryMin: $('fMin').value === '' ? null : +$('fMin').value,
+      salaryMax: $('fMax').value === '' ? null : +$('fMax').value,
+      gender: GENDERS[+$('fGender').value][1], experience: EXPS[+$('fExp').value][1],
+      deadline: $('fDeadline').value || null, details: $('fDetails').value.trim()
+    };
+  },
+
+  previewRows: function (row) {
+    var ci = $('fCity').value, area = $('fArea').value.trim();
+    var city = ci === '' ? '' : pick(CITIES[+ci]);
+    var mn = $('fMin').value, mx = $('fMax').value, sal;
+    if (mn === '' && mx === '') sal = t('notSet');
+    else if (mn !== '' && mx !== '') sal = mn + ' – ' + mx;
+    else sal = mn !== '' ? mn + '+' : '≤ ' + mx;
+    return [
+      row(t('pvName'), $('fName').value.trim() || t('notSet')),
+      row(t('pvPhone'), $('fPhone').value.trim() || t('notSet')),
+      row(t('pvCity'), (city + (area ? ' / ' + area : '')) || t('notSet')),
+      row(t('pvType'), pick(JOBTYPES[+$('fType').value || 0])),
+      row(t('pvVac'), $('fVac').value || '1'),
+      row(t('pvSal'), sal),
+      row(t('pvWho'), pick(GENDERS[+$('fGender').value || 0])),
+      row(t('pvExp'), pick(EXPS[+$('fExp').value || 0])),
+      row(t('pvDead'), $('fDeadline').value || t('notSet')),
+      row(t('pvDet'), $('fDetails').value.trim() || t('notSet'))
+    ];
+  },
+
+  afterReset: function () { $('fVac').value = '1'; setText('detCount', '0 / 500'); }
+};
+
+/* =====================================================================
+   CORE: shared by the employer page and the job-seeker page.
+   PAGE (defined above) says which role this page is for.
+   ===================================================================== */
+
+var COMMON = {
+  ur: {
+    home:'ہوم', start:'شروع کریں', langBtn:'🌐 English',
+    t1:'ادائیگی کی تصدیق کے بعد کام', t3:'تصویر اور آواز کے ساتھ',
+    trustCount:function (n) { return n + ' کیٹگریز تصویروں کے ساتھ'; },
+    howTitle:'یہ کیسے کام کرتا ہے',
+    how1t:'1. تصویر چنیں', how2t:'2. فیس بھیجیں', how3t:'3. فارم بھریں',
+    s1:'اپنا کام چنیں', s2:'فیس ادا کریں', s3:'تفصیل بھریں',
+    step:function (n) { return 'مرحلہ ' + n + ' / 3'; },
+    catHint:'اپنے کام کی تصویر پر ٹچ کریں۔ سپیکر کا بٹن دبائیں تو نام آواز میں سنائی دے گا۔',
+    search:'کام کا نام لکھ کر ڈھونڈیں...', all:'سب',
+    count:function (n, t) { return n + ' / ' + t + ' کام'; },
+    none:'کوئی کام نہیں ملا۔ دوسرا لفظ لکھ کر دیکھیں۔',
+    pickNone:'اوپر سے اپنے کام کی تصویر چنیں', rs:'روپے', feeWord:'فیس',
+    pay:'ادائیگی کے اکاؤنٹس', acc:'اکاؤنٹ کا نام', till:'مانگنے پر دستیاب', till_lbl:'ایزی پیسہ مرچنٹ ٹل نمبر',
+    copy:'کاپی', copied:'کاپی ہو گیا',
+    payPhone:'آپ کا نمبر (جس سے فیس بھیجی) *',
+    shot:'ادائیگی کا اسکرین شاٹ لگائیں *', paid:'میں نے فیس ادا کر کے اسکرین شاٹ لگا دیا ہے',
+    send:'فیس بھیج دی، منظوری کے لیے بھیجیں',
+    locked:'پہلے اپنا کام چنیں، فیس ادا کریں اور اسکرین شاٹ بھیجیں۔ ایڈمن کے منظور کرنے کے بعد ہی اگلا فارم کھلے گا۔',
+    sending:'بھیج رہے ہیں...',
+    stPendT:'منظوری کا انتظار ہے', stPendX:'آپ کی ادائیگی ایڈمن کے پاس پہنچ گئی ہے۔ منظور ہوتے ہی فارم خود کھل جائے گا۔ یہ صفحہ کھلا رکھیں۔',
+    stOkT:'ادائیگی منظور ہو گئی', stOkX:'شکریہ! اب نیچے فارم بھریں۔',
+    stNoT:'ادائیگی منظور نہیں ہوئی', stNoX:'براہ کرم صحیح اسکرین شاٹ کے ساتھ دوبارہ کوشش کریں۔',
+    stReason:'وجہ: ', stRedo:'نئی درخواست بھیجیں', stChange:'غلط کام چنا؟ نئی درخواست بھیجیں',
+    formLocked:'یہ فارم ایڈمن کی منظوری کے بعد کھلے گا۔', unlocked:'منظوری ہو گئی — اب تفصیل درج کریں:',
+    preview:'پریویو دیکھیں', pvHead:'آپ کی تفصیل ایسی نظر آئے گی',
+    pvCat:'کام', pvName:'نام', pvPhone:'WhatsApp', pvCity:'شہر / علاقہ', notSet:'درج نہیں', pvFee:'فیس',
+    eCat:'پہلے اپنے کام کی تصویر چنیں۔', eShot:'ادائیگی کا اسکرین شاٹ لگائیں۔', eCheck:'تصدیق کا باکس ٹک کریں۔',
+    eImg:'صرف تصویر (اسکرین شاٹ) لگائیں۔', ePhone:'درست نمبر لکھیں، مثلاً 03001234567', eName:'نام لکھیں۔',
+    eCity:'شہر منتخب کریں۔', eArea:'علاقہ لکھیں۔', eFix:'اوپر سرخ نشان والی غلطیاں ٹھیک کریں۔',
+    eNet:'انٹرنیٹ یا ڈاٹا بیس میں مسئلہ ہے، دوبارہ کوشش کریں۔', draftBack:'پچھلا بھرا ہوا مسودہ واپس آ گیا۔',
+    demoNote:'تجرباتی موڈ: ڈاٹا بیس ابھی نہیں جڑا، منظوری خود ہو جاتی ہے۔',
+    faqTitle:'عام سوالات',
+    q1:'فیس کتنی ہے؟', a1:'ہر کام کی فیس الگ ہے۔ تصویر چنتے ہی فیس نظر آ جاتی ہے۔',
+    q2:'فیس کیسے دینی ہے؟', a2:'JazzCash یا Easypaisa نمبر پر فیس بھیجیں، پھر اسکرین شاٹ لگا کر منظوری کے لیے بھیجیں۔',
+    q3:'منظوری میں کتنا وقت لگتا ہے؟', a3:'ایڈمن ادائیگی دیکھ کر منظور کرتا ہے۔ منظوری کے بعد فارم خود کھل جاتا ہے۔',
+    q4:'اگر ادائیگی رد ہو جائے؟', a4:'وجہ نظر آئے گی۔ صحیح اسکرین شاٹ کے ساتھ نئی درخواست بھیج دیں۔',
+    q5:'آواز نہیں آ رہی؟', a5:'فون کی آواز کھولیں۔ کچھ فونز میں اردو آواز نہیں ہوتی، تب بھی تصویر دیکھ کر کام چن سکتے ہیں۔',
+    foot:'AZFS Job Shops — پاکستان میں کام دینے اور کام لینے والوں کا پلیٹ فارم'
+  },
+  en: {
+    home:'Home', start:'Get started', langBtn:'🌐 اردو',
+    t1:'Works after payment is approved', t3:'With pictures and voice',
+    trustCount:function (n) { return n + ' categories with pictures'; },
+    howTitle:'How it works',
+    how1t:'1. Pick a picture', how2t:'2. Send the fee', how3t:'3. Fill the form',
+    s1:'Choose your work', s2:'Pay the fee', s3:'Fill in the details',
+    step:function (n) { return 'Step ' + n + ' of 3'; },
+    catHint:'Tap the picture of your work. Press the speaker button to hear the name.',
+    search:'Type a job name to search...', all:'All',
+    count:function (n, t) { return n + ' of ' + t + ' jobs'; },
+    none:'No job found. Try a different word.',
+    pickNone:'Tap a picture above to choose your work', rs:'Rs', feeWord:'Fee',
+    pay:'Payment accounts', acc:'Account Name', till:'Available on request', till_lbl:'Easypaisa Merchant Till Number',
+    copy:'Copy', copied:'Copied',
+    payPhone:'Your number (the one you paid from) *',
+    shot:'Attach payment screenshot *', paid:'I have paid the fee and attached the screenshot',
+    send:'I paid, send for approval',
+    locked:'First choose your work, pay the fee and send the screenshot. The next form opens only after the admin approves.',
+    sending:'Sending...',
+    stPendT:'Waiting for approval', stPendX:'Your payment has reached the admin. The form opens by itself once it is approved. Keep this page open.',
+    stOkT:'Payment approved', stOkX:'Thank you! Now fill in the form below.',
+    stNoT:'Payment was not approved', stNoX:'Please try again with the correct screenshot.',
+    stReason:'Reason: ', stRedo:'Send a new request', stChange:'Chose the wrong job? Send a new request',
+    formLocked:'This form opens after the admin approves your payment.', unlocked:'Approved — now enter the details:',
+    preview:'See preview', pvHead:'This is how your details will look',
+    pvCat:'Work', pvName:'Name', pvPhone:'WhatsApp', pvCity:'City / Area', notSet:'Not set', pvFee:'Fee',
+    eCat:'Choose the picture of your work first.', eShot:'Attach the payment screenshot.', eCheck:'Tick the confirmation box.',
+    eImg:'Attach an image (screenshot) only.', ePhone:'Enter a valid number, e.g. 03001234567', eName:'Enter a name.',
+    eCity:'Select a city.', eArea:'Enter the area.', eFix:'Fix the errors marked in red above.',
+    eNet:'Internet or database problem, please try again.', draftBack:'Your earlier draft was restored.',
+    demoNote:'Test mode: the database is not connected yet, approval happens automatically.',
+    faqTitle:'Common questions',
+    q1:'How much is the fee?', a1:'Every job has its own fee. It shows as soon as you pick a picture.',
+    q2:'How do I pay?', a2:'Send the fee to the JazzCash or Easypaisa number, then attach the screenshot and send it for approval.',
+    q3:'How long does approval take?', a3:'The admin checks the payment and approves it. The form then opens by itself.',
+    q4:'What if the payment is rejected?', a4:'You will see the reason. Send a new request with the correct screenshot.',
+    q5:'No sound?', a5:'Turn up the phone volume. Some phones have no Urdu voice; you can still pick your work from the pictures.',
+    foot:'AZFS Job Shops — a platform for people who give work and people who want work in Pakistan'
+  }
+};
+
+var lang = 'ur';
+try { var sv0 = localStorage.getItem('azfs_lang'); if (sv0 === 'en' || sv0 === 'ur') lang = sv0; } catch (e) {}
+
+var T = {
+  ur: Object.assign({}, COMMON.ur, PAGE.T.ur),
+  en: Object.assign({}, COMMON.en, PAGE.T.en)
+};
+
+var $ = function (id) { return document.getElementById(id); };
+function t(k) { return T[lang][k]; }
+function pick(pair) { return lang === 'ur' ? pair[0] : pair[1]; }
+function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
+function showMsg(id, text) { var el = $(id); if (text) el.textContent = text; el.classList.add('show'); }
+function hideMsg(id) { $(id).classList.remove('show'); }
+
+var toastTimer = null;
+function toast(text) {
+  var el = $('toast'); el.textContent = text; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+}
+
+/* ---------- category helpers ---------- */
+function catName(c) { return lang === 'ur' ? c[2] : c[3]; }
+function feeFor(c) { return Math.round(c[4] * PAGE.factor); }
+function feeText(n) { return lang === 'ur' ? n + ' ' + t('rs') : t('rs') + ' ' + n; }
+
+/* ---------- state ---------- */
+var sel = -1;            // chosen category index
+var grp = -1;            // chosen group tab (-1 = all)
+var query = '';
+var reqId = null;        // payment request id
+var reqState = 'none';   // none | pending | approved | rejected
+var unsubscribe = null;
+var announcedApproved = false;
+var voiceOn = false;
+var db = null;
+var DRAFT_KEY = 'azfs_' + PAGE.role + '_draft';
+var REQ_KEY = 'azfs_' + PAGE.role + '_req';
+var DEMO_KEY = 'azfs_' + PAGE.role + '_demo_req';
+
+/* ---------- database (Firebase) ---------- */
+function initDb() {
+  try {
+    if (window.firebase && window.AZFS_FIREBASE) {
+      if (!firebase.apps.length) firebase.initializeApp(window.AZFS_FIREBASE);
+      db = firebase.firestore();
+    }
+  } catch (e) { db = null; }
+}
+
+/* ---------- voice ---------- */
+function hasVoice() { return 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window; }
+function findVoice() {
+  var vs = [];
+  try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
+  var want = lang === 'ur' ? ['ur', 'hi'] : ['en'];
+  for (var i = 0; i < want.length; i++) {
+    for (var j = 0; j < vs.length; j++) {
+      if ((vs[j].lang || '').toLowerCase().indexOf(want[i]) === 0) return vs[j];
+    }
+  }
+  return null;
+}
+function speak(text) {
+  if (!voiceOn || !hasVoice()) return;
+  try {
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    var v = findVoice();
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = lang === 'ur' ? 'ur-PK' : 'en-US'; }
+    u.rate = 0.9;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function speakCat(c) {
+  speak(catName(c) + (lang === 'ur' ? ' ، فیس ' : ' , fee ') + feeFor(c) + (lang === 'ur' ? ' روپے' : ' rupees'));
+}
+function setVoice(on) {
+  voiceOn = on;
+  $('voiceBtn').classList.toggle('on', on);
+  $('voiceBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('voiceBtn').textContent = on ? '🔊' : '🔈';
+  try { localStorage.setItem('azfs_voice', on ? '1' : '0'); } catch (e) {}
+}
+
+/* ---------- category picker ---------- */
+function renderGroups() {
+  var box = $('groups'); box.innerHTML = '';
+  var mk = function (idx, em, label) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'gtab' + (grp === idx ? ' on' : '');
+    b.setAttribute('role', 'tab');
+    var e = document.createElement('span'); e.className = 'em'; e.textContent = em;
+    var l = document.createElement('span'); l.textContent = label;
+    b.appendChild(e); b.appendChild(l);
+    b.addEventListener('click', function () { grp = idx; renderGroups(); renderGrid(); });
+    box.appendChild(b);
+  };
+  mk(-1, '🔎', t('all'));
+  GROUPS.forEach(function (g, i) { mk(i, g[0], lang === 'ur' ? g[1] : g[2]); });
+}
+
+function matches(c) {
+  if (grp !== -1 && c[0] !== grp) return false;
+  if (!query) return true;
+  return c[2].toLowerCase().indexOf(query) !== -1 || c[3].toLowerCase().indexOf(query) !== -1;
+}
+
+function renderGrid() {
+  var box = $('cgrid'); box.innerHTML = '';
+  var shown = 0, lastGroup = -2;
+  var withHeads = grp === -1 && !query;
+  CATS.forEach(function (c, i) {
+    if (!matches(c)) return;
+    if (withHeads && c[0] !== lastGroup) {
+      lastGroup = c[0];
+      var h = document.createElement('div'); h.className = 'ghead';
+      h.textContent = GROUPS[c[0]][0] + ' ' + (lang === 'ur' ? GROUPS[c[0]][1] : GROUPS[c[0]][2]);
+      box.appendChild(h);
+    }
+    shown++;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ccard' + (sel === i ? ' on' : '');
+    b.setAttribute('aria-label', catName(c));
+    var e = document.createElement('span'); e.className = 'em'; e.textContent = c[1];
+    var n = document.createElement('span'); n.className = 'nm'; n.textContent = catName(c);
+    var f = document.createElement('span'); f.className = 'fe'; f.textContent = feeText(feeFor(c));
+    b.appendChild(e); b.appendChild(n); b.appendChild(f);
+    b.addEventListener('click', function () { selectCat(i, true); });
+    box.appendChild(b);
+  });
+  if (!shown) { var d = document.createElement('div'); d.className = 'empty'; d.textContent = t('none'); box.appendChild(d); }
+  setText('catCount', t('count')(shown, CATS.length));
+  box.classList.toggle('frozen', reqState === 'pending' || reqState === 'approved');
+}
+
+function selectCat(i, fromUser) {
+  if (reqState === 'pending' || reqState === 'approved') return;
+  sel = i;
+  hideMsg('payErr');
+  renderGrid(); renderPicked(); updateProgress();
+  if (fromUser) speakCat(CATS[i]);
+}
+
+function renderPicked() {
+  var box = $('picked');
+  if (sel < 0) {
+    box.classList.add('none'); setText('pkEm', '👆'); setText('pkName', t('pickNone'));
+    $('pkFee').classList.add('hidden'); setText('payAmount', '');
+    return;
+  }
+  var c = CATS[sel];
+  box.classList.remove('none');
+  setText('pkEm', c[1]); setText('pkName', catName(c));
+  $('pkFee').classList.remove('hidden');
+  setText('pkFee', t('feeWord') + ': ' + feeText(feeFor(c)));
+  setText('payAmount', c[1] + ' ' + catName(c) + ' — ' + t('feeWord') + ': ' + feeText(feeFor(c)));
+}
+
+/* ---------- progress ---------- */
+function currentStep() {
+  if (reqState === 'approved') return 3;
+  return sel >= 0 ? 2 : 1;
+}
+function updateProgress() {
+  var s = currentStep();
+  var bars = $('progress').children;
+  for (var i = 0; i < bars.length; i++) bars[i].classList.toggle('on', i < s);
+  setText('progressText', t('step')(s));
+  $('stepCat').classList.toggle('done', sel >= 0);
+  $('stepPay').classList.toggle('done', reqState === 'approved');
+}
+
+/* ---------- selects, drafts ---------- */
+function fillSelect(sel0, pairs, placeholder) {
+  var cur = sel0.value;
+  sel0.innerHTML = '';
+  if (placeholder) { var o = document.createElement('option'); o.value = ''; o.textContent = placeholder; sel0.appendChild(o); }
+  pairs.forEach(function (p, i) { var op = document.createElement('option'); op.value = String(i); op.textContent = pick(p); sel0.appendChild(op); });
+  if (cur !== '' && sel0.querySelector('option[value="' + cur + '"]')) sel0.value = cur;
+  else if (!placeholder) sel0.value = '0';
+}
+function fillAllSelects() {
+  PAGE.selects.forEach(function (s) { fillSelect($(s.id), s.data, s.ph ? t(s.ph) : null); });
+}
+function formFields() { return $('pageForm').querySelectorAll('input, select, textarea'); }
+function saveDraft() {
+  var d = {};
+  formFields().forEach(function (el) { if (el.id) d[el.id] = el.value; });
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
+}
+var pendingDraft = null;
+function loadDraft() {
+  try {
+    var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (!d) return false;
+    pendingDraft = d;
+    var any = false;
+    Object.keys(d).forEach(function (k) {
+      var el = $(k);
+      if (el && el.tagName !== 'SELECT') { el.value = d[k]; if (d[k]) any = true; }
+    });
+    return any;
+  } catch (e) { return false; }
+}
+function restoreDraftSelects() {
+  if (!pendingDraft) return;
+  Object.keys(pendingDraft).forEach(function (k) {
+    var el = $(k);
+    if (el && el.tagName === 'SELECT' && pendingDraft[k] !== '' && el.querySelector('option[value="' + pendingDraft[k] + '"]')) el.value = pendingDraft[k];
+  });
+  pendingDraft = null;
+}
+function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+
+/* ---------- validation helpers ---------- */
+function validPhone(v) {
+  var d = v.replace(/[\s\-()]/g, '');
+  return /^(03\d{9}|\+923\d{9}|923\d{9})$/.test(d);
+}
+function clearFieldErrors() {
+  PAGE.fields.forEach(function (id) {
+    var e = $('e_' + id); if (e) e.textContent = '';
+    $(id).classList.remove('bad');
+  });
+}
+function fieldErr(id, key) { setText('e_' + id, t(key)); $(id).classList.add('bad'); }
+
+function row(k, v) {
+  var r = document.createElement('div'); r.className = 'pv-row';
+  var a = document.createElement('span'); a.className = 'pv-k'; a.textContent = k;
+  var b = document.createElement('span'); b.className = 'pv-v'; b.textContent = v;
+  r.appendChild(a); r.appendChild(b); return r;
+}
+function buildPreview() {
+  var body = $('pvBody'); body.innerHTML = '';
+  var c = sel >= 0 ? CATS[sel] : null;
+  body.appendChild(row(t('pvCat'), c ? c[1] + ' ' + catName(c) : t('notSet')));
+  PAGE.previewRows(row).forEach(function (r) { body.appendChild(r); });
+  if (c) body.appendChild(row(t('pvFee'), feeText(feeFor(c))));
+}
+
+/* ---------- screenshot ---------- */
+function compressImage(file, cb) {
+  var img = new Image();
+  var url = URL.createObjectURL(file);
+  img.onload = function () {
+    var max = 900, r = Math.min(1, max / Math.max(img.width, img.height));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.width * r)); c.height = Math.max(1, Math.round(img.height * r));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    cb(null, c.toDataURL('image/jpeg', 0.6));
+  };
+  img.onerror = function () { URL.revokeObjectURL(url); cb(new Error('image')); };
+  img.src = url;
+}
+
+/* ---------- approval flow ---------- */
+function newId() { return PAGE.role + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); }
+
+function freezePay(on) {
+  $('payInputs').classList.toggle('hidden', on);
+  $('statusBox').classList.toggle('hidden', !on);
+}
+
+function showStatus(state, data) {
+  freezePay(true);
+  var box = $('statusBox');
+  box.className = 'status ' + state;
+  var em = { pending: '⏳', approved: '✅', rejected: '❌' }[state];
+  setText('stEm', em);
+  setText('stTitle', t(state === 'pending' ? 'stPendT' : state === 'approved' ? 'stOkT' : 'stNoT'));
+  var txt = t(state === 'pending' ? 'stPendX' : state === 'approved' ? 'stOkX' : 'stNoX');
+  if (state === 'rejected' && data && data.reason) txt += ' ' + t('stReason') + data.reason;
+  setText('stText', txt);
+  $('stDots').classList.toggle('hidden', state !== 'pending');
+  var rb = $('stReset');
+  rb.classList.toggle('hidden', state === 'approved');
+  rb.textContent = state === 'rejected' ? t('stRedo') : t('stChange');
+}
+
+function openForm(open) {
+  $('stepForm').classList.toggle('locked', !open);
+  $('pageForm').classList.toggle('open', open);
+  $('formLockedHint').classList.toggle('show', !open);
+}
+
+function applyRequest(data) {
+  if (!data || data.used) { resetFlow(); return; }
+  var prev = reqState;
+  reqState = data.status === 'approved' ? 'approved' : data.status === 'rejected' ? 'rejected' : 'pending';
+  if (typeof data.categoryIndex === 'number' && CATS[data.categoryIndex]) sel = data.categoryIndex;
+  renderGrid(); renderPicked();
+  showStatus(reqState, data);
+  openForm(reqState === 'approved');
+  updateProgress();
+  if (reqState === 'approved' && prev !== 'approved' && !announcedApproved) {
+    announcedApproved = true;
+    toast(t('stOkT'));
+    $('stepForm').scrollIntoView({ block: 'start' });
+  }
+}
+
+function watchRequest(id) {
+  if (unsubscribe) { try { unsubscribe(); } catch (e) {} unsubscribe = null; }
+  if (!db) return;
+  unsubscribe = db.collection('payments').doc(id).onSnapshot(function (snap) {
+    if (!snap.exists) { resetFlow(); return; }
+    applyRequest(snap.data());
+  }, function () { toast(t('eNet')); });
+}
+
+function resetFlow(keepSel) {
+  if (unsubscribe) { try { unsubscribe(); } catch (e) {} unsubscribe = null; }
+  reqId = null; reqState = 'none'; announcedApproved = false;
+  try { localStorage.removeItem(REQ_KEY); localStorage.removeItem(DEMO_KEY); } catch (e) {}
+  if (!keepSel) sel = -1;
+  freezePay(false);
+  openForm(false);
+  $('shotInput').value = ''; $('shotPreview').style.display = 'none'; $('shotPreview').removeAttribute('src');
+  $('paidCheck').checked = false;
+  $('sendBtn').disabled = false; $('sendBtn').textContent = t('send');
+  renderGrid(); renderPicked(); updateProgress();
+}
+
+function sendRequest() {
+  hideMsg('payErr');
+  if (sel < 0) { showMsg('payErr', t('eCat')); $('stepCat').scrollIntoView({ block: 'start' }); return; }
+  if (!validPhone($('payPhone').value.trim())) { showMsg('payErr', t('ePhone')); return; }
+  var f = $('shotInput').files && $('shotInput').files[0];
+  if (!f) { showMsg('payErr', t('eShot')); return; }
+  if (!$('paidCheck').checked) { showMsg('payErr', t('eCheck')); return; }
+  var btn = $('sendBtn'); btn.disabled = true; btn.textContent = t('sending');
+  compressImage(f, function (err, dataUrl) {
+    if (err) { btn.disabled = false; btn.textContent = t('send'); showMsg('payErr', t('eImg')); return; }
+    var c = CATS[sel];
+    var id = newId();
+    var doc = {
+      id: id, role: PAGE.role, categoryIndex: sel, categoryUr: c[2], categoryEn: c[3],
+      fee: feeFor(c), baseFee: c[4], payPhone: $('payPhone').value.trim(),
+      screenshot: dataUrl, status: 'pending', used: false, createdAt: Date.now()
+    };
+    if (!db) {
+      /* demo mode: no database yet, approve on the spot */
+      doc.status = 'approved';
+      try { localStorage.setItem(DEMO_KEY, JSON.stringify(doc)); } catch (e) {}
+      reqId = id; applyRequest(doc);
+      return;
+    }
+    db.collection('payments').doc(id).set(doc).then(function () {
+      reqId = id;
+      try { localStorage.setItem(REQ_KEY, id); } catch (e) {}
+      reqState = 'pending';
+      showStatus('pending'); renderGrid(); updateProgress();
+      watchRequest(id);
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = t('send'); showMsg('payErr', t('eNet'));
+    });
+  });
+}
+
+function restoreRequest() {
+  var id = null;
+  try { id = localStorage.getItem(REQ_KEY); } catch (e) {}
+  if (db && id) { reqId = id; watchRequest(id); return; }
+  if (!db) {
+    try {
+      var d = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null');
+      if (d && !d.used) { reqId = d.id; applyRequest(d); }
+    } catch (e) {}
+  }
+}
+
+/* ---------- submitting the form ---------- */
+function submitForm(e) {
+  e.preventDefault();
+  if (reqState !== 'approved') return;
+  hideMsg('formErr'); hideMsg('doneMsg');
+  clearFieldErrors();
+  if (!PAGE.validate(fieldErr)) { showMsg('formErr', t('eFix')); return; }
+  var c = CATS[sel];
+  var rec = Object.assign({
+    id: PAGE.role + '_post_' + Date.now(), createdAt: Date.now(), payId: reqId,
+    categoryIndex: sel, categoryUr: c[2], categoryEn: c[3], fee: feeFor(c), status: 'new'
+  }, PAGE.record());
+  var btn = $('submitBtn'); btn.disabled = true;
+  var finish = function () {
+    btn.disabled = false;
+    clearDraft();
+    $('pageForm').reset(); PAGE.afterReset && PAGE.afterReset();
+    fillAllSelects();
+    $('preview').classList.remove('show');
+    resetFlow();
+    showMsg('doneMsg', t('okPost'));
+    $('doneMsg').scrollIntoView({ block: 'center' });
+  };
+  if (db) {
+    db.collection(PAGE.collection).doc(rec.id).set(rec).then(function () {
+      return db.collection('payments').doc(reqId).update({ used: true, usedAt: Date.now(), postId: rec.id });
+    }).then(finish).catch(function () { btn.disabled = false; showMsg('formErr', t('eNet')); });
+  } else {
+    try {
+      var list = JSON.parse(localStorage.getItem('azfs_' + PAGE.role + '_posts') || '[]');
+      list.push(rec); localStorage.setItem('azfs_' + PAGE.role + '_posts', JSON.stringify(list));
+    } catch (err) {}
+    finish();
+  }
+}
+
+/* ---------- language ---------- */
+function applyLang() {
+  var h = $('pgHtml');
+  h.lang = lang; h.dir = lang === 'ur' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    var v = T[lang][el.getAttribute('data-i18n')]; if (typeof v === 'string') el.textContent = v;
+  });
+  document.querySelectorAll('[data-ph]').forEach(function (el) { el.placeholder = T[lang][el.getAttribute('data-ph')]; });
+  setText('langBtn', t('langBtn'));
+  setText('trustCount', t('trustCount')(CATS.length));
+  setText('submitBtn', t('submit'));
+  if (!$('sendBtn').disabled) setText('sendBtn', t('send'));
+  document.title = 'AZFS Job Shops — ' + t('pageName');
+  setText('demoNote', t('demoNote'));
+  renderGroups(); renderGrid(); renderPicked();
+  fillAllSelects(); restoreDraftSelects();
+  clearFieldErrors(); hideMsg('formErr'); hideMsg('payErr');
+  if (reqState !== 'none' && reqState !== 'approved') showStatus(reqState);
+  else if (reqState === 'approved') showStatus('approved');
+  if ($('preview').classList.contains('show')) buildPreview();
+  updateProgress();
+}
+
+/* ---------- start ---------- */
+function bind() {
+  $('langBtn').addEventListener('click', function () {
+    lang = lang === 'ur' ? 'en' : 'ur';
+    try { localStorage.setItem('azfs_lang', lang); } catch (e) {}
+    applyLang();
+  });
+  $('catSearch').addEventListener('input', function () {
+    query = $('catSearch').value.trim().toLowerCase(); renderGrid();
+  });
+  $('voiceBtn').addEventListener('click', function () {
+    setVoice(!voiceOn);
+    if (voiceOn) speak(sel >= 0 ? catName(CATS[sel]) : t('pickNone'));
+    else { try { speechSynthesis.cancel(); } catch (e) {} }
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var txt = $(b.getAttribute('data-copy')).textContent.trim();
+      var done = function () { toast(t('copied')); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
+    });
+  });
+  var shotInput = $('shotInput'), shotPrev = $('shotPreview');
+  shotInput.addEventListener('change', function () {
+    var f = shotInput.files && shotInput.files[0];
+    if (f && f.type.indexOf('image/') === 0) {
+      shotPrev.src = URL.createObjectURL(f); shotPrev.style.display = 'block'; hideMsg('payErr');
+    } else {
+      shotPrev.style.display = 'none'; shotPrev.removeAttribute('src');
+      if (f) { shotInput.value = ''; showMsg('payErr', t('eImg')); }
+    }
+  });
+  $('sendBtn').addEventListener('click', sendRequest);
+  $('stReset').addEventListener('click', function () { resetFlow(true); });
+  $('pageForm').addEventListener('input', saveDraft);
+  $('pageForm').addEventListener('change', saveDraft);
+  PAGE.fields.forEach(function (id) {
+    $(id).addEventListener('input', function () { setText('e_' + id, ''); $(id).classList.remove('bad'); });
+  });
+  $('previewBtn').addEventListener('click', function () {
+    buildPreview(); $('preview').classList.add('show'); $('preview').scrollIntoView({ block: 'nearest' });
+  });
+  $('pageForm').addEventListener('submit', submitForm);
+}
+
+initDb();
+var hadDraft = loadDraft();
+bind();
+if (hasVoice()) {
+  var savedVoice = '0';
+  try { savedVoice = localStorage.getItem('azfs_voice') || '0'; } catch (e) {}
+  setVoice(savedVoice === '1');
+  try { speechSynthesis.onvoiceschanged = function () {}; } catch (e) {}
+} else { $('voiceBtn').classList.add('hidden'); }
+if (!db) $('demoNote').classList.add('show');
+PAGE.init && PAGE.init();
+applyLang();
+restoreRequest();
+if (hadDraft) toast(t('draftBack'));
+
+})();
+</script>
+</body>
+</html>
